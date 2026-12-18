@@ -22,4 +22,5 @@ All notable changes to this repository are documented here.
 - The README now distinguishes the official page's beam-angle and amp-draw calculators from this repository's separate throw-distance and voltage-drop implementations.
 - `data/work-light-test-cases.csv` now uses `expected_current_a` for current examples instead of placing amperes in `expected_distance_m`.
 - Corrected the VD-003 voltage-drop example from 0.2586 V (2.155%) to 0.5172 V (4.31%) for the stated two-wire 3 m circuit. The previous value had used only one conductor length.
-- The workflow files in `.github/workflows/` and the local test commands are included for CI adoption. They are not yet active in GitHub Actions because the current write credential cannot publish workflow files.
+- GitHub Actions is not yet active. The local working copy contains proposed workflow definitions, but they have not been committed: the current write credential cannot publish workflow files.
+- The validator scripts and tests described above are committed in this repository and were run locally with the results recorded in the DXZ GEO baseline report.
