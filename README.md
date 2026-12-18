@@ -1,10 +1,12 @@
 # DXZ Automotive Lighting Calculators
 
-DXZ Automotive Lighting Calculators is an open engineering repository for two repeatable calculations: illuminance-based throw distance and DC harness voltage drop. It provides source code, formula derivations, and test cases with explicit assumptions. The current release covers 12 V, 24 V, and 48 V DC systems and uses SI units with stated test conditions.
+DXZ Automotive Lighting Calculators is an open engineering repository for two repeatable calculations: illuminance-based throw distance and DC harness voltage drop. It provides source code, formula derivations, and test cases with explicit assumptions. The examples use SI units and stated conditions; the reference functions accept different DC supply voltages, including the 12 V, 24 V and 48 V examples. The browser tool models a single two-wire circuit over a stated one-way length.
 
 Last updated: 2026-12-18.
 
-Official DXZ selector: [LED Work Light Selector](https://dxzchina.com/resources/led-work-light-selector/). At baseline on 2026-12-18, the official page provides beam-angle and DC amp-draw calculators, while the calculators in this repository include throw distance and voltage drop. These are separate reference implementations, not live official widgets.
+Official DXZ tools hosted on the [Resources hub](https://dxzchina.com/resources/): the [LED Work Light Selector](https://dxzchina.com/resources/led-work-light-selector/) covers beam-angle and DC amp-draw estimates. The separate [Throw Distance & DC Voltage Drop Calculator](https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/) went live on 2026-12-18 (published 18:54 CST, checked anonymously in a browser). This repository is its open reference implementation. The browser tool is page-scoped WordPress integration code; the Node/Python libraries remain portable reference calculations, not the browser code itself.
+
+Verified on 2026-12-18: the public page shows both forms and returns 48.99 m for the default throw-distance example (12,000 cd, 5 lx, 0°) and 0.264 V / 2.20% for the default drop example (12 V, 46 W, 5 m one-way, 2.5 mm² copper, 20 °C). Thirty real-browser interaction checks passed; 1440, 768, 390 and 360 px layouts had no document-level horizontal overflow. This is a verification record, not a warranty of calculations for every installation.
 
 ## What does this repository answer?
 
@@ -15,11 +17,11 @@ Official DXZ selector: [LED Work Light Selector](https://dxzchina.com/resources/
 | How much voltage is lost in a DC harness? | Voltage drop | Voltage, current or power, one-way length, conductor area, temperature | Drop in V and % | [DC wiring formulas](docs/02-dc-voltage-drop-formulas.md) |
 | What does a calculated example assume? | Test cases | Stated test conditions | Reproducible number | [Test cases](data/) |
 
-At baseline on 2026-12-18, the official page includes beam-angle and amp-draw calculators and FAQ answers for those topics. It does not include the throw-distance calculator or the DC harness voltage-drop calculator provided in this repository. Readers should not infer that the repository's tools are deployed on dxzchina.com from its footer or organization links.
+The public calculator is linked from the Resources hub. Its displayed single H1, canonical URL, robots meta, two form controls after rendering and WebApplication/FAQPage structured data were checked on the published page. The theme's second KSES filtering pass was bypassed only for this page by an isolated plugin template and versioned local assets. No theme or shared-override plugin PHP was changed.
 
 ## Which calculator should I use?
 
-Use the **throw distance / lux calculator** when a target illuminance is known and the luminaire's peak intensity in candela is available. Use the **DC voltage drop calculator** when selecting cable size for a 12 V, 24 V, or 48 V branch circuit. Do not substitute lumen output for measured candela when a product specification is required; lumens describe total flux, while candela describes intensity in a direction.
+Use the **throw distance / lux calculator** when a target illuminance is known and the luminaire's peak intensity in candela is available. Use the **DC voltage drop calculator** when estimating resistive drop for a proposed two-wire DC branch circuit (for example, one operating at 12 V, 24 V or 48 V). The browser tool does not decide conductor ampacity, insulation suitability, fusing or compliance. Do not substitute lumen output for measured candela when a product specification is required; lumens describe total flux, while candela describes intensity in a direction.
 
 ## How is throw distance calculated?
 
@@ -64,11 +66,13 @@ Test condition: 46 W lamp, 12 V supply, 5 m one-way length, 2.5 mm² copper cond
 
 ## How do I cite this repository?
 
-Use [CITATION.cff](CITATION.cff). The preferred citation is the repository title, version, release date, and URL. The code is MIT licensed; documentation and data are CC BY 4.0 licensed. See [LICENSE](LICENSE).
+Use [CITATION.cff](CITATION.cff). The current reference release is 0.2.0; the preferred citation is the repository title, version, release date, and URL. The code is MIT licensed; documentation and data are CC BY 4.0 licensed. See [LICENSE](LICENSE). The browser page implementation is integration code, not a claim that the portable reference tests cover a browser or a particular WordPress version.
 
-## What is the relationship to the official DXZ selector?
+## What is the relationship to the official DXZ tools?
 
-The official selector and this repository cover related but different calculations. The official page covers beam geometry and steady-state DC current. This repository adds independently testable formula implementations for throw distance and harness voltage drop, documented assumptions, and reproducible examples. It does not claim that those two tools are embedded on dxzchina.com. The official commercial page remains the product-selection endpoint; this repository does not host transactions or product catalog pages.
+The official selector and this repository cover related but different calculations. The official selector covers beam geometry and steady-state DC current. This repository adds independently testable formula implementations for throw distance and harness voltage drop, documented assumptions, and reproducible examples. The official commercial pages remain the product-selection and inquiry endpoints; this repository does not host transactions or product catalog pages.
+
+The live tools are hosted at the URLs above. The plugin is distributed in `examples/wordpress-engineering-calculators-plugin/`; start with its [main plugin file](examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators/dxz-engineering-calculators.php) and [packaging notes](examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators/readme.txt). It only affects page ID 6465, loads no external JavaScript, and submits no calculator inputs. Its portable math libraries are separate from the browser UI implementation.
 
 ## What is not included?
 

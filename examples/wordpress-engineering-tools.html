@@ -1,0 +1,607 @@
+<!-- wp:html -->
+<div class="dxz-eng" id="eng-tools">
+<style>
+.dxz-eng {
+  --eng-bg: #0f1318;
+  --eng-panel: #161d24;
+  --eng-panel-2: #0d1620;
+  --eng-line: #2f4050;
+  --eng-line-strong: #4e6780;
+  --eng-text: #f4f6f8;
+  --eng-muted: #b8c5d3;
+  --eng-accent: #8dbfff;
+  --eng-blue: #1c5ed0;
+  --eng-blue-hover: #2b70e6;
+  --eng-error-bg: #402028;
+  --eng-error-text: #ffd9dd;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 72px;
+  color: var(--eng-text);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.65;
+  scroll-margin-top: 90px;
+}
+.dxz-eng *, .dxz-eng *::before, .dxz-eng *::after { box-sizing: border-box; }
+.dxz-eng [hidden] { display: none !important; }
+.dxz-eng a { color: var(--eng-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.dxz-eng a:hover { color: #ffffff; }
+.dxz-eng a:focus-visible, .dxz-eng button:focus-visible, .dxz-eng input:focus-visible, .dxz-eng select:focus-visible {
+  outline: 3px solid #a8ceff;
+  outline-offset: 3px;
+}
+.dxz-eng .eng-crumb { padding: 26px 0 0; font-size: .82rem; color: var(--eng-muted); }
+.dxz-eng .eng-crumb ol { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; list-style: none; margin: 0; padding: 0; }
+.dxz-eng .eng-crumb li { margin: 0; padding: 0; }
+.dxz-eng .eng-crumb li + li::before { content: "/"; color: #728499; margin-right: 6px; }
+.dxz-eng .eng-crumb [aria-current="page"] { color: #dce8f5; }
+.dxz-eng .eng-hero { padding: 46px 0 32px; }
+.dxz-eng .eng-eyebrow { margin: 0 0 12px; color: var(--eng-accent); font-size: .78rem; font-weight: 700; letter-spacing: .13em; line-height: 1.5; text-transform: uppercase; }
+/* WordPress supplies the only H1 in .entry-header. For a local preview, style a preview h1 with class eng-preview-title. */
+body.page-id-6465 .entry-header { max-width: 1240px; margin: 0 auto !important; padding: 46px 24px 0 !important; }
+body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !important; color: #ffffff !important; font-family: inherit !important; font-size: clamp(2.15rem, 5.4vw, 4.1rem) !important; font-weight: 700 !important; letter-spacing: -.035em !important; line-height: 1.05 !important; text-wrap: balance; }
+.dxz-eng .eng-preview-title { margin: 0; max-width: 980px; color: #ffffff; font-family: inherit; font-size: clamp(2.15rem, 5.4vw, 4.1rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.05; text-wrap: balance; }
+.dxz-eng .eng-lead { max-width: 840px; margin: 22px 0 0; color: #d5e0ec; font-size: clamp(1.03rem, 1.55vw, 1.22rem); line-height: 1.65; }
+.dxz-eng .eng-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.dxz-eng .eng-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--eng-line-strong); border-radius: 999px; background: #14202c; color: #e5effb; font-size: .9rem; font-weight: 700; text-decoration: none; }
+.dxz-eng .eng-jump a:hover { border-color: var(--eng-accent); background: #1b2d3f; }
+.dxz-eng .eng-privacy { display: flex; gap: 9px; align-items: baseline; margin: 18px 0 0; color: var(--eng-muted); font-size: .86rem; }
+.dxz-eng .eng-privacy::before { content: ""; flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: #60e0b1; transform: translateY(-1px); }
+.dxz-eng .eng-card { position: relative; margin: 0 0 30px; padding: clamp(20px, 3.1vw, 38px); border: 1px solid var(--eng-line); border-radius: 20px; background: linear-gradient(155deg, #18222d 0%, #121a22 75%); box-shadow: 0 24px 60px rgba(0, 0, 0, .22); scroll-margin-top: 96px; }
+.dxz-eng .eng-card-head { display: flex; align-items: flex-start; gap: 15px; }
+.dxz-eng .eng-num { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 42px; width: 42px; height: 42px; border: 1px solid #456a91; border-radius: 12px; background: #13263a; color: var(--eng-accent); font-size: .9rem; font-weight: 700; letter-spacing: .06em; }
+.dxz-eng .eng-card h2 { margin: 0; color: #ffffff; font-family: inherit; font-size: clamp(1.45rem, 2.4vw, 1.95rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.dxz-eng .eng-card-intro { max-width: 820px; margin: 10px 0 0; color: var(--eng-muted); }
+.dxz-eng .eng-calc-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: clamp(22px, 3vw, 38px); align-items: start; margin-top: 26px; }
+.dxz-eng .eng-form { min-width: 0; }
+.dxz-eng fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.dxz-eng legend { width: 100%; margin: 0 0 9px; padding: 0; color: #e9f1fa; font-size: .92rem; font-weight: 700; }
+.dxz-eng .eng-field { margin: 0 0 18px; }
+.dxz-eng .eng-field > label, .dxz-eng .eng-label { display: block; margin: 0 0 7px; color: #e9f1fa; font-size: .92rem; font-weight: 700; line-height: 1.45; }
+.dxz-eng .eng-field input, .dxz-eng .eng-field select { display: block; width: 100%; min-height: 48px; margin: 0; padding: 10px 13px; border: 1px solid #50677f; border-radius: 10px; background: #0d151d; color: #ffffff; font: inherit; font-variant-numeric: tabular-nums; line-height: 1.4; }
+.dxz-eng .eng-field input:hover, .dxz-eng .eng-field select:hover { border-color: #7e9ab7; }
+.dxz-eng .eng-field input:disabled { opacity: .5; }
+.dxz-eng .eng-field small { display: block; margin-top: 6px; color: var(--eng-muted); font-size: .82rem; line-height: 1.5; }
+.dxz-eng .eng-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.dxz-eng .eng-segments { display: flex; flex-wrap: wrap; gap: 8px; }
+.dxz-eng .eng-seg { position: relative; display: inline-flex; margin: 0; cursor: pointer; }
+.dxz-eng .eng-seg input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.dxz-eng .eng-seg span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid #50677f; border-radius: 10px; background: #101a24; color: #dbe8f6; font-size: .88rem; font-weight: 700; line-height: 1.3; }
+.dxz-eng .eng-seg input:checked + span { border-color: #79b1ff; background: #1b3859; color: #ffffff; box-shadow: inset 0 0 0 1px #79b1ff; }
+.dxz-eng .eng-seg input:focus-visible + span { outline: 3px solid #a8ceff; outline-offset: 3px; }
+.dxz-eng .eng-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.dxz-eng .eng-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin: 0; padding: 10px 20px; border: 1px solid #587696; border-radius: 10px; background: #1a2837; color: #f4f6f8; font: inherit; font-size: .93rem; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; cursor: pointer; transition: background .18s ease, border-color .18s ease; }
+.dxz-eng .eng-btn:hover { border-color: #a8ceff; background: #23384d; color: #ffffff; }
+.dxz-eng .eng-btn--primary { border-color: #6fa5ff; background: var(--eng-blue); color: #ffffff; }
+.dxz-eng .eng-btn--primary:hover { border-color: #a8ceff; background: var(--eng-blue-hover); }
+.dxz-eng .eng-btn--quiet { background: transparent; }
+.dxz-eng .eng-error { margin: 14px 0 0; padding: 11px 13px; border-left: 3px solid #ff9ba6; border-radius: 6px; background: var(--eng-error-bg); color: var(--eng-error-text); font-size: .9rem; }
+.dxz-eng .eng-warning { margin: 14px 0 0; padding: 11px 13px; border-left: 3px solid #ffd37c; border-radius: 6px; background: #322a18; color: #ffe6b3; font-size: .9rem; }
+.dxz-eng .eng-result { min-width: 0; padding: 24px; border: 1px solid #365879; border-radius: 16px; background: radial-gradient(circle at 100% 0%, rgba(58, 127, 216, .19), transparent 48%), #0d1722; }
+.dxz-eng .eng-result-kicker { margin: 0 0 8px; color: var(--eng-muted); font-size: .76rem; font-weight: 700; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
+.dxz-eng .eng-result-value { display: block; margin: 0; color: #ffffff; font-family: inherit; font-size: clamp(2.1rem, 4.2vw, 3.35rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.08; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dxz-eng .eng-result-detail { margin: 15px 0 0; color: #d3e2f2; font-size: .9rem; line-height: 1.65; overflow-wrap: anywhere; }
+.dxz-eng .eng-result-note { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid #2b4156; color: var(--eng-muted); font-size: .84rem; }
+.dxz-eng .eng-result-percent { margin: 8px 0 0; color: #d3e2f2; font-size: 1.05rem; font-weight: 700; }
+.dxz-eng .eng-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 20px 0 0; border-top: 1px solid #2b4156; }
+.dxz-eng .eng-metrics > div { padding: 14px 12px 0 0; }
+.dxz-eng .eng-metrics dt { margin: 0 0 3px; color: var(--eng-muted); font-size: .76rem; line-height: 1.5; }
+.dxz-eng .eng-metrics dd { margin: 0; color: #ffffff; font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dxz-eng .eng-context { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid #2b4156; color: var(--eng-muted); font-size: .82rem; line-height: 1.6; }
+.dxz-eng .eng-example-note { margin: 22px 0 0; padding: 12px 15px; border-left: 3px solid #6f9ed4; border-radius: 6px; background: #101c29; color: #c6d6e6; font-size: .84rem; line-height: 1.65; }
+.dxz-eng .eng-explainer { max-width: 950px; margin: 0 0 32px; }
+.dxz-eng .eng-explainer h2 { margin: 0 0 12px; color: #ffffff; font-family: inherit; font-size: clamp(1.45rem, 2.5vw, 1.95rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; text-wrap: balance; }
+.dxz-eng .eng-explainer h3 { margin: 28px 0 7px; color: #f0f5fa; font-family: inherit; font-size: 1.12rem; font-weight: 700; line-height: 1.4; }
+.dxz-eng .eng-explainer p { margin: 0 0 14px; color: #d2deea; }
+.dxz-eng .eng-explainer ul { margin: 0 0 16px; padding-left: 22px; color: #d2deea; }
+.dxz-eng .eng-explainer li { margin: 0 0 8px; padding-left: 2px; }
+.dxz-eng .eng-formula { display: grid; gap: 8px; margin: 16px 0 18px; padding: 17px 19px; border: 1px solid #34506c; border-radius: 12px; background: #0d1722; color: #e5f1ff; font-family: Consolas, "Courier New", monospace; font-size: .96rem; line-height: 1.65; overflow-x: auto; }
+.dxz-eng .eng-formula span { white-space: nowrap; }
+.dxz-eng .eng-table-wrap { margin: 16px 0 20px; overflow-x: auto; border: 1px solid var(--eng-line); border-radius: 12px; }
+.dxz-eng table { width: 100%; margin: 0; border-collapse: collapse; background: #111b25; font-size: .9rem; text-align: left; }
+.dxz-eng th, .dxz-eng td { padding: 12px 14px; border: 0; border-bottom: 1px solid #2b3e51; color: #d9e5f1; text-align: left; vertical-align: top; line-height: 1.55; }
+.dxz-eng th { background: #1a2b3c; color: #ffffff; font-weight: 700; }
+.dxz-eng tr:last-child td { border-bottom: 0; }
+.dxz-eng .eng-faq { padding-top: 4px; }
+.dxz-eng .eng-cta { margin: 10px 0 28px; padding: clamp(24px, 3.5vw, 42px); border: 1px solid #3b6592; border-radius: 20px; background: linear-gradient(130deg, #15304e 0%, #112131 60%, #131c25 100%); }
+.dxz-eng .eng-cta h2 { max-width: 720px; margin: 0 0 12px; color: #ffffff; font-family: inherit; font-size: clamp(1.55rem, 2.8vw, 2.15rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.2; }
+.dxz-eng .eng-cta p { max-width: 790px; margin: 0 0 18px; color: #d6e4f3; }
+.dxz-eng .eng-cta-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+.dxz-eng .eng-cta .eng-cta-foot { margin: 18px 0 0; color: var(--eng-muted); font-size: .88rem; }
+.dxz-eng .eng-sources { margin: 0; padding-top: 24px; border-top: 1px solid #2b3e51; color: #b8c7d7; font-size: .89rem; }
+.dxz-eng .eng-sources p { margin: 0 0 11px; }
+@media (max-width: 900px) {
+  .dxz-eng .eng-calc-grid { grid-template-columns: minmax(0, 1fr); }
+  .dxz-eng .eng-result { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .dxz-eng { padding: 0 16px 48px; }
+  .dxz-eng .eng-hero { padding-top: 34px; }
+  .dxz-eng .eng-card { border-radius: 16px; }
+  .dxz-eng .eng-result { padding: 20px 17px; }
+  .dxz-eng .eng-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .dxz-eng .eng-card-head { gap: 11px; }
+  .dxz-eng .eng-num { flex-basis: 36px; width: 36px; height: 36px; }
+  .dxz-eng .eng-actions .eng-btn, .dxz-eng .eng-cta-actions .eng-btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dxz-eng .eng-btn { transition: none; }
+}
+</style>
+
+<nav class="eng-crumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="https://dxzchina.com/">Home</a></li>
+    <li><a href="https://dxzchina.com/resources/">Resources</a></li>
+    <li aria-current="page">Throw Distance &amp; Voltage Drop Calculator</li>
+  </ol>
+</nav>
+
+<header class="eng-hero">
+  <p class="eng-eyebrow">DXZ Engineering Tools / Photometry &amp; DC wiring</p>
+  <p class="eng-lead">DXZ Lighting’s free engineering calculators estimate LED beam reach from peak intensity and target illuminance, and DC voltage drop in a two-wire harness. Enter a candela value from a photometric report, or the supply voltage, power, cable length and cross-section. Each result shows its formula and limits. The defaults are worked examples, not product specifications; check a dated report and the final installation before choosing a light or cable.</p>
+  <nav class="eng-jump" aria-label="On this page">
+    <a href="#eng-photo">Beam reach &amp; illuminance</a>
+    <a href="#eng-vd">DC voltage drop</a>
+    <a href="#eng-method">Formulas &amp; limits</a>
+  </nav>
+  <p class="eng-privacy">Runs in your browser. This tool does not submit or store your inputs.</p>
+</header>
+
+<section class="eng-card" id="eng-photo" aria-labelledby="eng-photo-title">
+  <div class="eng-card-head">
+    <span class="eng-num" aria-hidden="true">01</span>
+    <div>
+      <h2 id="eng-photo-title">Beam reach and illuminance</h2>
+      <p class="eng-card-intro">Use peak intensity in the beam direction, not total lumens. Find the distance for a target illuminance, or estimate illuminance at a known distance.</p>
+    </div>
+  </div>
+  <div class="eng-calc-grid">
+    <form class="eng-form" id="eng-photo-form" novalidate>
+      <fieldset>
+        <legend>What do you want to calculate?</legend>
+        <div class="eng-segments">
+          <label class="eng-seg"><input type="radio" name="eng-photo-mode" value="distance" checked><span>Distance for a target lux</span></label>
+          <label class="eng-seg"><input type="radio" name="eng-photo-mode" value="lux"><span>Lux at a known distance</span></label>
+        </div>
+      </fieldset>
+      <div class="eng-field" style="margin-top:18px">
+        <label for="eng-cd">Peak luminous intensity (cd)</label>
+        <input id="eng-cd" name="eng-cd" type="number" inputmode="decimal" min="0" step="any" value="12000" autocomplete="off" aria-describedby="eng-cd-help">
+        <small id="eng-cd-help">From a photometric report at the relevant drive setting and direction. Default: 12,000 cd example.</small>
+      </div>
+      <div class="eng-row">
+        <div class="eng-field" id="eng-lux-wrap">
+          <label for="eng-lux">Target illuminance (lx)</label>
+          <input id="eng-lux" name="eng-lux" type="number" inputmode="decimal" min="0" step="any" value="5" autocomplete="off">
+          <small>Illuminance on the target surface.</small>
+        </div>
+        <div class="eng-field" id="eng-dist-wrap" hidden>
+          <label for="eng-dist">Distance to the surface (m)</label>
+          <input id="eng-dist" name="eng-dist" type="number" inputmode="decimal" min="0" step="any" value="10" autocomplete="off" disabled>
+          <small>Along the beam axis, in metres.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-angle">Incidence angle (°)</label>
+          <input id="eng-angle" name="eng-angle" type="number" inputmode="decimal" min="0" max="89.999" step="any" value="0" autocomplete="off" aria-describedby="eng-angle-help">
+          <small id="eng-angle-help">0° = target perpendicular to the beam axis.</small>
+        </div>
+      </div>
+      <p class="eng-error" id="eng-photo-error" role="alert" hidden></p>
+      <div class="eng-actions">
+        <button class="eng-btn eng-btn--primary" type="submit">Calculate beam reach</button>
+        <button class="eng-btn eng-btn--quiet" type="button" id="eng-photo-reset">Reset example</button>
+      </div>
+    </form>
+    <div class="eng-result" aria-labelledby="eng-photo-label">
+      <p class="eng-result-kicker" id="eng-photo-label">Estimated distance to 5 lx</p>
+      <output class="eng-result-value" id="eng-photo-value" for="eng-cd eng-lux eng-angle" aria-live="polite" aria-atomic="true">48.99 m</output>
+      <p class="eng-result-detail" id="eng-photo-detail">d = √(12,000 × cos 0° ÷ 5) = 48.99 m</p>
+      <p class="eng-result-note">Point-source estimate with no losses. It is not a guaranteed visibility range or a product specification.</p>
+    </div>
+  </div>
+  <p class="eng-example-note">Worked example, not a DXZ product claim: 12,000 cd toward a perpendicular target gives 48.99 m at 5 lx and 109.54 m at 1 lx. For measured examples and their test conditions, see <a href="https://dxzchina.com/dxz-laboratory/research-library/off-road-light-test-data/">DXZ off-road light test records</a>.</p>
+</section>
+
+<section class="eng-card" id="eng-vd" aria-labelledby="eng-vd-title">
+  <div class="eng-card-head">
+    <span class="eng-num" aria-hidden="true">02</span>
+    <div>
+      <h2 id="eng-vd-title">DC harness voltage drop</h2>
+      <p class="eng-card-intro">Estimate the resistive drop in a two-wire DC branch from the supply to the load. Enter power or current, then check the receiving voltage and wire loss.</p>
+    </div>
+  </div>
+  <div class="eng-calc-grid">
+    <form class="eng-form" id="eng-vd-form" novalidate>
+      <fieldset>
+        <legend>How is the current defined?</legend>
+        <div class="eng-segments">
+          <label class="eng-seg"><input type="radio" name="eng-vd-mode" value="power" checked><span>From input power (W)</span></label>
+          <label class="eng-seg"><input type="radio" name="eng-vd-mode" value="current"><span>Direct current (A)</span></label>
+        </div>
+      </fieldset>
+      <div class="eng-row" style="margin-top:18px">
+        <div class="eng-field">
+          <label for="eng-supply">Supply voltage (V)</label>
+          <input id="eng-supply" name="eng-supply" type="number" inputmode="decimal" min="0" step="any" value="12" autocomplete="off">
+          <small>Voltage at the supply end of this branch.</small>
+        </div>
+        <div class="eng-field" id="eng-power-wrap">
+          <label for="eng-power">Input power (W)</label>
+          <input id="eng-power" name="eng-power" type="number" inputmode="decimal" min="0" step="any" value="46" autocomplete="off">
+          <small>Lamp or load input power at the operating voltage.</small>
+        </div>
+        <div class="eng-field" id="eng-current-wrap" hidden>
+          <label for="eng-current">Current (A)</label>
+          <input id="eng-current" name="eng-current" type="number" inputmode="decimal" min="0" step="any" value="3.833" autocomplete="off" disabled>
+          <small>Steady-state current for this branch.</small>
+        </div>
+      </div>
+      <div class="eng-row">
+        <div class="eng-field">
+          <label for="eng-length">One-way cable length (m)</label>
+          <input id="eng-length" name="eng-length" type="number" inputmode="decimal" min="0" step="any" value="5" autocomplete="off">
+          <small>Distance from supply to load, not the round-trip length.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-area">Conductor cross-section (mm²)</label>
+          <input id="eng-area" name="eng-area" type="number" inputmode="decimal" min="0" step="any" value="2.5" autocomplete="off">
+          <small>Area of each conductor in the pair.</small>
+        </div>
+      </div>
+      <div class="eng-row">
+        <div class="eng-field">
+          <label for="eng-material">Conductor material</label>
+          <select id="eng-material" name="eng-material">
+            <option value="copper" selected>Copper</option>
+            <option value="aluminium">Aluminium</option>
+          </select>
+          <small>Uses the material’s 20 °C resistivity and temperature coefficient.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-temp">Conductor temperature (°C)</label>
+          <input id="eng-temp" name="eng-temp" type="number" inputmode="decimal" min="-40" max="125" step="any" value="20" autocomplete="off" aria-describedby="eng-temp-help">
+          <small id="eng-temp-help">Conductor temperature, not ambient. Model range: −40 to 125 °C.</small>
+        </div>
+      </div>
+      <p class="eng-error" id="eng-vd-error" role="alert" hidden></p>
+      <p class="eng-warning" id="eng-vd-warning" role="status" hidden></p>
+      <div class="eng-actions">
+        <button class="eng-btn eng-btn--primary" type="submit">Calculate voltage drop</button>
+        <button class="eng-btn eng-btn--quiet" type="button" id="eng-vd-reset">Reset example</button>
+      </div>
+    </form>
+    <div class="eng-result" aria-labelledby="eng-vd-result-label">
+      <p class="eng-result-kicker" id="eng-vd-result-label">Estimated voltage drop</p>
+      <output class="eng-result-value" id="eng-vd-value" for="eng-supply eng-power eng-length eng-area eng-material eng-temp" aria-live="polite" aria-atomic="true">0.264 V</output>
+      <p class="eng-result-percent"><span id="eng-vd-percent">2.20%</span> of the supply voltage</p>
+      <dl class="eng-metrics">
+        <div><dt>Current</dt><dd id="eng-vd-current">3.833 A</dd></div>
+        <div><dt>Receiving voltage</dt><dd id="eng-vd-receiving">11.736 V</dd></div>
+        <div><dt>Loop resistance</dt><dd id="eng-vd-resistance">0.06896 Ω</dd></div>
+        <div><dt>Wire power loss</dt><dd id="eng-vd-loss">1.013 W</dd></div>
+      </dl>
+      <p class="eng-context" id="eng-vd-context">12 V · 46 W · 5 m one-way · 2.5 mm² Cu · 20 °C · 10 m total conductor length</p>
+    </div>
+  </div>
+  <p class="eng-example-note">Worked example, not a product or installation specification: 46 W on 12 V through 5 m of 2.5 mm² copper at 20 °C gives a 0.264 V drop (2.20%). The same power, length and copper area on 24 V gives 0.132 V (0.55%).</p>
+</section>
+
+<div id="eng-method">
+<section class="eng-explainer" aria-labelledby="eng-photo-method">
+  <p class="eng-eyebrow">Formulas &amp; limits / 01</p>
+  <h2 id="eng-photo-method">What does the throw-distance result assume?</h2>
+  <p>For a point source aimed at a surface, illuminance falls with the square of distance and with the cosine of the incidence angle. The calculator uses these two forms:</p>
+  <div class="eng-formula" aria-label="Photometric formulas">
+    <span>E = I × cos(α) ÷ d²</span>
+    <span>d = √(I × cos(α) ÷ E)</span>
+  </div>
+  <p><strong>E</strong> is illuminance in lux, <strong>I</strong> is peak luminous intensity in candela, <strong>d</strong> is distance in metres, and <strong>α</strong> is the angle between the beam axis and the target surface normal. At α = 0° the target is perpendicular to the beam. The model accepts angles from 0° up to, but not including, 90°; at 90° the cosine term is zero.</p>
+  <ul>
+    <li><strong>Use the right intensity.</strong> Candela describes output in a direction. Total lumens cannot identify peak intensity or the shape of the beam; use a photometric report for the beam direction, drive setting and configuration you are evaluating.</li>
+    <li><strong>This is an inverse-square estimate.</strong> It omits atmospheric loss, dirt or lens degradation, reflections, glare, driver ageing and any nonuniformity across the beam. A result is a calculation, not a guaranteed visibility distance or a compliance claim.</li>
+    <li><strong>Check the whole beam for a lighting layout.</strong> The result describes the beam-axis point. Beam maps and illuminance contours show coverage around it. See the <a href="https://dxzchina.com/dxz-laboratory/research-library/goniophotometer-testing/">DXZ goniophotometer testing method</a> and the <a href="https://dxzchina.com/dxz-laboratory/research-library/lumens-vs-candela-vs-lux/">guide to lumens, candela and lux</a>.</li>
+  </ul>
+</section>
+
+<section class="eng-explainer" aria-labelledby="eng-vd-method">
+  <p class="eng-eyebrow">Formulas &amp; limits / 02</p>
+  <h2 id="eng-vd-method">How is the DC voltage drop calculated?</h2>
+  <p>The model treats the circuit as one outbound and one return conductor of equal cross-section. The current travels the loop length, so a 5 m one-way run uses 10 m of conductor resistance.</p>
+  <div class="eng-formula" aria-label="DC voltage-drop formulas">
+    <span>I = P ÷ V</span>
+    <span>ρ(T) = ρ₂₀ × [1 + α × (T − 20)]</span>
+    <span>R = ρ(T) × 2L ÷ A</span>
+    <span>Vdrop = I × R　　Vdrop% = 100 × Vdrop ÷ V</span>
+    <span>Vload = V − Vdrop　　Pwire = I² × R</span>
+  </div>
+  <p><strong>V</strong> is supply voltage in volts, <strong>P</strong> is input power in watts, <strong>I</strong> is current in amperes, <strong>L</strong> is one-way length in metres, and <strong>A</strong> is conductor cross-section in mm². <strong>T</strong> is the assumed conductor temperature, not the ambient temperature. The resistivity at 20 °C and temperature coefficient are 0.01724 Ω·mm²/m and 0.00393 /°C for copper, and 0.02826 Ω·mm²/m and 0.00403 /°C for aluminium.</p>
+  <ul>
+    <li><strong>Power mode assumes a steady-state input power.</strong> It derives current as P ÷ V. Driver efficiency is already included if P is the lamp’s rated input power. Do not substitute nominal LED-chip power for input power. Current mode uses the value you enter.</li>
+    <li><strong>The model covers conductor resistance only.</strong> It does not include connectors, terminals, fuses, switches, contact resistance, a separate chassis return, PWM ripple, inrush current or battery internal resistance. It assumes both conductors have the same area and temperature.</li>
+    <li><strong>It does not select a cable or fuse.</strong> Voltage drop is only one check. Ampacity, insulation and temperature rating, bundling, fusing, short-circuit protection, local rules and the lamp’s input-voltage range also matter. Confirm the final circuit with a qualified person and the applicable requirements.</li>
+    <li><strong>Temperature is an input, not a prediction.</strong> The linear resistivity model is used over −40 to 125 °C. Real conductor heating depends on load, ambient conditions, installation and thermal design; it is not calculated here.</li>
+  </ul>
+  <p>In the worked example, 46 W on 12 V draws 3.833 A. With 5 m one-way, 2.5 mm² copper at 20 °C, the loop is 10 m, R is 0.06896 Ω and the drop is 0.264 V, or 2.20% of 12 V. The receiving voltage is 11.736 V and the wire loss is 1.013 W. At 24 V, the same power draws half the current and the drop is about one quarter. There is no universal acceptable drop percentage: check the lamp’s specified input range and the vehicle or equipment requirements.</p>
+</section>
+
+<section class="eng-explainer eng-faq" aria-labelledby="eng-faq-title">
+  <p class="eng-eyebrow">Quick answers</p>
+  <h2 id="eng-faq-title">Calculator questions</h2>
+  <h3>What is the difference between candela and lux here?</h3>
+  <p>Candela is the luminous intensity toward the target; lux is the illuminance arriving per unit area of that target. Enter peak intensity from the beam direction you are evaluating. The calculator applies E = I × cos(α) ÷ d²; it does not convert total lumens into a guaranteed beam distance.</p>
+  <h3>Is the throw-distance result a guaranteed visibility range?</h3>
+  <p>No. It is an inverse-square estimate for a point source with no losses. Visibility also depends on beam distribution, aim, ambient light, target reflectance and contrast, atmospheric conditions and the observer. Use measured beam maps for coverage and treat this output as a planning estimate only.</p>
+  <h3>Why is the drop lower at 24 V than at 12 V?</h3>
+  <p>For the same power, current is inversely proportional to voltage. Doubling the supply from 12 V to 24 V halves the current; because conductor loss is I²R, the loss falls to about one quarter for the same cable and temperature. The worked examples show 2.20% at 12 V and 0.55% at 24 V. Check the lamp’s input range before changing supply voltage.</p>
+  <h3>Does this choose a wire size, fuse or connector?</h3>
+  <p>No. It estimates voltage drop for the conductor area, length, material and temperature you enter. It does not establish ampacity, insulation suitability, fusing, short-circuit protection or compliance. Select and verify those items against the full circuit and the requirements applicable to your installation.</p>
+  <h3>Are my inputs sent to DXZ?</h3>
+  <p>No. Both calculations run locally in your browser. The tool does not submit or store the values you enter. DXZ receives information only if you choose a contact link and send it through the normal website form or email.</p>
+</section>
+</div>
+
+<section class="eng-cta" aria-labelledby="eng-cta-title">
+  <p class="eng-eyebrow">From estimate to specification</p>
+  <h2 id="eng-cta-title">Have a real beam or wiring case?</h2>
+  <p>Tell DXZ your equipment, supply voltage, mounting point and target distance. For a beam check, include the measured candela value and the report configuration if you have them. For a wiring check, include cable length, conductor area and the lamp’s required input range.</p>
+  <div class="eng-cta-actions">
+    <a class="eng-btn eng-btn--primary" href="https://dxzchina.com/request-quote/">Request a quote</a>
+    <a class="eng-btn" href="https://dxzchina.com/resources/led-work-light-selector/">Open the LED Work Light Selector</a>
+  </div>
+  <p class="eng-cta-foot">Need beam angle, beam spread or 12/24/48 V amp draw? The official selector covers those estimates. For a technical question, <a href="https://dxzchina.com/contact/">contact DXZ Lighting</a>.</p>
+</section>
+
+<section class="eng-sources" aria-labelledby="eng-sources-title">
+  <h2 id="eng-sources-title" style="font-size:1.05rem;margin:0 0 10px;color:#f0f5fa">Sources and open calculation logic</h2>
+  <p>These tools implement formulas documented in the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators">DXZ Automotive Lighting Calculators</a> repository. Read the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/README.md">methods and worked examples</a>, or inspect the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/src/photometry.js">photometry source</a> and <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/src/voltage_drop.js">voltage-drop source</a>. The code is MIT-licensed; documentation and example data are CC BY 4.0.</p>
+  <p>For published measurements rather than formula examples, read <a href="https://dxzchina.com/dxz-laboratory/research-library/off-road-light-test-data/">Off-Road Light Test Records</a> and <a href="https://dxzchina.com/dxz-laboratory/research-library/batch-consistency-test-data/">Repeat Measurements in Selected Models</a>. Each page states its models, test conditions and limits.</p>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('eng-tools');
+  if (!root) return;
+  var byId = function (id) { return document.getElementById(id); };
+  var showError = function (element, message) { element.textContent = message; element.hidden = false; };
+  var clearError = function (element) { element.textContent = ''; element.hidden = true; };
+  var fmt = function (value, digits) {
+    if (!Number.isFinite(value)) return '—';
+    var abs = Math.abs(value);
+    if (abs !== 0 && (abs >= 1e8 || abs < 1e-4)) return value.toExponential(3);
+    return value.toLocaleString('en-US', { maximumFractionDigits: digits });
+  };
+  var fmtFixed = function (value, digits) {
+    if (!Number.isFinite(value)) return '—';
+    var abs = Math.abs(value);
+    if (abs >= 1e8) return value.toExponential(3);
+    return value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  };
+  var readPositive = function (id, message) {
+    var raw = byId(id).value.trim();
+    if (raw === '') throw new Error(message);
+    var value = Number(raw);
+    if (!Number.isFinite(value) || value <= 0) throw new Error(message);
+    return value;
+  };
+
+  var photoForm = byId('eng-photo-form');
+  var photoError = byId('eng-photo-error');
+  var photoModes = root.querySelectorAll('input[name="eng-photo-mode"]');
+  var photoMode = function () { return root.querySelector('input[name="eng-photo-mode"]:checked').value; };
+  var syncPhotoMode = function () {
+    var distanceMode = photoMode() === 'distance';
+    byId('eng-lux-wrap').hidden = !distanceMode;
+    byId('eng-lux').disabled = !distanceMode;
+    byId('eng-dist-wrap').hidden = distanceMode;
+    byId('eng-dist').disabled = distanceMode;
+  };
+  var calculatePhoto = function () {
+    clearError(photoError);
+    try {
+      var cd = readPositive('eng-cd', 'Enter a peak luminous intensity greater than 0 cd.');
+      var angleRaw = byId('eng-angle').value.trim();
+      if (angleRaw === '') throw new Error('Enter an incidence angle from 0° to less than 90°.');
+      var angle = Number(angleRaw);
+      if (!Number.isFinite(angle) || angle < 0 || angle >= 90) throw new Error('Enter an incidence angle from 0° to less than 90°.');
+      var cosine = Math.cos(angle * Math.PI / 180);
+      var mode = photoMode();
+      var value;
+      var output;
+      var label;
+      var detail;
+      if (mode === 'distance') {
+        var targetLux = readPositive('eng-lux', 'Enter a target illuminance greater than 0 lx.');
+        value = Math.sqrt((cd * cosine) / targetLux);
+        output = fmt(value, value < 1 ? 4 : 2) + ' m';
+        label = 'Estimated distance to ' + fmt(targetLux, 3) + ' lx';
+        detail = 'd = √(' + fmt(cd, 2) + ' × cos ' + fmt(angle, 2) + '° ÷ ' + fmt(targetLux, 3) + ') = ' + output;
+      } else {
+        var distance = readPositive('eng-dist', 'Enter a distance to the surface greater than 0 m.');
+        value = (cd * cosine) / (distance * distance);
+        output = fmt(value, 3) + ' lx';
+        label = 'Estimated illuminance at ' + fmt(distance, 3) + ' m';
+        detail = 'E = ' + fmt(cd, 2) + ' × cos ' + fmt(angle, 2) + '° ÷ ' + fmt(distance, 3) + '² = ' + output;
+      }
+      byId('eng-photo-label').textContent = label;
+      byId('eng-photo-value').textContent = output;
+      byId('eng-photo-detail').textContent = detail;
+    } catch (error) {
+      byId('eng-photo-label').textContent = 'Check the inputs';
+      byId('eng-photo-value').textContent = '—';
+      byId('eng-photo-detail').textContent = 'Correct the highlighted calculation input to update this estimate.';
+      showError(photoError, error.message);
+    }
+  };
+  photoForm.addEventListener('submit', function (event) { event.preventDefault(); calculatePhoto(); });
+  photoForm.addEventListener('input', function (event) {
+    if (event.target.name === 'eng-photo-mode') syncPhotoMode();
+    calculatePhoto();
+  });
+  byId('eng-photo-reset').addEventListener('click', function () {
+    photoForm.reset();
+    byId('eng-cd').value = '12000';
+    byId('eng-lux').value = '5';
+    byId('eng-dist').value = '10';
+    byId('eng-angle').value = '0';
+    syncPhotoMode();
+    calculatePhoto();
+  });
+
+  var vdForm = byId('eng-vd-form');
+  var vdError = byId('eng-vd-error');
+  var vdWarning = byId('eng-vd-warning');
+  var vdModes = root.querySelectorAll('input[name="eng-vd-mode"]');
+  var vdMode = function () { return root.querySelector('input[name="eng-vd-mode"]:checked').value; };
+  var syncVdMode = function () {
+    var powerMode = vdMode() === 'power';
+    byId('eng-power-wrap').hidden = !powerMode;
+    byId('eng-power').disabled = !powerMode;
+    byId('eng-current-wrap').hidden = powerMode;
+    byId('eng-current').disabled = powerMode;
+  };
+  var calculateVd = function () {
+    clearError(vdError);
+    vdWarning.hidden = true;
+    vdWarning.textContent = '';
+    try {
+      var voltage = readPositive('eng-supply', 'Enter a supply voltage greater than 0 V.');
+      var current;
+      var power = null;
+      if (vdMode() === 'power') {
+        power = readPositive('eng-power', 'Enter an input power greater than 0 W.');
+        current = power / voltage;
+      } else {
+        current = readPositive('eng-current', 'Enter a current greater than 0 A.');
+      }
+      var length = readPositive('eng-length', 'Enter a one-way cable length greater than 0 m.');
+      var area = readPositive('eng-area', 'Enter a conductor cross-section greater than 0 mm².');
+      var tempRaw = byId('eng-temp').value.trim();
+      if (tempRaw === '') throw new Error('Enter a conductor temperature from −40 to 125 °C.');
+      var temp = Number(tempRaw);
+      if (!Number.isFinite(temp) || temp < -40 || temp > 125) throw new Error('Enter a conductor temperature from −40 to 125 °C.');
+      var material = byId('eng-material').value;
+      var materials = {
+        copper: { name: 'Cu', rho20: 0.01724, alpha: 0.00393 },
+        aluminium: { name: 'Al', rho20: 0.02826, alpha: 0.00403 }
+      };
+      if (!Object.prototype.hasOwnProperty.call(materials, material)) throw new Error('Choose copper or aluminium.');
+      var props = materials[material];
+      var rho = props.rho20 * (1 + props.alpha * (temp - 20));
+      var loopLength = 2 * length;
+      var resistance = (rho * loopLength) / area;
+      var drop = current * resistance;
+      var percent = (100 * drop) / voltage;
+      var receiving = voltage - drop;
+      var wireLoss = current * current * resistance;
+      byId('eng-vd-value').textContent = fmt(drop, drop < 1 ? 3 : 2) + ' V';
+      byId('eng-vd-percent').textContent = fmtFixed(percent, 2) + '%';
+      byId('eng-vd-current').textContent = fmt(current, 3) + ' A';
+      byId('eng-vd-receiving').textContent = fmt(receiving, 3) + ' V';
+      byId('eng-vd-resistance').textContent = fmt(resistance, 5) + ' Ω';
+      byId('eng-vd-loss').textContent = fmt(wireLoss, 3) + ' W';
+      byId('eng-vd-context').textContent = fmt(voltage, 2) + ' V · ' + (power === null ? fmt(current, 3) + ' A' : fmt(power, 2) + ' W') + ' · ' + fmt(length, 3) + ' m one-way · ' + fmt(area, 3) + ' mm² ' + props.name + ' · ' + fmt(temp, 1) + ' °C · ' + fmt(loopLength, 3) + ' m total conductor length';
+      byId('eng-vd-value').setAttribute('for', 'eng-supply ' + (power === null ? 'eng-current' : 'eng-power') + ' eng-length eng-area eng-material eng-temp');
+      if (receiving <= 0) {
+        vdWarning.textContent = 'The estimated drop is at least the supply voltage, so the receiving voltage is zero or negative. Check the current, length and conductor area; this resistive estimate is not meaningful for selecting that circuit.';
+        vdWarning.hidden = false;
+      }
+    } catch (error) {
+      byId('eng-vd-value').textContent = '—';
+      byId('eng-vd-percent').textContent = '—';
+      byId('eng-vd-current').textContent = '—';
+      byId('eng-vd-receiving').textContent = '—';
+      byId('eng-vd-resistance').textContent = '—';
+      byId('eng-vd-loss').textContent = '—';
+      byId('eng-vd-context').textContent = 'Correct the calculation input to update this estimate.';
+      showError(vdError, error.message);
+    }
+  };
+  vdForm.addEventListener('submit', function (event) { event.preventDefault(); calculateVd(); });
+  vdForm.addEventListener('input', function (event) {
+    if (event.target.name === 'eng-vd-mode') syncVdMode();
+    calculateVd();
+  });
+  byId('eng-vd-reset').addEventListener('click', function () {
+    vdForm.reset();
+    byId('eng-supply').value = '12';
+    byId('eng-power').value = '46';
+    byId('eng-current').value = '3.833';
+    byId('eng-length').value = '5';
+    byId('eng-area').value = '2.5';
+    byId('eng-material').value = 'copper';
+    byId('eng-temp').value = '20';
+    syncVdMode();
+    calculateVd();
+  });
+  syncPhotoMode();
+  syncVdMode();
+  calculatePhoto();
+  calculateVd();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/#webapp",
+      "name": "Throw Distance & DC Voltage Drop Calculator",
+      "url": "https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/",
+      "description": "Free DXZ Lighting engineering tools to estimate LED beam reach and illuminance from peak intensity, and DC voltage drop in a two-wire harness.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "featureList": ["Throw distance from peak intensity and target illuminance", "Illuminance at a known distance", "DC voltage drop and receiving voltage"],
+      "publisher": {"@id": "https://dxzchina.com/#organization"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dxzchina.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://dxzchina.com/resources/"},
+        {"@type": "ListItem", "position": 3, "name": "Throw Distance & DC Voltage Drop Calculator", "item": "https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between candela and lux here?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Candela is the luminous intensity toward the target; lux is the illuminance arriving per unit area of that target. Enter peak intensity from the beam direction you are evaluating. The calculator applies E = I × cos(α) ÷ d²; it does not convert total lumens into a guaranteed beam distance."}
+        },
+        {
+          "@type": "Question",
+          "name": "Is the throw-distance result a guaranteed visibility range?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. It is an inverse-square estimate for a point source with no losses. Visibility also depends on beam distribution, aim, ambient light, target reflectance and contrast, atmospheric conditions and the observer. Use measured beam maps for coverage and treat this output as a planning estimate only."}
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the drop lower at 24 V than at 12 V?",
+          "acceptedAnswer": {"@type": "Answer", "text": "For the same power, current is inversely proportional to voltage. Doubling the supply from 12 V to 24 V halves the current; because conductor loss is I²R, the loss falls to about one quarter for the same cable and temperature. The worked examples show 2.20% at 12 V and 0.55% at 24 V. Check the lamp’s input range before changing supply voltage."}
+        },
+        {
+          "@type": "Question",
+          "name": "Does this choose a wire size, fuse or connector?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. It estimates voltage drop for the conductor area, length, material and temperature you enter. It does not establish ampacity, insulation suitability, fusing, short-circuit protection or compliance. Select and verify those items against the full circuit and the requirements applicable to your installation."}
+        },
+        {
+          "@type": "Question",
+          "name": "Are my inputs sent to DXZ?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. Both calculations run locally in your browser. The tool does not submit or store the values you enter. DXZ receives information only if you choose a contact link and send it through the normal website form or email."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</div>
+<!-- /wp:html -->

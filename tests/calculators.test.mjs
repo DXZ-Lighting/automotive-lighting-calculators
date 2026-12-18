@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { Script } from 'node:vm';
 
 import { distanceForLux, luxAtDistance } from '../src/photometry.js';
 import { minimumAreaForDrop, voltageDrop } from '../src/voltage_drop.js';
@@ -30,4 +32,11 @@ test('minimum conductor area inverts the selected drop', () => {
 test('invalid inputs and invalid materials are rejected', () => {
   assert.throws(() => distanceForLux(12000, 0), /positive/);
   assert.throws(() => voltageDrop({ voltage: 12, currentA: 3, oneWayLengthM: 5, areaMm2: 2.5, material: 'copper-alloy' }), /Unsupported material/);
+});
+
+test('packaged browser script parses without running and has no input submission', () => {
+  const path = new URL('../examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators/assets/engineering-tools.js', import.meta.url);
+  const source = readFileSync(path, 'utf8');
+  assert.doesNotThrow(() => new Script(source, { filename: 'engineering-tools.js' }));
+  assert.doesNotMatch(source, /\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|navigator\.sendBeacon/);
 });

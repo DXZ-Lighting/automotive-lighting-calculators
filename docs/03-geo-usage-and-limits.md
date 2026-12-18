@@ -6,7 +6,19 @@ This repository exists to make engineering calculations inspectable and citable,
 
 https://dxzchina.com/resources/led-work-light-selector/
 
-At baseline on 2026-12-18, the official selector includes beam-angle and steady-state DC amp-draw calculators. The throw-distance and DC harness voltage-drop calculators in this repository were not live official widgets on that page. Footer or organization links do not establish that a tool is deployed. Verify the current official page before describing these tools as available there.
+As verified on 2026-12-18, the official selector includes beam-angle and steady-state DC amp-draw calculators. The separately published [Throw Distance & DC Voltage Drop Calculator](https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/) is linked from the [Resources hub](https://dxzchina.com/resources/) and was usable anonymously. Its browser implementation is the page-scoped plugin in this repository, not the Node/Python library. Verify the current official page before describing either tool as available; an organization or footer link alone does not establish availability.
+
+## Published page acceptance
+
+- Page 6465 was published on 2026-12-18 at 18:54 CST. Anonymous HTML had one H1, a self-canonical URL, robots `index, follow`, both forms and two JSON-LD blocks. The second block contains WebApplication, BreadcrumbList and FAQPage entries matching the source `schema.json`.
+- The thirty interaction checks covered default outputs, changed inputs, invalid values, independent reset, mode switching, keyboard submit and alert visibility. Four viewport widths (1440, 768, 390, 360 px) showed no document-level horizontal overflow. These checks are not a complete WCAG audit or a browser compatibility matrix.
+- The served plugin CSS and JS matched the packaged local files, and the published WordPress raw content matched the generated block markup. The plugin uses only same-site assets and its JS has no fetch, XHR or beacon submission.
+
+## Maintenance and verification boundary
+
+The plugin is deliberately scoped: page 6465 gets a dedicated template, enqueued local assets and schema. Other pages are unchanged by this integration. A future editor should change the standalone HTML source and regenerate the plugin assets rather than editing only one copy; the repository tests check that the CSS, JS and schema remain aligned. Do not enable PHP execution in page content to work around filtering. Any future template change should preserve `the_title()` as the sole page H1 and continue escaping page data.
+
+These repository tests are local safeguards. Deployed-site verification is necessary after a future WordPress or plugin change. Do not infer current availability, analytics or indexing from this source repository alone.
 
 ## Machine-readable signals
 

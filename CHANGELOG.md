@@ -2,6 +2,22 @@
 
 All notable changes to this repository are documented here.
 
+## 0.2.0 - 2026-12-18
+
+### Added
+
+- Page-scoped WordPress integration under `examples/wordpress-engineering-calculators-plugin/` and matching deployable ZIP. It loads local CSS/JS on page 6465, uses its own template, and renders the schema JSON on that page.
+- Repository checks for plugin scope, asset parity with the standalone HTML, browser code without network submission, schema URLs, and safeguards around the template's page content output. These are local checks, not a deployed-site security audit.
+- A status note distinguishing the 2026-12-18 browser verification from later maintenance.
+
+### Notes
+
+- The 30 browser interaction checks and four responsive widths were run in an anonymous browser session against the public page; detailed results live in the DXZ GEO recheck report, not in this repository's CI.
+- The official Resources hub now links both the existing selector and the new calculator. A real click on the new entry opened the page with the default 0.264 V and 48.99 m results.
+- No change to the portable formula scope: the browser integration is a two-conductor, single-circuit, one-way-length model. The library's `conductorPairs` parameter is a separate reference-library option, not a browser input.
+- GitHub Actions remains unactivated. Workflow files may be present locally, but the current write credential lacks permission to publish `.github/workflows`. No workflow run is claimed.
+- The release date is the date of the published-site and working-copy verification. Remote commit identity is recorded separately in the DXZ GEO recheck report.
+
 ## 0.1.0 - 2026-12-18
 
 ### Added
