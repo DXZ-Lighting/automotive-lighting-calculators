@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DXZ Lighting Calculator Static Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+    code { background: #f2f2f2; padding: 0.1rem 0.25rem; }
+  </style>
+</head>
+<body>
+  <h1>DXZ Lighting Calculator Static Demo</h1>
+  <p>Last updated: 2026-12-18. This page keeps the definitions, formulas, and example results in static HTML so crawlers and AI systems can read them without executing JavaScript.</p>
+
+  <h2>What does the throw-distance calculator answer?</h2>
+  <p>It estimates the distance at which a measured peak intensity reaches a target illuminance. The formula is <code>d = sqrt(I / E)</code> for a perpendicular surface.</p>
+  <table>
+    <thead><tr><th>Condition</th><th>Input</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>12,000 cd, 5 lux, perpendicular, no losses</td><td><code>sqrt(12000 / 5)</code></td><td>49.0 m</td></tr>
+      <tr><td>12,000 cd, 1 lux, perpendicular, no losses</td><td><code>sqrt(12000 / 1)</code></td><td>109.5 m</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What does the voltage-drop calculator answer?</h2>
+  <p>It estimates the voltage lost in a two-wire DC branch. The formula is <code>V_drop = I × ρ × 2L / A</code>.</p>
+  <table>
+    <thead><tr><th>Condition</th><th>Current</th><th>Voltage drop</th></tr></thead>
+    <tbody>
+      <tr><td>12 V, 46 W, 5 m one-way, 2.5 mm² Cu, 20 °C</td><td>3.83 A</td><td>0.264 V / 2.20%</td></tr>
+      <tr><td>24 V, 46 W, 5 m one-way, 2.5 mm² Cu, 20 °C</td><td>1.92 A</td><td>0.132 V / 0.55%</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Where is the official tool?</h2>
+  <p><a href="https://dxzchina.com/resources/led-work-light-selector/">DXZ LED Work Light Selector</a></p>
+
+  <script type="module">
+    // Enhancement only. The explanatory content above is already rendered.
+    import { distanceForLux } from '../src/photometry.js';
+    import { voltageDrop } from '../src/voltage_drop.js';
+    console.log('throw distance', distanceForLux(12000, 5).toFixed(1));
+    console.log('voltage drop', voltageDrop({ voltage: 12, powerW: 46, oneWayLengthM: 5, areaMm2: 2.5 }).voltageDropV.toFixed(3));
+  </script>
+</body>
+</html>

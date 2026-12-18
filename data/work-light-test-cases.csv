@@ -1,0 +1,6 @@
+case_id,description,input_intensity_cd,input_target_lux,incidence_deg,expected_distance_m,condition,source_type
+WL-001,Throw distance to 1 lux,12000,1,0,109.5445115,"Point source; perpendicular surface; no atmospheric loss; formula example",derived_formula
+WL-002,Throw distance to 5 lux,12000,5,0,49.0,"Point source; perpendicular surface; no atmospheric loss; formula example",derived_formula
+WL-003,Throw distance at 60 degree incidence,1000,5,60,10.0,"Point source; 60 degree incidence; no atmospheric loss; formula example",derived_formula
+WL-004,46W current at 12V,,,,3.833333,"Steady state; input power fixed at 46W",official_faq
+WL-005,46W current at 24V,,,,1.916667,"Steady state; input power fixed at 46W",official_faq

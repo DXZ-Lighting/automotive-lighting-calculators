@@ -1,0 +1,4 @@
+case_id,description,voltage_v,power_w,current_a,one_way_length_m,area_mm2,material,temperature_c,expected_drop_v,expected_drop_percent,condition
+VD-001,12V 46W lamp on 2.5mm2 copper,12,46,,5,2.5,copper,20,0.264342,2.20285,"Two-wire circuit; 20C copper rho=0.01724 ohm mm2/m"
+VD-002,24V 46W lamp on 2.5mm2 copper,24,46,,5,2.5,copper,20,0.132171,0.55071,"Two-wire circuit; 20C copper rho=0.01724 ohm mm2/m"
+VD-003,12V 20A branch on 4mm2 copper,12,,20,3,4,copper,20,0.2586,2.155,"Two-wire circuit; 20C copper rho=0.01724 ohm mm2/m"

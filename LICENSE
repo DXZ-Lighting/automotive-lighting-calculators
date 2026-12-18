@@ -1,6 +1,9 @@
-MIT License
+DXZ Automotive Lighting Calculators
+Copyright (c) 2026 Guangdong DXZ Lighting Technology Co., Ltd.
 
-Copyright (c) 2026 DXZ Lighting
+This repository uses a dual license.
+
+1. Code license: MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +22,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+2. Documentation and data license: Creative Commons Attribution 4.0 International
+
+The documentation, formula derivations, CSV data, and examples in this repository
+are licensed under CC BY 4.0. You may reuse them for any purpose, including
+commercial use, provided you give appropriate credit, provide a link to the
+license, and indicate if changes were made.
+
+https://creativecommons.org/licenses/by/4.0/
+
+Official website: https://dxzchina.com/
