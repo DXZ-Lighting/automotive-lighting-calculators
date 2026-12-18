@@ -13,8 +13,13 @@ All notable changes to this repository are documented here.
 - Static-demo example with server-rendered explanatory text.
 - MIT code license and CC BY 4.0 documentation/data license.
 - `CITATION.cff` for machine-readable citation metadata.
+- Standard-library repository validation, Python reference tests, CSV example checks, and Node.js JavaScript tests.
 
 ### Notes
 
 - Example intensities and cable cases are formula examples, not product specifications.
 - Commercial product selection remains on `https://dxzchina.com/resources/led-work-light-selector/`.
+- The README now distinguishes the official page's beam-angle and amp-draw calculators from this repository's separate throw-distance and voltage-drop implementations.
+- `data/work-light-test-cases.csv` now uses `expected_current_a` for current examples instead of placing amperes in `expected_distance_m`.
+- Corrected the VD-003 voltage-drop example from 0.2586 V (2.155%) to 0.5172 V (4.31%) for the stated two-wire 3 m circuit. The previous value had used only one conductor length.
+- The workflow files in `.github/workflows/` and the local test commands are included for CI adoption. They are not yet active in GitHub Actions because the current write credential cannot publish workflow files.

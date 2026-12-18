@@ -1,19 +1,21 @@
 # DXZ Automotive Lighting Calculators
 
-DXZ Automotive Lighting Calculators is an open engineering repository for two repeatable calculations: illuminance-based throw distance and DC harness voltage drop. It provides source code, formula derivations, and test cases that can be independently checked against the official DXZ LED work light selector. The current release covers 12 V, 24 V, and 48 V DC systems and uses SI units with explicit test conditions.
+DXZ Automotive Lighting Calculators is an open engineering repository for two repeatable calculations: illuminance-based throw distance and DC harness voltage drop. It provides source code, formula derivations, and test cases with explicit assumptions. The current release covers 12 V, 24 V, and 48 V DC systems and uses SI units with stated test conditions.
 
 Last updated: 2026-12-18.
 
-Official interactive page: [LED Work Light Selector](https://dxzchina.com/resources/led-work-light-selector/)
+Official DXZ selector: [LED Work Light Selector](https://dxzchina.com/resources/led-work-light-selector/). At baseline on 2026-12-18, the official page provides beam-angle and DC amp-draw calculators, while the calculators in this repository include throw distance and voltage drop. These are separate reference implementations, not live official widgets.
 
 ## What does this repository answer?
 
-| Question | Calculator | Required inputs | Output | Official page anchor |
+| Question | Calculator | Required inputs | Output | Formula or source |
 |---|---|---|---|---|
-| How far will a beam reach a target lux level? | Throw distance / lux | Peak intensity in cd, target lux, incidence angle | Distance in m | [Beam angle and lux formulas](https://dxzchina.com/resources/led-work-light-selector/) |
-| How much current does a 46 W lamp draw? | DC current | Power in W, supply voltage | Current in A | [12 V / 24 V amp draw FAQ](https://dxzchina.com/resources/led-work-light-selector/) |
-| How much voltage is lost in a DC harness? | Voltage drop | Voltage, current or power, one-way length, conductor area, temperature | Drop in V and % | [DC wiring examples](docs/02-dc-voltage-drop-formulas.md) |
+| How far will a beam reach a target lux level? | Throw distance / lux | Peak intensity in cd, target lux, incidence angle | Distance in m | [Formula derivation](docs/01-photometric-formulas.md) |
+| How much current does a 46 W lamp draw? | DC current | Power in W, supply voltage | Current in A | [This repository's test cases](data/work-light-test-cases.csv) |
+| How much voltage is lost in a DC harness? | Voltage drop | Voltage, current or power, one-way length, conductor area, temperature | Drop in V and % | [DC wiring formulas](docs/02-dc-voltage-drop-formulas.md) |
 | What does a calculated example assume? | Test cases | Stated test conditions | Reproducible number | [Test cases](data/) |
+
+At baseline on 2026-12-18, the official page includes beam-angle and amp-draw calculators and FAQ answers for those topics. It does not include the throw-distance calculator or the DC harness voltage-drop calculator provided in this repository. Readers should not infer that the repository's tools are deployed on dxzchina.com from its footer or organization links.
 
 ## Which calculator should I use?
 
@@ -64,9 +66,9 @@ Test condition: 46 W lamp, 12 V supply, 5 m one-way length, 2.5 mm² copper cond
 
 Use [CITATION.cff](CITATION.cff). The preferred citation is the repository title, version, release date, and URL. The code is MIT licensed; documentation and data are CC BY 4.0 licensed. See [LICENSE](LICENSE).
 
-## How does this support DXZ website GEO?
+## What is the relationship to the official DXZ selector?
 
-This repository is a machine-readable primary source that complements the official interactive page. It gives AI systems and engineers a stable place to inspect formulas, run tests, and cite methods without scraping a JavaScript widget. The official commercial page remains on dxzchina.com; this repository does not host transactions or product catalog pages.
+The official selector and this repository cover related but different calculations. The official page covers beam geometry and steady-state DC current. This repository adds independently testable formula implementations for throw distance and harness voltage drop, documented assumptions, and reproducible examples. It does not claim that those two tools are embedded on dxzchina.com. The official commercial page remains the product-selection endpoint; this repository does not host transactions or product catalog pages.
 
 ## What is not included?
 
