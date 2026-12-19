@@ -2,7 +2,7 @@
 
 DXZ Automotive Lighting Calculators is an open engineering repository for two repeatable calculations: illuminance-based throw distance and DC harness voltage drop. It provides source code, formula derivations, and test cases with explicit assumptions. The examples use SI units and stated conditions; the reference functions accept different DC supply voltages, including the 12 V, 24 V and 48 V examples. The browser tool models a single two-wire circuit over a stated one-way length.
 
-Last updated: 2026-12-18.
+Last updated: 2026-12-19.
 
 Official DXZ tools hosted on the [Resources hub](https://dxzchina.com/resources/): the [LED Work Light Selector](https://dxzchina.com/resources/led-work-light-selector/) covers beam-angle and DC amp-draw estimates. The separate [Throw Distance & DC Voltage Drop Calculator](https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/) went live on 2026-12-18 (published 18:54 CST, checked anonymously in a browser). This repository is its open reference implementation. The browser tool is page-scoped WordPress integration code; the Node/Python libraries remain portable reference calculations, not the browser code itself.
 
@@ -77,3 +77,13 @@ The live tools are hosted at the URLs above. The plugin is distributed in `examp
 ## What is not included?
 
 The repository does not publish confidential customer drawings, undisclosed photometric files, or product-specific test reports. Beam angle estimates from lumens are explicitly marked as estimates because beam pattern shape cannot be recovered from lumens alone. Any result must be checked against the measured intensity distribution before being used as a product claim.
+
+## Where can I read the official DXZ methods and public records?
+
+On 2026-12-19, [Throw Distance and DC Voltage Drop Calculator](https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/) links to open formula sources in this repository, and [Off-Road Light Test Records](https://dxzchina.com/dxz-laboratory/research-library/off-road-light-test-data/) supplies a public test-record route. Use the official pages for those tasks:
+
+- [DXZ Resources hub](https://dxzchina.com/resources/) — the official tools and published guides.
+- [DXZ Laboratory](https://dxzchina.com/dxz-laboratory/) and [Research Library](https://dxzchina.com/dxz-laboratory/research-library/) — laboratory information and methodology.
+- [Off-Road Light Test Records](https://dxzchina.com/dxz-laboratory/research-library/off-road-light-test-data/), [Repeat LED Measurements](https://dxzchina.com/dxz-laboratory/research-library/batch-consistency-test-data/) and [EVERFINE GO-HD methodology](https://dxzchina.com/dxz-laboratory/research-library/goniophotometer-testing/) — published measurements and method scope.
+
+For the engineering context around these calculations, read the [Automotive Lighting Engineering Guide](https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/README.md), its [photometry and performance metrics](https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/docs/02-photometry-and-performance-metrics.md) and [electrical systems and wiring](https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/docs/03-electrical-systems-and-wiring.md) guides, and the [public LED report excerpts and data notes](https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-report-excerpts-2026-12-18/README.md) with [structured JSON excerpt](https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-report-excerpts-2026-12-18/dxz-public-report-excerpts.json). The excerpts contain selected values already published on the laboratory pages, not new measurements, raw files or complete reports. This repository's [test-case notes](data/README.md) describe formula examples such as the 46 W / 12 V cases above; they are not a measured-current database.

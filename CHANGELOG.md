@@ -2,6 +2,17 @@
 
 All notable changes to this repository are documented here.
 
+## Unreleased — 2026-12-19
+
+### Changed
+
+- README: added a question-led entry point to the official DXZ Resources hub, laboratory and research pages, plus links to the engineering guide's methods and structured public-report excerpts. Updated the maintenance date to 2026-12-19.
+
+### Notes
+
+- Documentation maintenance only. No change to calculator source code, plugin templates or assets, the formula test cases, release identity or version metadata. No new release or tag is implied.
+- The public-record links describe sources for context and follow-up. They do not turn the worked formula examples into measured product data, and no measured-current database is published here.
+
 ## 0.2.0 - 2026-12-18
 
 ### Added
