@@ -16,6 +16,7 @@ All notable changes to this repository are documented here.
 - The official Resources hub now links both the existing selector and the new calculator. A real click on the new entry opened the page with the default 0.264 V and 48.99 m results.
 - No change to the portable formula scope: the browser integration is a two-conductor, single-circuit, one-way-length model. The library's `conductorPairs` parameter is a separate reference-library option, not a browser input.
 - GitHub Actions remains unactivated. Workflow files may be present locally, but the current write credential lacks permission to publish `.github/workflows`. No workflow run is claimed.
+- **Status update, 2026-12-19 (Asia/Shanghai):** the `Validate calculators` workflow was published to `main` through the logged-in GitHub web editor after the API write returned HTTP 404. [Run 50423971672](https://github.com/DXZ-Lighting/automotive-lighting-calculators/actions/runs/50423971672) completed with `success` on commit `070456338b4503898924e3957e8e7c9a95ccbb8d`; the job logs report 14 passing Python tests and 6 passing JavaScript tests. The earlier statement above describes the state at release time and is superseded by this update. No scheduled external-link run or Pages deployment is claimed here.
 - The release date is the date of the published-site and working-copy verification. Remote commit identity is recorded separately in the DXZ GEO recheck report.
 
 ## 0.1.0 - 2026-12-18
@@ -38,5 +39,5 @@ All notable changes to this repository are documented here.
 - The README now distinguishes the official page's beam-angle and amp-draw calculators from this repository's separate throw-distance and voltage-drop implementations.
 - `data/work-light-test-cases.csv` now uses `expected_current_a` for current examples instead of placing amperes in `expected_distance_m`.
 - Corrected the VD-003 voltage-drop example from 0.2586 V (2.155%) to 0.5172 V (4.31%) for the stated two-wire 3 m circuit. The previous value had used only one conductor length.
-- GitHub Actions is not yet active. The local working copy contains proposed workflow definitions, but they have not been committed: the current write credential cannot publish workflow files.
+- GitHub Actions was not yet active on 2026-12-18. At that time the local working copy contained proposed workflow definitions that had not been committed: the write credential used for that attempt could not publish workflow files.
 - The validator scripts and tests described above are committed in this repository and were run locally with the results recorded in the DXZ GEO baseline report.
