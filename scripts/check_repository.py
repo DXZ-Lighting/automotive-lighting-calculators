@@ -130,9 +130,9 @@ def check_external(errors):
             if exc.code in (404, 410):
                 fail(errors, f"dead external link ({exc.code}): {url}")
             else:
-                print(f"SKIP external link returned {exc.code}: {url}")
+                fail(errors, f"external link unverified (HTTP {exc.code}): {url}")
         except (urllib.error.URLError, TimeoutError) as exc:
-            print(f"SKIP external link not reachable from CI: {url} ({exc})")
+            fail(errors, f"external link unverified ({type(exc).__name__}): {url}")
     print(f"Probed external links: {checked}")
 
 
