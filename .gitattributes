@@ -1,0 +1,3 @@
+# Keep packaged sources byte-identical to the release ZIP on Windows.
+examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators/** text eol=lf
+*.zip binary
