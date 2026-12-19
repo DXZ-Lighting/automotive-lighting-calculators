@@ -111,7 +111,7 @@ def external_urls():
     found = set()
     for document in markdown_files():
         text = document.read_text(encoding="utf-8")
-        found.update(re.findall(r"https?://[^\s)>\]\"']+", text))
+        found.update(re.findall(r"https?://[^\s)>\]\"'`]+", text))
         for raw in re.findall(r'<a\b[^>]+href=["\'](https?://[^"\']+)', text, re.I):
             found.add(raw)
     return {url.rstrip(".,;") for url in found}

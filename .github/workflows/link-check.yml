@@ -1,0 +1,26 @@
+name: External link health
+
+on:
+  push:
+    paths:
+      - '.github/workflows/link-check.yml'
+      - 'scripts/check_repository.py'
+      - '**/*.md'
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check external links mentioned in documentation
+        run: python scripts/check_repository.py --online
