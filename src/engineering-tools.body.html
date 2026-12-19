@@ -1,0 +1,592 @@
+<nav class="eng-crumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="https://dxzchina.com/">Home</a></li>
+    <li><a href="https://dxzchina.com/resources/">Resources</a></li>
+    <li aria-current="page">Lighting &amp; DC Power Calculators</li>
+  </ol>
+</nav>
+
+<header class="eng-hero">
+  <p class="eng-eyebrow">DXZ Engineering Tools / Six browser calculators</p>
+  <p class="eng-lead">DXZ Lighting’s free engineering calculators estimate beam reach from peak intensity and target illuminance, DC voltage drop in a two-wire harness, DC amp draw, beam spread from a full beam angle, light bar input power and the number of work lamps an area needs. Enter values from a photometric report, a lamp label or the planned installation. Each result shows its formula, assumptions and limits. The defaults are worked examples, not product specifications; check a dated report and the final installation before choosing a light or cable.</p>
+  <nav class="eng-jump" aria-label="On this page">
+    <a href="#eng-photo">Candela to Lux</a>
+    <a href="#eng-vd">LED Voltage Drop</a>
+    <a href="#eng-amp">LED Amp Draw</a>
+    <a href="#eng-beam">LED Beam Spread</a>
+    <a href="#eng-bar">LED Light Bar Power</a>
+    <a href="#eng-exc">Excavator Lighting</a>
+    <a href="#eng-method">Formulas &amp; limits</a>
+  </nav>
+  <p class="eng-privacy">Runs in your browser. This tool does not submit or store your inputs.</p>
+</header>
+
+<section class="eng-card" id="eng-photo" aria-labelledby="eng-photo-title">
+  <div class="eng-card-head">
+    <span class="eng-num" aria-hidden="true">01</span>
+    <div>
+      <h2 id="eng-photo-title">Candela to Lux calculator: beam reach and illuminance</h2>
+      <p class="eng-card-intro">Use peak intensity in the beam direction, not total lumens. Find the distance for a target illuminance, or estimate illuminance at a known distance.</p>
+    </div>
+  </div>
+  <div class="eng-calc-grid">
+    <form class="eng-form" id="eng-photo-form" novalidate>
+      <fieldset>
+        <legend>What do you want to calculate?</legend>
+        <div class="eng-segments">
+          <label class="eng-seg"><input type="radio" name="eng-photo-mode" value="distance" checked><span>Distance for a target lux</span></label>
+          <label class="eng-seg"><input type="radio" name="eng-photo-mode" value="lux"><span>Lux at a known distance</span></label>
+        </div>
+      </fieldset>
+      <div class="eng-field" style="margin-top:18px">
+        <label for="eng-cd">Peak luminous intensity (cd)</label>
+        <input id="eng-cd" name="eng-cd" type="number" inputmode="decimal" min="0" step="any" value="12000" autocomplete="off" aria-describedby="eng-cd-help">
+        <small id="eng-cd-help">From a photometric report at the relevant drive setting and direction. Default: 12,000 cd example.</small>
+      </div>
+      <div class="eng-row">
+        <div class="eng-field" id="eng-lux-wrap">
+          <label for="eng-lux">Target illuminance (lx)</label>
+          <input id="eng-lux" name="eng-lux" type="number" inputmode="decimal" min="0" step="any" value="5" autocomplete="off">
+          <small>Illuminance on the target surface.</small>
+        </div>
+        <div class="eng-field" id="eng-dist-wrap" hidden>
+          <label for="eng-dist">Distance to the surface (m)</label>
+          <input id="eng-dist" name="eng-dist" type="number" inputmode="decimal" min="0" step="any" value="10" autocomplete="off" disabled>
+          <small>Along the beam axis, in metres.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-angle">Incidence angle (°)</label>
+          <input id="eng-angle" name="eng-angle" type="number" inputmode="decimal" min="0" max="89.999" step="any" value="0" autocomplete="off" aria-describedby="eng-angle-help">
+          <small id="eng-angle-help">0° = target perpendicular to the beam axis.</small>
+        </div>
+      </div>
+      <p class="eng-error" id="eng-photo-error" role="alert" hidden></p>
+      <div class="eng-actions">
+        <button class="eng-btn eng-btn--primary" type="submit">Calculate beam reach</button>
+        <button class="eng-btn eng-btn--quiet" type="button" id="eng-photo-reset">Reset example</button>
+      </div>
+    </form>
+    <div class="eng-result" aria-labelledby="eng-photo-label">
+      <p class="eng-result-kicker" id="eng-photo-label">Estimated distance to 5 lx</p>
+      <output class="eng-result-value" id="eng-photo-value" for="eng-cd eng-lux eng-angle" aria-live="polite" aria-atomic="true">48.99 m</output>
+      <p class="eng-result-detail" id="eng-photo-detail">d = √(12,000 × cos 0° ÷ 5) = 48.99 m</p>
+      <p class="eng-result-note">Point-source estimate with no losses. It is not a guaranteed visibility range or a product specification.</p>
+    </div>
+  </div>
+  <p class="eng-example-note">Worked example, not a DXZ product claim: 12,000 cd toward a perpendicular target gives 48.99 m at 5 lx and 109.54 m at 1 lx. For measured examples and their test conditions, see <a href="https://dxzchina.com/dxz-laboratory/research-library/off-road-light-test-data/">DXZ off-road light test records</a>.</p>
+</section>
+
+<section class="eng-card" id="eng-vd" aria-labelledby="eng-vd-title">
+  <div class="eng-card-head">
+    <span class="eng-num" aria-hidden="true">02</span>
+    <div>
+      <h2 id="eng-vd-title">LED Voltage Drop calculator: DC harness</h2>
+      <p class="eng-card-intro">Estimate the resistive drop in a two-wire DC branch from the supply to the load. Enter power or current, then check the receiving voltage and wire loss.</p>
+    </div>
+  </div>
+  <div class="eng-calc-grid">
+    <form class="eng-form" id="eng-vd-form" novalidate>
+      <fieldset>
+        <legend>How is the current defined?</legend>
+        <div class="eng-segments">
+          <label class="eng-seg"><input type="radio" name="eng-vd-mode" value="power" checked><span>From input power (W)</span></label>
+          <label class="eng-seg"><input type="radio" name="eng-vd-mode" value="current"><span>Direct current (A)</span></label>
+        </div>
+      </fieldset>
+      <div class="eng-row" style="margin-top:18px">
+        <div class="eng-field">
+          <label for="eng-supply">Supply voltage (V)</label>
+          <input id="eng-supply" name="eng-supply" type="number" inputmode="decimal" min="0" step="any" value="12" autocomplete="off">
+          <small>Voltage at the supply end of this branch.</small>
+        </div>
+        <div class="eng-field" id="eng-power-wrap">
+          <label for="eng-power">Input power (W)</label>
+          <input id="eng-power" name="eng-power" type="number" inputmode="decimal" min="0" step="any" value="46" autocomplete="off">
+          <small>Lamp or load input power at the operating voltage.</small>
+        </div>
+        <div class="eng-field" id="eng-current-wrap" hidden>
+          <label for="eng-current">Current (A)</label>
+          <input id="eng-current" name="eng-current" type="number" inputmode="decimal" min="0" step="any" value="3.833" autocomplete="off" disabled>
+          <small>Steady-state current for this branch.</small>
+        </div>
+      </div>
+      <div class="eng-row">
+        <div class="eng-field">
+          <label for="eng-length">One-way cable length (m)</label>
+          <input id="eng-length" name="eng-length" type="number" inputmode="decimal" min="0" step="any" value="5" autocomplete="off">
+          <small>Distance from supply to load, not the round-trip length.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-area">Conductor cross-section (mm²)</label>
+          <input id="eng-area" name="eng-area" type="number" inputmode="decimal" min="0" step="any" value="2.5" autocomplete="off">
+          <small>Area of each conductor in the pair.</small>
+        </div>
+      </div>
+      <div class="eng-row">
+        <div class="eng-field">
+          <label for="eng-material">Conductor material</label>
+          <select id="eng-material" name="eng-material">
+            <option value="copper" selected>Copper</option>
+            <option value="aluminium">Aluminium</option>
+          </select>
+          <small>Uses the material’s 20 °C resistivity and temperature coefficient.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-temp">Conductor temperature (°C)</label>
+          <input id="eng-temp" name="eng-temp" type="number" inputmode="decimal" min="-40" max="125" step="any" value="20" autocomplete="off" aria-describedby="eng-temp-help">
+          <small id="eng-temp-help">Conductor temperature, not ambient. Model range: −40 to 125 °C.</small>
+        </div>
+      </div>
+      <p class="eng-error" id="eng-vd-error" role="alert" hidden></p>
+      <p class="eng-warning" id="eng-vd-warning" role="status" hidden></p>
+      <div class="eng-actions">
+        <button class="eng-btn eng-btn--primary" type="submit">Calculate voltage drop</button>
+        <button class="eng-btn eng-btn--quiet" type="button" id="eng-vd-reset">Reset example</button>
+      </div>
+    </form>
+    <div class="eng-result" aria-labelledby="eng-vd-result-label">
+      <p class="eng-result-kicker" id="eng-vd-result-label">Estimated voltage drop</p>
+      <output class="eng-result-value" id="eng-vd-value" for="eng-supply eng-power eng-length eng-area eng-material eng-temp" aria-live="polite" aria-atomic="true">0.264 V</output>
+      <p class="eng-result-percent"><span id="eng-vd-percent">2.20%</span> of the supply voltage</p>
+      <dl class="eng-metrics">
+        <div><dt>Current</dt><dd id="eng-vd-current">3.833 A</dd></div>
+        <div><dt>Receiving voltage</dt><dd id="eng-vd-receiving">11.736 V</dd></div>
+        <div><dt>Loop resistance</dt><dd id="eng-vd-resistance">0.06896 Ω</dd></div>
+        <div><dt>Wire power loss</dt><dd id="eng-vd-loss">1.013 W</dd></div>
+      </dl>
+      <p class="eng-context" id="eng-vd-context">12 V · 46 W · 5 m one-way · 2.5 mm² Cu · 20 °C · 10 m total conductor length</p>
+      <p class="eng-result-note">Conductor resistance only. No connectors, fuses, switch contacts, inrush, PWM ripple or battery internal resistance. It does not select a cable or fuse.</p>
+    </div>
+  </div>
+  <p class="eng-example-note">Worked example, not a product or installation specification: 46 W on 12 V through 5 m of 2.5 mm² copper at 20 °C gives a 0.264 V drop (2.20%). The same power, length and copper area on 24 V gives 0.132 V (0.55%).</p>
+</section>
+
+<section class="eng-card" id="eng-amp" aria-labelledby="eng-amp-title">
+  <div class="eng-card-head">
+    <span class="eng-num" aria-hidden="true">03</span>
+    <div>
+      <h2 id="eng-amp-title">LED Amp Draw calculator</h2>
+      <p class="eng-card-intro">Estimate steady-state DC current from input power and supply voltage, or from voltage and resistance for a resistive load. Use it to compare lamps and to check a branch, relay or fuse rating.</p>
+    </div>
+  </div>
+  <div class="eng-calc-grid">
+    <form class="eng-form" id="eng-amp-form" novalidate>
+      <fieldset>
+        <legend>What is known about the load?</legend>
+        <div class="eng-segments">
+          <label class="eng-seg"><input type="radio" name="eng-amp-mode" value="power" checked><span>Input power and voltage</span></label>
+          <label class="eng-seg"><input type="radio" name="eng-amp-mode" value="resistance"><span>Resistance and voltage</span></label>
+        </div>
+      </fieldset>
+      <div class="eng-row" style="margin-top:18px">
+        <div class="eng-field">
+          <label for="eng-amp-voltage">Supply voltage (V)</label>
+          <input id="eng-amp-voltage" name="eng-amp-voltage" type="number" inputmode="decimal" min="0" step="any" value="12" autocomplete="off">
+          <small>Voltage across the load at the point of use.</small>
+        </div>
+        <div class="eng-field" id="eng-amp-power-wrap">
+          <label for="eng-amp-power">Input power (W)</label>
+          <input id="eng-amp-power" name="eng-amp-power" type="number" inputmode="decimal" min="0" step="any" value="46" autocomplete="off" aria-describedby="eng-amp-power-help">
+          <small id="eng-amp-power-help">Rated or measured DC input power at the operating voltage, not LED-chip power.</small>
+        </div>
+        <div class="eng-field" id="eng-amp-resistance-wrap" hidden>
+          <label for="eng-amp-resistance">Load resistance (Ω)</label>
+          <input id="eng-amp-resistance" name="eng-amp-resistance" type="number" inputmode="decimal" min="0" step="any" value="6" autocomplete="off" disabled>
+          <small>For a purely resistive load such as a heater or a simple resistor. Do not use for an LED driver.</small>
+        </div>
+      </div>
+      <p class="eng-error" id="eng-amp-error" role="alert" hidden></p>
+      <div class="eng-actions">
+        <button class="eng-btn eng-btn--primary" type="submit">Calculate amp draw</button>
+        <button class="eng-btn eng-btn--quiet" type="button" id="eng-amp-reset">Reset example</button>
+      </div>
+    </form>
+    <div class="eng-result" aria-labelledby="eng-amp-label">
+      <p class="eng-result-kicker" id="eng-amp-label">Estimated DC current draw</p>
+      <output class="eng-result-value" id="eng-amp-value" for="eng-amp-voltage eng-amp-power" aria-live="polite" aria-atomic="true">3.833 A</output>
+      <p class="eng-result-detail" id="eng-amp-detail">I = P ÷ V = 46 W ÷ 12 V = 3.833 A</p>
+      <dl class="eng-metrics">
+        <div><dt>Supply voltage</dt><dd id="eng-amp-voltage-out">12 V</dd></div>
+        <div><dt>Power</dt><dd id="eng-amp-power-out">46 W</dd></div>
+      </dl>
+      <p class="eng-result-note">I = P ÷ V treats the load as a constant-power DC load at the supply voltage. Real LED drivers draw a current that varies with voltage and temperature; inrush, driver efficiency and constant-current regulation are not modelled. I = V ÷ R applies to resistive loads only.</p>
+    </div>
+  </div>
+  <p class="eng-example-note">Worked example: a 46 W lamp on 12 V draws 3.833 A; the same power on 24 V draws 1.917 A and on 48 V 0.958 A. A 6 Ω resistive load on 12 V draws 2 A and dissipates 24 W. Amp draw alone does not choose a fuse, relay or cable: check inrush, ambient temperature, bundling and the applicable requirements.</p>
+</section>
+
+<section class="eng-card" id="eng-beam" aria-labelledby="eng-beam-title">
+  <div class="eng-card-head">
+    <span class="eng-num" aria-hidden="true">04</span>
+    <div>
+      <h2 id="eng-beam-title">LED Beam Spread calculator</h2>
+      <p class="eng-card-intro">Convert a full beam angle to the width it covers at a distance, or estimate the full included angle from a width measured at that distance. An optional uniform-cone estimate converts luminous flux to average candela.</p>
+    </div>
+  </div>
+  <div class="eng-calc-grid">
+    <form class="eng-form" id="eng-beam-form" novalidate>
+      <fieldset>
+        <legend>What do you want to calculate?</legend>
+        <div class="eng-segments">
+          <label class="eng-seg"><input type="radio" name="eng-beam-mode" value="width" checked><span>Beam angle → width at a distance</span></label>
+          <label class="eng-seg"><input type="radio" name="eng-beam-mode" value="angle"><span>Measured width → beam angle</span></label>
+        </div>
+      </fieldset>
+      <div class="eng-row" style="margin-top:18px">
+        <div class="eng-field">
+          <label for="eng-beam-distance">Distance to the surface (m)</label>
+          <input id="eng-beam-distance" name="eng-beam-distance" type="number" inputmode="decimal" min="0" step="any" value="10" autocomplete="off">
+          <small>Along the beam axis, in metres.</small>
+        </div>
+        <div class="eng-field" id="eng-beam-angle-wrap">
+          <label for="eng-beam-angle">Full beam angle (°)</label>
+          <input id="eng-beam-angle" name="eng-beam-angle" type="number" inputmode="decimal" min="0" max="179.9" step="any" value="60" autocomplete="off" aria-describedby="eng-beam-angle-help">
+          <small id="eng-beam-angle-help">Total included angle, not the half angle. Greater than 0° and less than 180°.</small>
+        </div>
+        <div class="eng-field" id="eng-beam-width-wrap" hidden>
+          <label for="eng-beam-width">Beam width at that distance (m)</label>
+          <input id="eng-beam-width" name="eng-beam-width" type="number" inputmode="decimal" min="0" step="any" value="10" autocomplete="off" disabled>
+          <small>The full width across the beam at the stated distance.</small>
+        </div>
+      </div>
+      <div class="eng-field">
+        <label for="eng-beam-flux">Luminous flux for the cone estimate (lm, optional)</label>
+        <input id="eng-beam-flux" name="eng-beam-flux" type="number" inputmode="decimal" min="0" step="any" value="10000" autocomplete="off" aria-describedby="eng-beam-flux-help">
+        <small id="eng-beam-flux-help">Optional. Total luminous flux, used only for the uniform-cone average-candela estimate. Leave empty to skip.</small>
+      </div>
+      <p class="eng-error" id="eng-beam-error" role="alert" hidden></p>
+      <div class="eng-actions">
+        <button class="eng-btn eng-btn--primary" type="submit">Calculate beam spread</button>
+        <button class="eng-btn eng-btn--quiet" type="button" id="eng-beam-reset">Reset example</button>
+      </div>
+    </form>
+    <div class="eng-result" aria-labelledby="eng-beam-label">
+      <p class="eng-result-kicker" id="eng-beam-label">Estimated beam width at 10 m</p>
+      <output class="eng-result-value" id="eng-beam-value" for="eng-beam-distance eng-beam-angle eng-beam-width" aria-live="polite" aria-atomic="true">11.55 m</output>
+      <p class="eng-result-detail" id="eng-beam-detail">W = 2 × d × tan(θ ÷ 2) = 2 × 10 m × tan(60° ÷ 2) = 11.55 m</p>
+      <dl class="eng-metrics">
+        <div><dt>Beam radius</dt><dd id="eng-beam-radius">5.77 m</dd></div>
+        <div><dt>Circular coverage area</dt><dd id="eng-beam-area">104.72 m²</dd></div>
+        <div><dt>Solid angle (cone)</dt><dd id="eng-beam-solid">0.842 sr</dd></div>
+        <div id="eng-beam-flux-wrap" hidden><dt>Average candela (uniform cone)</dt><dd id="eng-beam-cd">—</dd></div>
+      </dl>
+      <p class="eng-result-note">Geometric cone only. Width = 2 × distance × tan(full angle ÷ 2) assumes a symmetric beam whose declared angle describes its spread; it does not describe the real intensity distribution, hot spots, spill or the shape of a rectangular beam. The average candela is a uniform-cone estimate from total flux, never a measured peak intensity.</p>
+    </div>
+  </div>
+  <p class="eng-example-note">Worked example: a 60° full angle at 10 m covers 11.55 m width, 5.77 m radius and 104.72 m²; the uniform-cone average from 10,000 lm is 11,879 cd. The same 10 m width corresponds to a 53.13° full angle. Beam angle definitions differ between manufacturers and standards: check whether the quoted angle is full or half, and at what intensity level it is taken, before comparing products.</p>
+</section>
+
+<section class="eng-card" id="eng-bar" aria-labelledby="eng-bar-title">
+  <div class="eng-card-head">
+    <span class="eng-num" aria-hidden="true">05</span>
+    <div>
+      <h2 id="eng-bar-title">LED Light Bar Power calculator</h2>
+      <p class="eng-card-intro">Estimate the input power and DC current of one light bar or a set of identical bars from rated power per metre or rated power per bar. Choose only one power basis; the other field is disabled.</p>
+    </div>
+  </div>
+  <div class="eng-calc-grid">
+    <form class="eng-form" id="eng-bar-form" novalidate>
+      <fieldset>
+        <legend>How is the bar rated?</legend>
+        <div class="eng-segments">
+          <label class="eng-seg"><input type="radio" name="eng-bar-mode" value="perMetre" checked><span>Rated power per metre (W/m)</span></label>
+          <label class="eng-seg"><input type="radio" name="eng-bar-mode" value="rated"><span>Rated power per bar (W)</span></label>
+        </div>
+      </fieldset>
+      <div class="eng-row" style="margin-top:18px">
+        <div class="eng-field">
+          <label for="eng-bar-length">Bar length (m)</label>
+          <input id="eng-bar-length" name="eng-bar-length" type="number" inputmode="decimal" min="0" step="any" value="5" autocomplete="off">
+          <small>Length of one bar.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-bar-voltage">Supply voltage (V)</label>
+          <input id="eng-bar-voltage" name="eng-bar-voltage" type="number" inputmode="decimal" min="0" step="any" value="12" autocomplete="off">
+          <small>Nominal DC supply voltage at the bar.</small>
+        </div>
+      </div>
+      <div class="eng-row">
+        <div class="eng-field" id="eng-bar-per-metre-wrap">
+          <label for="eng-bar-per-metre">Rated power per metre (W/m)</label>
+          <input id="eng-bar-per-metre" name="eng-bar-per-metre" type="number" inputmode="decimal" min="0" step="any" value="20" autocomplete="off">
+          <small>Nominal DC input power per metre of one bar.</small>
+        </div>
+        <div class="eng-field" id="eng-bar-rated-wrap" hidden>
+          <label for="eng-bar-rated">Rated power per bar (W)</label>
+          <input id="eng-bar-rated" name="eng-bar-rated" type="number" inputmode="decimal" min="0" step="any" value="100" autocomplete="off" disabled>
+          <small>Nominal DC input power of one complete bar, not the whole set.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-bar-quantity">Number of identical bars</label>
+          <input id="eng-bar-quantity" name="eng-bar-quantity" type="number" inputmode="numeric" min="1" step="1" value="1" autocomplete="off">
+          <small>A whole number, 1 or more. Per-bar figures stay the same; total power and current multiply.</small>
+        </div>
+      </div>
+      <p class="eng-error" id="eng-bar-error" role="alert" hidden></p>
+      <div class="eng-actions">
+        <button class="eng-btn eng-btn--primary" type="submit">Calculate bar power</button>
+        <button class="eng-btn eng-btn--quiet" type="button" id="eng-bar-reset">Reset example</button>
+      </div>
+    </form>
+    <div class="eng-result" aria-labelledby="eng-bar-label">
+      <p class="eng-result-kicker" id="eng-bar-label">Estimated total input power of 1 bar</p>
+      <output class="eng-result-value" id="eng-bar-value" for="eng-bar-length eng-bar-voltage eng-bar-per-metre eng-bar-rated eng-bar-quantity" aria-live="polite" aria-atomic="true">100 W</output>
+      <p class="eng-result-detail" id="eng-bar-detail">P = 20 W/m × 5 m × 1 bar = 100 W</p>
+      <dl class="eng-metrics">
+        <div><dt>Power per bar</dt><dd id="eng-bar-per-bar">100 W</dd></div>
+        <div><dt>Power density</dt><dd id="eng-bar-per-metre-out">20 W/m</dd></div>
+        <div><dt>Total input power</dt><dd id="eng-bar-total">100 W</dd></div>
+        <div><dt>Current at supply voltage</dt><dd id="eng-bar-current">8.333 A</dd></div>
+      </dl>
+      <div id="eng-bar-assumptions" hidden>
+        <h3>Model assumptions</h3>
+        <ul class="eng-result-list" id="eng-bar-assumptions-list"></ul>
+      </div>
+      <div id="eng-bar-warnings" hidden>
+        <h3>Limits to check</h3>
+        <ul class="eng-result-list eng-result-list--warn" id="eng-bar-warnings-list"></ul>
+      </div>
+      <p class="eng-result-note">Nominal input power only. It is not light output. Current = total power ÷ supply voltage; inrush, driver behaviour, wiring voltage drop and temperature derating are not modelled.</p>
+    </div>
+  </div>
+  <p class="eng-example-note">Worked example: a 5 m bar rated 20 W/m draws 100 W, or 8.333 A at 12 V. Two identical bars draw 200 W and 16.667 A. A single bar rated 100 W on 24 V draws 4.167 A; three of them draw 300 W and 12.5 A. Rated power is a nominal input figure, not a measured value and not luminous flux.</p>
+</section>
+
+<section class="eng-card" id="eng-exc" aria-labelledby="eng-exc-title">
+  <div class="eng-card-head">
+    <span class="eng-num" aria-hidden="true">06</span>
+    <div>
+      <h2 id="eng-exc-title">Excavator Lighting calculator: machine work lights</h2>
+      <p class="eng-card-intro">Estimate how many identical work lamps a rectangular area needs from a target illuminance and a user-supplied utilisation factor. Optional beam angle and mounting height add coverage diagnostics only; they never change the lamp count.</p>
+    </div>
+  </div>
+  <div class="eng-calc-grid">
+    <form class="eng-form" id="eng-exc-form" novalidate>
+      <div class="eng-row">
+        <div class="eng-field">
+          <label for="eng-exc-target">Target illuminance (lx)</label>
+          <input id="eng-exc-target" name="eng-exc-target" type="number" inputmode="decimal" min="0" step="any" value="100" autocomplete="off">
+          <small>The average illuminance wanted on the working plane.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-length">Area length (m)</label>
+          <input id="eng-exc-length" name="eng-exc-length" type="number" inputmode="decimal" min="0" step="any" value="20" autocomplete="off">
+          <small>Length of the rectangular working area.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-width">Area width (m)</label>
+          <input id="eng-exc-width" name="eng-exc-width" type="number" inputmode="decimal" min="0" step="any" value="10" autocomplete="off">
+          <small>Width of the rectangular working area.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-lumens">Luminous flux per lamp (lm)</label>
+          <input id="eng-exc-lumens" name="eng-exc-lumens" type="number" inputmode="decimal" min="0" step="any" value="10000" autocomplete="off">
+          <small>Rated or measured lamp flux, for example from a sphere report.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-draw">Input power per lamp (W)</label>
+          <input id="eng-exc-draw" name="eng-exc-draw" type="number" inputmode="decimal" min="0" step="any" value="50" autocomplete="off">
+          <small>Nominal DC input power of one lamp at the supply voltage.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-voltage">Supply voltage (V)</label>
+          <input id="eng-exc-voltage" name="eng-exc-voltage" type="number" inputmode="decimal" min="0" step="any" value="24" autocomplete="off">
+          <small>Nominal DC supply voltage.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-uf">Utilisation factor (UF)</label>
+          <input id="eng-exc-uf" name="eng-exc-uf" type="number" inputmode="decimal" min="0" max="1" step="any" value="0.7" autocomplete="off" aria-describedby="eng-exc-uf-help">
+          <small id="eng-exc-uf-help">Your allowance for light that does not reach or is not usable on the working plane. Greater than 0 and at most 1. The default 0.7 is illustrative, not a measured coefficient.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-beam">Full beam angle (°, optional)</label>
+          <input id="eng-exc-beam" name="eng-exc-beam" type="number" inputmode="decimal" min="0" max="179.9" step="any" value="60" autocomplete="off" aria-describedby="eng-exc-beam-help">
+          <small id="eng-exc-beam-help">Diagnostic only. Enter together with a mounting height, or leave both empty. Less than 180°.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-height">Mounting height (m, optional)</label>
+          <input id="eng-exc-height" name="eng-exc-height" type="number" inputmode="decimal" min="0" step="any" value="6" autocomplete="off" aria-describedby="eng-exc-height-help">
+          <small id="eng-exc-height-help">Diagnostic only. Height of the lamp above the working plane. Enter together with a beam angle, or leave both empty.</small>
+        </div>
+      </div>
+      <p class="eng-error" id="eng-exc-error" role="alert" hidden></p>
+      <div class="eng-actions">
+        <button class="eng-btn eng-btn--primary" type="submit">Estimate lamps required</button>
+        <button class="eng-btn eng-btn--quiet" type="button" id="eng-exc-reset">Reset example</button>
+      </div>
+    </form>
+    <div class="eng-result" aria-labelledby="eng-exc-label">
+      <p class="eng-result-kicker" id="eng-exc-label">Lamps required for a 20 × 10 m working area</p>
+      <output class="eng-result-value" id="eng-exc-value" for="eng-exc-target eng-exc-length eng-exc-width eng-exc-lumens eng-exc-draw eng-exc-voltage eng-exc-uf" aria-live="polite" aria-atomic="true">3 lamps</output>
+      <p class="eng-result-detail" id="eng-exc-detail">Required flux = 200 m² × 100 lx ÷ 0.7 = 28,571 lm → 3 × 10,000 lm = 30,000 lm installed.</p>
+      <dl class="eng-metrics">
+        <div><dt>Installed luminous flux</dt><dd id="eng-exc-installed">30,000 lm</dd></div>
+        <div><dt>Total input power</dt><dd id="eng-exc-power">150 W</dd></div>
+        <div><dt>Total current</dt><dd id="eng-exc-current">6.25 A</dd></div>
+        <div><dt>Utilisation factor</dt><dd id="eng-exc-uf-out">0.70</dd></div>
+      </dl>
+      <div id="eng-exc-diagnostics" hidden>
+        <h3>Coverage diagnostics (not used for the lamp count)</h3>
+        <dl class="eng-metrics">
+          <div><dt>Coverage diameter at mounting height</dt><dd id="eng-exc-diameter">6.93 m</dd></div>
+          <div><dt>Circular coverage area</dt><dd id="eng-exc-coverage">37.70 m²</dd></div>
+          <div><dt>Average candela (uniform cone)</dt><dd id="eng-exc-cd">11,879.49 cd</dd></div>
+          <div><dt>Axis illuminance at mounting height</dt><dd id="eng-exc-axis">329.99 lx</dd></div>
+        </dl>
+        <p class="eng-result-sub">These four values describe one lamp’s symmetric cone directly above a point. They are <strong>not</strong> a layout, a uniformity check or a real beam map, and they do not change the number of lamps.</p>
+      </div>
+      <div id="eng-exc-assumptions" hidden>
+        <h3>Model assumptions</h3>
+        <ul class="eng-result-list" id="eng-exc-assumptions-list"></ul>
+      </div>
+      <div id="eng-exc-warnings" hidden>
+        <h3>Limits to check</h3>
+        <ul class="eng-result-list eng-result-list--warn" id="eng-exc-warnings-list"></ul>
+      </div>
+      <p class="eng-result-note">Scoping estimate only: a lumen-method calculation with a user-supplied utilisation factor. It is not a lighting design, a uniform-illuminance guarantee or a compliance assessment.</p>
+    </div>
+  </div>
+  <p class="eng-example-note">Worked example: 100 lx over 20 m × 10 m with 10,000 lm, 50 W lamps on 24 V and UF 0.7 gives 28,571 lm required, 3 lamps, 30,000 lm installed, 150 W and 6.25 A. With UF 1.0 the same area needs 2 lamps (100 W, 4.17 A). Changing UF from 0.7 to 0.5 gives 4 lamps. The optional 60° / 6 m inputs only add the coverage diagnostics: a 6.93 m diameter circle and 329.99 lx on axis for an ideal uniform cone.</p>
+</section>
+
+<div id="eng-method">
+<section class="eng-explainer" aria-labelledby="eng-photo-method">
+  <p class="eng-eyebrow">Formulas &amp; limits / 01</p>
+  <h2 id="eng-photo-method">What does the throw-distance result assume?</h2>
+  <p>For a point source aimed at a surface, illuminance falls with the square of distance and with the cosine of the incidence angle. The calculator uses these two forms:</p>
+  <div class="eng-formula" aria-label="Photometric formulas">
+    <span>E = I × cos(α) ÷ d²</span>
+    <span>d = √(I × cos(α) ÷ E)</span>
+  </div>
+  <p><strong>E</strong> is illuminance in lux, <strong>I</strong> is peak luminous intensity in candela, <strong>d</strong> is distance in metres, and <strong>α</strong> is the angle between the beam axis and the target surface normal. At α = 0° the target is perpendicular to the beam. The model accepts angles from 0° up to, but not including, 90°; at 90° the cosine term is zero.</p>
+  <ul>
+    <li><strong>Use the right intensity.</strong> Candela describes output in a direction. Total lumens cannot identify peak intensity or the shape of the beam; use a photometric report for the beam direction, drive setting and configuration you are evaluating.</li>
+    <li><strong>This is an inverse-square estimate.</strong> It omits atmospheric loss, dirt or lens degradation, reflections, glare, driver ageing and any nonuniformity across the beam. A result is a calculation, not a guaranteed visibility distance or a compliance claim.</li>
+    <li><strong>Check the whole beam for a lighting layout.</strong> The result describes the beam-axis point. Beam maps and illuminance contours show coverage around it. See the <a href="https://dxzchina.com/dxz-laboratory/research-library/goniophotometer-testing/">DXZ goniophotometer testing method</a> and the <a href="https://dxzchina.com/dxz-laboratory/research-library/lumens-vs-candela-vs-lux/">guide to lumens, candela and lux</a>.</li>
+  </ul>
+</section>
+
+<section class="eng-explainer" aria-labelledby="eng-vd-method">
+  <p class="eng-eyebrow">Formulas &amp; limits / 02</p>
+  <h2 id="eng-vd-method">How is the DC voltage drop calculated?</h2>
+  <p>The model treats the circuit as one outbound and one return conductor of equal cross-section. The current travels the loop length, so a 5 m one-way run uses 10 m of conductor resistance.</p>
+  <div class="eng-formula" aria-label="DC voltage-drop formulas">
+    <span>I = P ÷ V</span>
+    <span>ρ(T) = ρ₂₀ × [1 + α × (T − 20)]</span>
+    <span>R = ρ(T) × 2L ÷ A</span>
+    <span>Vdrop = I × R　　Vdrop% = 100 × Vdrop ÷ V</span>
+    <span>Vload = V − Vdrop　　Pwire = I² × R</span>
+  </div>
+  <p><strong>V</strong> is supply voltage in volts, <strong>P</strong> is input power in watts, <strong>I</strong> is current in amperes, <strong>L</strong> is one-way length in metres, and <strong>A</strong> is conductor cross-section in mm². <strong>T</strong> is the assumed conductor temperature, not the ambient temperature. The resistivity at 20 °C and temperature coefficient are 0.01724 Ω·mm²/m and 0.00393 /°C for copper, and 0.02826 Ω·mm²/m and 0.00403 /°C for aluminium.</p>
+  <ul>
+    <li><strong>Power mode assumes a steady-state input power.</strong> It derives current as P ÷ V. Driver efficiency is already included if P is the lamp’s rated input power. Do not substitute nominal LED-chip power for input power. Current mode uses the value you enter.</li>
+    <li><strong>The model covers conductor resistance only.</strong> It does not include connectors, terminals, fuses, switches, contact resistance, a separate chassis return, PWM ripple, inrush current or battery internal resistance. It assumes both conductors have the same area and temperature.</li>
+    <li><strong>It does not select a cable or fuse.</strong> Voltage drop is only one check. Ampacity, insulation and temperature rating, bundling, fusing, short-circuit protection, local rules and the lamp’s input-voltage range also matter. Confirm the final circuit with a qualified person and the applicable requirements.</li>
+    <li><strong>Temperature is an input, not a prediction.</strong> The linear resistivity model is used over −40 to 125 °C. Real conductor heating depends on load, ambient conditions, installation and thermal design; it is not calculated here.</li>
+  </ul>
+  <p>In the worked example, 46 W on 12 V draws 3.833 A. With 5 m one-way, 2.5 mm² copper at 20 °C, the loop is 10 m, R is 0.06896 Ω and the drop is 0.264 V, or 2.20% of 12 V. The receiving voltage is 11.736 V and the wire loss is 1.013 W. At 24 V, the same power draws half the current and the drop is about one quarter. There is no universal acceptable drop percentage: check the lamp’s specified input range and the vehicle or equipment requirements.</p>
+</section>
+
+<section class="eng-explainer" aria-labelledby="eng-amp-method">
+  <p class="eng-eyebrow">Formulas &amp; limits / 03</p>
+  <h2 id="eng-amp-method">How is LED amp draw calculated?</h2>
+  <p>The power mode uses the constant-power DC relationship. The resistance mode is Ohm’s law for a purely resistive load. Both return the power dissipated or drawn at the stated voltage.</p>
+  <div class="eng-formula" aria-label="Amp-draw formulas">
+    <span>I = P ÷ V　　P = I × V</span>
+    <span>I = V ÷ R　　P = V² ÷ R</span>
+  </div>
+  <p><strong>I</strong> is current in amperes, <strong>P</strong> is input power in watts, <strong>V</strong> is the voltage across the load in volts and <strong>R</strong> is resistance in ohms.</p>
+  <ul>
+    <li><strong>Use input power, not LED-chip power.</strong> A 46 W lamp means 46 W of DC input at its operating voltage. Driver losses are already included in an input-power figure; a chip power rating would understate the current drawn from the supply.</li>
+    <li><strong>Current changes with voltage.</strong> An LED driver is not a resistor. The I = P ÷ V result assumes the stated power is drawn at the stated voltage; many drivers draw more current at lower supply voltage. Use the lamp’s rated input range and, for a final circuit, its measured current at the lowest relevant voltage.</li>
+    <li><strong>The resistance mode is not an LED-driver model.</strong> It is included for resistive loads only. Do not fit a resistance to an LED lamp and expect the result to describe its driver.</li>
+    <li><strong>This does not size a fuse, relay or cable.</strong> Inrush current, steady-state tolerance, ambient temperature, bundling, connector rating, voltage drop and the applicable requirements all matter. Use the result as one input to the circuit check.</li>
+  </ul>
+  <p>In the worked example, 46 W on 12 V gives 3.833 A. The same power on 24 V gives 1.917 A, and on 48 V 0.958 A. A 6 Ω resistive load on 12 V gives 2 A and 24 W.</p>
+</section>
+
+<section class="eng-explainer" aria-labelledby="eng-beam-method">
+  <p class="eng-eyebrow">Formulas &amp; limits / 04</p>
+  <h2 id="eng-beam-method">How is LED beam spread calculated?</h2>
+  <p>The spread model is a symmetric circular cone whose apex is the lamp. The full included angle θ is the angle between the two edges of the cone.</p>
+  <div class="eng-formula" aria-label="Beam-spread formulas">
+    <span>W = 2 × d × tan(θ ÷ 2)　　r = W ÷ 2</span>
+    <span>θ = 2 × atan(W ÷ (2 × d))</span>
+    <span>A = π × r²　　Ω = 2π × (1 − cos(θ ÷ 2))</span>
+    <span>I_avg = Φ ÷ Ω　　(Φ = total luminous flux, lm)</span>
+  </div>
+  <p><strong>d</strong> is distance along the beam axis in metres, <strong>W</strong> is the full beam width at that distance, <strong>r</strong> is the radius at that distance in metres, <strong>A</strong> is the area of the circular footprint, <strong>Ω</strong> is the solid angle in steradians, <strong>θ</strong> is the full beam angle in degrees and <strong>Φ</strong> is total luminous flux in lumens. The angle must be greater than 0° and less than 180°; the distance must be greater than 0.</p>
+  <ul>
+    <li><strong>Beam angle is a convention, not a full intensity distribution.</strong> Manufacturers may quote the full width at 50 % of peak, at 10 % of peak or between declared cut-offs. Two lamps with the same quoted angle can have different spill, hot spots and rectangular or asymmetric patterns. Compare the definition and the beam map before treating angles as interchangeable.</li>
+    <li><strong>The cone assumes a circular, symmetric beam.</strong> It gives a planning width and area, not the shape of a real beam. A rectangular light bar pattern is not a circle; use goniophotometer data or measured contours for coverage.</li>
+    <li><strong>Average candela is not peak intensity.</strong> Φ ÷ Ω spreads the flux evenly over the cone. A real lamp concentrates more intensity on axis and less at the edge, so peak candela is usually higher than this average. Feed the beam-reach tool a measured peak intensity instead.</li>
+    <li><strong>No losses or aiming.</strong> The estimate ignores atmospheric loss, lens or dirt attenuation, mounting tilt and obstruction. It does not describe legal beam patterns or compliance.</li>
+  </ul>
+  <p>In the worked example, a 60° full angle at 10 m gives a width of 11.55 m, radius 5.77 m, area 104.72 m² and solid angle 0.842 sr. From 10,000 lm the uniform-cone average is 11,879 cd. A measured 10 m width at 10 m corresponds to 53.13° full angle.</p>
+</section>
+
+<section class="eng-explainer" aria-labelledby="eng-bar-method">
+  <p class="eng-eyebrow">Formulas &amp; limits / 05</p>
+  <h2 id="eng-bar-method">How is LED light bar power calculated?</h2>
+  <p>A bar can be described by rated power per metre or by rated power for the complete bar. Enter exactly one of these; the calculator derives the other per-bar figure and the set totals.</p>
+  <div class="eng-formula" aria-label="Light-bar power formulas">
+    <span>P_bar = (W/m) × L　　or　　P_bar = rated W per bar</span>
+    <span>Power density = P_bar ÷ L</span>
+    <span>P_total = P_bar × n　　I = P_total ÷ V</span>
+  </div>
+  <p><strong>L</strong> is the length of one bar in metres, <strong>P_bar</strong> is the nominal input power of one bar in watts, <strong>n</strong> is the number of identical bars (a whole number, 1 or more), <strong>P_total</strong> is the aggregate input power in watts, <strong>V</strong> is the supply voltage in volts and <strong>I</strong> is the aggregate current in amperes.</p>
+  <ul>
+    <li><strong>Per-bar figures do not scale with quantity.</strong> Power per bar and power density describe one bar. Total power and current scale with the number of identical bars. Entering a rated power per bar means the power of one bar, not the sum of the set.</li>
+    <li><strong>Rated power is nominal, not measured.</strong> Manufacturers often state a nominal input power at 12 V or 13.2 V. Real draw depends on the driver, supply voltage and temperature and may differ. The tool does not model luminous flux, efficacy or light output.</li>
+    <li><strong>I = P ÷ V is a nominal relationship.</strong> LED drivers may behave differently across their input range. Use measured input current at the lowest relevant voltage for fuse and cable selection, and allow for inrush.</li>
+    <li><strong>Nothing here sizes wiring or protection.</strong> Inrush current, driver behaviour, supply voltage drop, connector losses, fusing, conductor sizing and temperature derating are not modelled. See the voltage-drop tool for the conductor check, then confirm the whole circuit.</li>
+  </ul>
+  <p>In the worked example, a 5 m bar rated 20 W/m draws 100 W (8.333 A at 12 V). Two bars draw 200 W (16.667 A). A 100 W single bar on 24 V draws 4.167 A; three draw 300 W (12.5 A).</p>
+</section>
+
+<section class="eng-explainer" aria-labelledby="eng-exc-method">
+  <p class="eng-eyebrow">Formulas &amp; limits / 06</p>
+  <h2 id="eng-exc-method">How many lamps does an excavator working area need?</h2>
+  <p>This is a lumen-method scoping estimate. It compares the flux needed on a rectangular working plane, after an allowance you supply, with the flux each lamp provides.</p>
+  <div class="eng-formula" aria-label="Excavator lighting formulas">
+    <span>A = L × W　　Φ_req = A × E_target ÷ UF</span>
+    <span>N = max(1, ceil(Φ_req ÷ Φ_lamp))　　Φ_inst = N × Φ_lamp</span>
+    <span>P_total = N × P_lamp　　I = P_total ÷ V</span>
+    <span>Diagnostics only: r = H × tan(θ ÷ 2)　　A_cov = π × r²</span>
+    <span>I_avg = Φ_lamp ÷ [2π × (1 − cos(θ ÷ 2))]　　E_axis = I_avg ÷ H²</span>
+  </div>
+  <p><strong>L</strong> and <strong>W</strong> are the working area length and width in metres, <strong>A</strong> is the area in m², <strong>E_target</strong> is the target illuminance in lux, <strong>UF</strong> is the utilisation factor you supply (greater than 0 and at most 1), <strong>Φ_lamp</strong> is the luminous flux of one lamp in lumens, <strong>N</strong> is the number of lamps (at least 1, rounded up), <strong>P_lamp</strong> is the input power of one lamp in watts, <strong>V</strong> is the supply voltage and <strong>I</strong> is the total current. <strong>H</strong> is the mounting height in metres and <strong>θ</strong> the full beam angle in degrees. The coverage diagnostics are optional: enter both θ and H, or leave both empty.</p>
+  <ul>
+    <li><strong>This is an estimate, not a lighting design.</strong> It assumes identical lamps, uniformly distributed and aimed perpendicular to the working plane, their flux overlapping to cover the area. It is not a layout, a uniformity study or a compliance assessment.</li>
+    <li><strong>The utilisation factor is yours to choose.</strong> It represents the share of lamp flux that reaches and is usable on the working plane, including spill, overlap, mounting and maintenance losses. The default 0.7 is an illustrative starting value, not a measured coefficient. Raising UF lowers the lamp count.</li>
+    <li><strong>The beam and mounting-height inputs are diagnostics only.</strong> Coverage diameter, circular coverage area, average candela and axis illuminance describe one lamp’s ideal symmetric cone directly above a point. They do not tile the rectangle, do not describe a real beam pattern and never change the number of lamps. Ignore them when planning an actual layout.</li>
+    <li><strong>Electrical load is nominal.</strong> Total power = lamps × nominal input power per lamp and current = total power ÷ supply voltage (constant-power assumption). Driver efficiency, constant-current regulation, inrush, cable voltage drop, fusing and temperature effects are not modelled.</li>
+    <li><strong>What is ignored.</strong> Glare, obstructions such as the boom and bucket, shadows, dust, lens and reflector losses, lamp ageing, mounting loss and thermal derating. Confirm the selection with photometric data, a lighting designer or on-site measurement before ordering or installing.</li>
+  </ul>
+  <p>In the worked example, 100 lx over 20 m × 10 m needs 28,571 lm after UF 0.7. Lamps of 10,000 lm give N = ceil(2.857) = 3, so 30,000 lm installed, 150 W and 6.25 A at 24 V. With UF 1.0 the same area needs 2 lamps (100 W, 4.17 A). The optional 60° beam at 6 m gives a 6.93 m diameter, 37.70 m² circular coverage, 11,879 cd average and 329.99 lx on axis — diagnostics that do not change N.</p>
+</section>
+
+<section class="eng-explainer eng-faq" aria-labelledby="eng-faq-title">
+  <p class="eng-eyebrow">Quick answers</p>
+  <h2 id="eng-faq-title">Calculator questions</h2>
+<!--ENG-FAQ-->
+</section>
+</div>
+
+<section class="eng-cta" aria-labelledby="eng-cta-title">
+  <p class="eng-eyebrow">From estimate to specification</p>
+  <h2 id="eng-cta-title">Have a real beam, wiring or lighting layout case?</h2>
+  <p>Tell DXZ your equipment, supply voltage, mounting point and target distance. For a beam check, include the measured candela value and the report configuration if you have them. For a wiring check, include cable length, conductor area and the lamp’s required input range. For a machine lighting layout, include the working area, mounting positions and target illuminance.</p>
+  <div class="eng-cta-actions">
+    <a class="eng-btn eng-btn--primary" href="https://dxzchina.com/request-quote/">Request a quote</a>
+    <a class="eng-btn" href="https://dxzchina.com/resources/led-work-light-selector/">Open the LED Work Light Selector</a>
+  </div>
+  <p class="eng-cta-foot">All six calculators run in the browser on this page. For a technical question, <a href="https://dxzchina.com/contact/">contact DXZ Lighting</a>. For methods, worked examples and source code, see the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators">open engineering repository</a>.</p>
+</section>
+
+<section class="eng-sources" aria-labelledby="eng-sources-title">
+  <h2 id="eng-sources-title" style="font-size:1.05rem;margin:0 0 10px;color:#f0f5fa">Sources and open calculation logic</h2>
+  <p>These six tools implement the methods documented in the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators">DXZ Automotive Lighting Calculators</a> repository: the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/README.md">methods and worked examples</a>, <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/src/engine.js">the browser engine</a> used by this page, and the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/src/calculators.py">Python reference implementation</a>. The code is MIT-licensed; documentation and example data are CC BY 4.0. You can also <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/examples/embed.html">embed individual calculators</a> on another site with voluntary DXZ attribution.</p>
+  <p>For published measurements rather than formula examples, read <a href="https://dxzchina.com/dxz-laboratory/research-library/off-road-light-test-data/">Off-Road Light Test Records</a> and <a href="https://dxzchina.com/dxz-laboratory/research-library/batch-consistency-test-data/">Repeat Measurements in Selected Models</a>. Each page states its models, test conditions and limits.</p>
+  <p>For the methods and data boundaries behind those records, read the open <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/docs/02-photometry-and-performance-metrics.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">photometry and performance metrics guide</a> and <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/docs/03-electrical-systems-and-wiring.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">electrical systems and wiring guide</a>. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-light-measurements-2026-12-19/README.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">public light measurement database notes</a> and <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-light-measurements-2026-12-19/dxz-public-light-measurements.json" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">structured dataset</a> collect selected values already published by DXZ, with their sources, test conditions and limits; they are not raw measurement files or complete reports. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-report-excerpts-2026-12-18/README.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">public report excerpts</a> from the earlier release remain available. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/data/README.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">calculator data notes</a> distinguish formula test cases from measured records.</p>
+</section>

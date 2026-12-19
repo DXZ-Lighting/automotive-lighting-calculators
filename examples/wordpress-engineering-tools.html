@@ -1,5 +1,10 @@
-<!-- wp:html -->
-<div class="dxz-eng" id="eng-tools">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED Lighting &amp; DC Power Calculators | DXZ Lighting</title>
+<meta name="description" content="Six free DXZ Lighting engineering calculators: LED beam reach and illuminance, DC voltage drop, LED amp draw, beam spread, light bar power and excavator work lighting. Browser-only; formulas, assumptions and limits shown.">
 <style>
 .dxz-eng {
   --eng-bg: #0f1318;
@@ -18,7 +23,8 @@
   margin: 0 auto;
   padding: 0 24px 72px;
   color: var(--eng-text);
-  font-family: inherit;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
   font-size: 1rem;
   line-height: 1.65;
   scroll-margin-top: 90px;
@@ -128,22 +134,49 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
 @media (prefers-reduced-motion: reduce) {
   .dxz-eng .eng-btn { transition: none; }
 }
-</style>
 
+/* ---- v2: extra result lists, switch rows and scope notes ---- */
+.dxz-eng .eng-result-sub { margin: 15px 0 0; color: #d3e2f2; font-size: .93rem; line-height: 1.6; overflow-wrap: anywhere; }
+.dxz-eng .eng-result-sub strong { color: #ffffff; }
+.dxz-eng .eng-result .eng-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dxz-eng .eng-result-list { margin: 16px 0 0; padding: 0 0 0 20px; color: #d3e2f2; font-size: .86rem; line-height: 1.6; }
+.dxz-eng .eng-result-list li { margin: 0 0 7px; }
+.dxz-eng .eng-result-list--warn { padding: 13px 15px 13px 30px; border-left: 3px solid #ffd37c; border-radius: 6px; background: #2a2417; color: #ffe6b3; }
+.dxz-eng .eng-result h3 { margin: 20px 0 0; padding-top: 15px; border-top: 1px solid #2b4156; color: #ffffff; font-family: inherit; font-size: .95rem; font-weight: 700; line-height: 1.4; }
+.dxz-eng .eng-check { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 12px; color: #e9f1fa; font-size: .92rem; font-weight: 700; line-height: 1.45; cursor: pointer; }
+.dxz-eng .eng-check input { flex: 0 0 20px; width: 20px; height: 20px; margin: 1px 0 0; accent-color: #6fa5ff; }
+.dxz-eng .eng-hint { margin: 0 0 18px; color: var(--eng-muted); font-size: .84rem; line-height: 1.6; }
+.dxz-eng .eng-embed-help { margin: 22px 0 0; padding: 16px 18px; border: 1px solid #34506c; border-radius: 12px; background: #101c29; color: #c6d6e6; font-size: .86rem; line-height: 1.65; }
+.dxz-eng .eng-embed-help code { color: #e5f1ff; font-family: Consolas, "Courier New", monospace; font-size: .86em; overflow-wrap: anywhere; }
+.dxz-eng .eng-embed-help p { margin: 0 0 8px; }
+.dxz-eng .eng-embed-help p:last-child { margin-bottom: 0; }
+.dxz-eng .eng-byline { margin: 22px 0 0; color: var(--eng-muted); font-size: .84rem; }
+.dxz-eng .eng-pill { display: inline-block; margin: 0 6px 6px 0; padding: 2px 9px; border: 1px solid #3b5a78; border-radius: 999px; color: #bcd3ec; font-size: .74rem; font-weight: 700; letter-spacing: .02em; }
+@media (max-width: 900px) { .dxz-eng .eng-result .eng-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .dxz-eng .eng-result .eng-metrics { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body style="margin:0;background:#0f1318;color:#f4f6f8;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased">
+<div class="dxz-eng" id="eng-tools">
+<h1 class="eng-preview-title" style="padding-top:46px">LED Lighting &amp; DC Power Calculators</h1>
 <nav class="eng-crumb" aria-label="Breadcrumb">
   <ol>
     <li><a href="https://dxzchina.com/">Home</a></li>
     <li><a href="https://dxzchina.com/resources/">Resources</a></li>
-    <li aria-current="page">Throw Distance &amp; Voltage Drop Calculator</li>
+    <li aria-current="page">Lighting &amp; DC Power Calculators</li>
   </ol>
 </nav>
 
 <header class="eng-hero">
-  <p class="eng-eyebrow">DXZ Engineering Tools / Photometry &amp; DC wiring</p>
-  <p class="eng-lead">DXZ Lighting’s free engineering calculators estimate LED beam reach from peak intensity and target illuminance, and DC voltage drop in a two-wire harness. Enter a candela value from a photometric report, or the supply voltage, power, cable length and cross-section. Each result shows its formula and limits. The defaults are worked examples, not product specifications; check a dated report and the final installation before choosing a light or cable.</p>
+  <p class="eng-eyebrow">DXZ Engineering Tools / Six browser calculators</p>
+  <p class="eng-lead">DXZ Lighting’s free engineering calculators estimate beam reach from peak intensity and target illuminance, DC voltage drop in a two-wire harness, DC amp draw, beam spread from a full beam angle, light bar input power and the number of work lamps an area needs. Enter values from a photometric report, a lamp label or the planned installation. Each result shows its formula, assumptions and limits. The defaults are worked examples, not product specifications; check a dated report and the final installation before choosing a light or cable.</p>
   <nav class="eng-jump" aria-label="On this page">
-    <a href="#eng-photo">Beam reach &amp; illuminance</a>
-    <a href="#eng-vd">DC voltage drop</a>
+    <a href="#eng-photo">Candela to Lux</a>
+    <a href="#eng-vd">LED Voltage Drop</a>
+    <a href="#eng-amp">LED Amp Draw</a>
+    <a href="#eng-beam">LED Beam Spread</a>
+    <a href="#eng-bar">LED Light Bar Power</a>
+    <a href="#eng-exc">Excavator Lighting</a>
     <a href="#eng-method">Formulas &amp; limits</a>
   </nav>
   <p class="eng-privacy">Runs in your browser. This tool does not submit or store your inputs.</p>
@@ -153,7 +186,7 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
   <div class="eng-card-head">
     <span class="eng-num" aria-hidden="true">01</span>
     <div>
-      <h2 id="eng-photo-title">Beam reach and illuminance</h2>
+      <h2 id="eng-photo-title">Candela to Lux calculator: beam reach and illuminance</h2>
       <p class="eng-card-intro">Use peak intensity in the beam direction, not total lumens. Find the distance for a target illuminance, or estimate illuminance at a known distance.</p>
     </div>
   </div>
@@ -208,7 +241,7 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
   <div class="eng-card-head">
     <span class="eng-num" aria-hidden="true">02</span>
     <div>
-      <h2 id="eng-vd-title">DC harness voltage drop</h2>
+      <h2 id="eng-vd-title">LED Voltage Drop calculator: DC harness</h2>
       <p class="eng-card-intro">Estimate the resistive drop in a two-wire DC branch from the supply to the load. Enter power or current, then check the receiving voltage and wire loss.</p>
     </div>
   </div>
@@ -283,9 +316,298 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
         <div><dt>Wire power loss</dt><dd id="eng-vd-loss">1.013 W</dd></div>
       </dl>
       <p class="eng-context" id="eng-vd-context">12 V · 46 W · 5 m one-way · 2.5 mm² Cu · 20 °C · 10 m total conductor length</p>
+      <p class="eng-result-note">Conductor resistance only. No connectors, fuses, switch contacts, inrush, PWM ripple or battery internal resistance. It does not select a cable or fuse.</p>
     </div>
   </div>
   <p class="eng-example-note">Worked example, not a product or installation specification: 46 W on 12 V through 5 m of 2.5 mm² copper at 20 °C gives a 0.264 V drop (2.20%). The same power, length and copper area on 24 V gives 0.132 V (0.55%).</p>
+</section>
+
+<section class="eng-card" id="eng-amp" aria-labelledby="eng-amp-title">
+  <div class="eng-card-head">
+    <span class="eng-num" aria-hidden="true">03</span>
+    <div>
+      <h2 id="eng-amp-title">LED Amp Draw calculator</h2>
+      <p class="eng-card-intro">Estimate steady-state DC current from input power and supply voltage, or from voltage and resistance for a resistive load. Use it to compare lamps and to check a branch, relay or fuse rating.</p>
+    </div>
+  </div>
+  <div class="eng-calc-grid">
+    <form class="eng-form" id="eng-amp-form" novalidate>
+      <fieldset>
+        <legend>What is known about the load?</legend>
+        <div class="eng-segments">
+          <label class="eng-seg"><input type="radio" name="eng-amp-mode" value="power" checked><span>Input power and voltage</span></label>
+          <label class="eng-seg"><input type="radio" name="eng-amp-mode" value="resistance"><span>Resistance and voltage</span></label>
+        </div>
+      </fieldset>
+      <div class="eng-row" style="margin-top:18px">
+        <div class="eng-field">
+          <label for="eng-amp-voltage">Supply voltage (V)</label>
+          <input id="eng-amp-voltage" name="eng-amp-voltage" type="number" inputmode="decimal" min="0" step="any" value="12" autocomplete="off">
+          <small>Voltage across the load at the point of use.</small>
+        </div>
+        <div class="eng-field" id="eng-amp-power-wrap">
+          <label for="eng-amp-power">Input power (W)</label>
+          <input id="eng-amp-power" name="eng-amp-power" type="number" inputmode="decimal" min="0" step="any" value="46" autocomplete="off" aria-describedby="eng-amp-power-help">
+          <small id="eng-amp-power-help">Rated or measured DC input power at the operating voltage, not LED-chip power.</small>
+        </div>
+        <div class="eng-field" id="eng-amp-resistance-wrap" hidden>
+          <label for="eng-amp-resistance">Load resistance (Ω)</label>
+          <input id="eng-amp-resistance" name="eng-amp-resistance" type="number" inputmode="decimal" min="0" step="any" value="6" autocomplete="off" disabled>
+          <small>For a purely resistive load such as a heater or a simple resistor. Do not use for an LED driver.</small>
+        </div>
+      </div>
+      <p class="eng-error" id="eng-amp-error" role="alert" hidden></p>
+      <div class="eng-actions">
+        <button class="eng-btn eng-btn--primary" type="submit">Calculate amp draw</button>
+        <button class="eng-btn eng-btn--quiet" type="button" id="eng-amp-reset">Reset example</button>
+      </div>
+    </form>
+    <div class="eng-result" aria-labelledby="eng-amp-label">
+      <p class="eng-result-kicker" id="eng-amp-label">Estimated DC current draw</p>
+      <output class="eng-result-value" id="eng-amp-value" for="eng-amp-voltage eng-amp-power" aria-live="polite" aria-atomic="true">3.833 A</output>
+      <p class="eng-result-detail" id="eng-amp-detail">I = P ÷ V = 46 W ÷ 12 V = 3.833 A</p>
+      <dl class="eng-metrics">
+        <div><dt>Supply voltage</dt><dd id="eng-amp-voltage-out">12 V</dd></div>
+        <div><dt>Power</dt><dd id="eng-amp-power-out">46 W</dd></div>
+      </dl>
+      <p class="eng-result-note">I = P ÷ V treats the load as a constant-power DC load at the supply voltage. Real LED drivers draw a current that varies with voltage and temperature; inrush, driver efficiency and constant-current regulation are not modelled. I = V ÷ R applies to resistive loads only.</p>
+    </div>
+  </div>
+  <p class="eng-example-note">Worked example: a 46 W lamp on 12 V draws 3.833 A; the same power on 24 V draws 1.917 A and on 48 V 0.958 A. A 6 Ω resistive load on 12 V draws 2 A and dissipates 24 W. Amp draw alone does not choose a fuse, relay or cable: check inrush, ambient temperature, bundling and the applicable requirements.</p>
+</section>
+
+<section class="eng-card" id="eng-beam" aria-labelledby="eng-beam-title">
+  <div class="eng-card-head">
+    <span class="eng-num" aria-hidden="true">04</span>
+    <div>
+      <h2 id="eng-beam-title">LED Beam Spread calculator</h2>
+      <p class="eng-card-intro">Convert a full beam angle to the width it covers at a distance, or estimate the full included angle from a width measured at that distance. An optional uniform-cone estimate converts luminous flux to average candela.</p>
+    </div>
+  </div>
+  <div class="eng-calc-grid">
+    <form class="eng-form" id="eng-beam-form" novalidate>
+      <fieldset>
+        <legend>What do you want to calculate?</legend>
+        <div class="eng-segments">
+          <label class="eng-seg"><input type="radio" name="eng-beam-mode" value="width" checked><span>Beam angle → width at a distance</span></label>
+          <label class="eng-seg"><input type="radio" name="eng-beam-mode" value="angle"><span>Measured width → beam angle</span></label>
+        </div>
+      </fieldset>
+      <div class="eng-row" style="margin-top:18px">
+        <div class="eng-field">
+          <label for="eng-beam-distance">Distance to the surface (m)</label>
+          <input id="eng-beam-distance" name="eng-beam-distance" type="number" inputmode="decimal" min="0" step="any" value="10" autocomplete="off">
+          <small>Along the beam axis, in metres.</small>
+        </div>
+        <div class="eng-field" id="eng-beam-angle-wrap">
+          <label for="eng-beam-angle">Full beam angle (°)</label>
+          <input id="eng-beam-angle" name="eng-beam-angle" type="number" inputmode="decimal" min="0" max="179.9" step="any" value="60" autocomplete="off" aria-describedby="eng-beam-angle-help">
+          <small id="eng-beam-angle-help">Total included angle, not the half angle. Greater than 0° and less than 180°.</small>
+        </div>
+        <div class="eng-field" id="eng-beam-width-wrap" hidden>
+          <label for="eng-beam-width">Beam width at that distance (m)</label>
+          <input id="eng-beam-width" name="eng-beam-width" type="number" inputmode="decimal" min="0" step="any" value="10" autocomplete="off" disabled>
+          <small>The full width across the beam at the stated distance.</small>
+        </div>
+      </div>
+      <div class="eng-field">
+        <label for="eng-beam-flux">Luminous flux for the cone estimate (lm, optional)</label>
+        <input id="eng-beam-flux" name="eng-beam-flux" type="number" inputmode="decimal" min="0" step="any" value="10000" autocomplete="off" aria-describedby="eng-beam-flux-help">
+        <small id="eng-beam-flux-help">Optional. Total luminous flux, used only for the uniform-cone average-candela estimate. Leave empty to skip.</small>
+      </div>
+      <p class="eng-error" id="eng-beam-error" role="alert" hidden></p>
+      <div class="eng-actions">
+        <button class="eng-btn eng-btn--primary" type="submit">Calculate beam spread</button>
+        <button class="eng-btn eng-btn--quiet" type="button" id="eng-beam-reset">Reset example</button>
+      </div>
+    </form>
+    <div class="eng-result" aria-labelledby="eng-beam-label">
+      <p class="eng-result-kicker" id="eng-beam-label">Estimated beam width at 10 m</p>
+      <output class="eng-result-value" id="eng-beam-value" for="eng-beam-distance eng-beam-angle eng-beam-width" aria-live="polite" aria-atomic="true">11.55 m</output>
+      <p class="eng-result-detail" id="eng-beam-detail">W = 2 × d × tan(θ ÷ 2) = 2 × 10 m × tan(60° ÷ 2) = 11.55 m</p>
+      <dl class="eng-metrics">
+        <div><dt>Beam radius</dt><dd id="eng-beam-radius">5.77 m</dd></div>
+        <div><dt>Circular coverage area</dt><dd id="eng-beam-area">104.72 m²</dd></div>
+        <div><dt>Solid angle (cone)</dt><dd id="eng-beam-solid">0.842 sr</dd></div>
+        <div id="eng-beam-flux-wrap" hidden><dt>Average candela (uniform cone)</dt><dd id="eng-beam-cd">—</dd></div>
+      </dl>
+      <p class="eng-result-note">Geometric cone only. Width = 2 × distance × tan(full angle ÷ 2) assumes a symmetric beam whose declared angle describes its spread; it does not describe the real intensity distribution, hot spots, spill or the shape of a rectangular beam. The average candela is a uniform-cone estimate from total flux, never a measured peak intensity.</p>
+    </div>
+  </div>
+  <p class="eng-example-note">Worked example: a 60° full angle at 10 m covers 11.55 m width, 5.77 m radius and 104.72 m²; the uniform-cone average from 10,000 lm is 11,879 cd. The same 10 m width corresponds to a 53.13° full angle. Beam angle definitions differ between manufacturers and standards: check whether the quoted angle is full or half, and at what intensity level it is taken, before comparing products.</p>
+</section>
+
+<section class="eng-card" id="eng-bar" aria-labelledby="eng-bar-title">
+  <div class="eng-card-head">
+    <span class="eng-num" aria-hidden="true">05</span>
+    <div>
+      <h2 id="eng-bar-title">LED Light Bar Power calculator</h2>
+      <p class="eng-card-intro">Estimate the input power and DC current of one light bar or a set of identical bars from rated power per metre or rated power per bar. Choose only one power basis; the other field is disabled.</p>
+    </div>
+  </div>
+  <div class="eng-calc-grid">
+    <form class="eng-form" id="eng-bar-form" novalidate>
+      <fieldset>
+        <legend>How is the bar rated?</legend>
+        <div class="eng-segments">
+          <label class="eng-seg"><input type="radio" name="eng-bar-mode" value="perMetre" checked><span>Rated power per metre (W/m)</span></label>
+          <label class="eng-seg"><input type="radio" name="eng-bar-mode" value="rated"><span>Rated power per bar (W)</span></label>
+        </div>
+      </fieldset>
+      <div class="eng-row" style="margin-top:18px">
+        <div class="eng-field">
+          <label for="eng-bar-length">Bar length (m)</label>
+          <input id="eng-bar-length" name="eng-bar-length" type="number" inputmode="decimal" min="0" step="any" value="5" autocomplete="off">
+          <small>Length of one bar.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-bar-voltage">Supply voltage (V)</label>
+          <input id="eng-bar-voltage" name="eng-bar-voltage" type="number" inputmode="decimal" min="0" step="any" value="12" autocomplete="off">
+          <small>Nominal DC supply voltage at the bar.</small>
+        </div>
+      </div>
+      <div class="eng-row">
+        <div class="eng-field" id="eng-bar-per-metre-wrap">
+          <label for="eng-bar-per-metre">Rated power per metre (W/m)</label>
+          <input id="eng-bar-per-metre" name="eng-bar-per-metre" type="number" inputmode="decimal" min="0" step="any" value="20" autocomplete="off">
+          <small>Nominal DC input power per metre of one bar.</small>
+        </div>
+        <div class="eng-field" id="eng-bar-rated-wrap" hidden>
+          <label for="eng-bar-rated">Rated power per bar (W)</label>
+          <input id="eng-bar-rated" name="eng-bar-rated" type="number" inputmode="decimal" min="0" step="any" value="100" autocomplete="off" disabled>
+          <small>Nominal DC input power of one complete bar, not the whole set.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-bar-quantity">Number of identical bars</label>
+          <input id="eng-bar-quantity" name="eng-bar-quantity" type="number" inputmode="numeric" min="1" step="1" value="1" autocomplete="off">
+          <small>A whole number, 1 or more. Per-bar figures stay the same; total power and current multiply.</small>
+        </div>
+      </div>
+      <p class="eng-error" id="eng-bar-error" role="alert" hidden></p>
+      <div class="eng-actions">
+        <button class="eng-btn eng-btn--primary" type="submit">Calculate bar power</button>
+        <button class="eng-btn eng-btn--quiet" type="button" id="eng-bar-reset">Reset example</button>
+      </div>
+    </form>
+    <div class="eng-result" aria-labelledby="eng-bar-label">
+      <p class="eng-result-kicker" id="eng-bar-label">Estimated total input power of 1 bar</p>
+      <output class="eng-result-value" id="eng-bar-value" for="eng-bar-length eng-bar-voltage eng-bar-per-metre eng-bar-rated eng-bar-quantity" aria-live="polite" aria-atomic="true">100 W</output>
+      <p class="eng-result-detail" id="eng-bar-detail">P = 20 W/m × 5 m × 1 bar = 100 W</p>
+      <dl class="eng-metrics">
+        <div><dt>Power per bar</dt><dd id="eng-bar-per-bar">100 W</dd></div>
+        <div><dt>Power density</dt><dd id="eng-bar-per-metre-out">20 W/m</dd></div>
+        <div><dt>Total input power</dt><dd id="eng-bar-total">100 W</dd></div>
+        <div><dt>Current at supply voltage</dt><dd id="eng-bar-current">8.333 A</dd></div>
+      </dl>
+      <div id="eng-bar-assumptions" hidden>
+        <h3>Model assumptions</h3>
+        <ul class="eng-result-list" id="eng-bar-assumptions-list"></ul>
+      </div>
+      <div id="eng-bar-warnings" hidden>
+        <h3>Limits to check</h3>
+        <ul class="eng-result-list eng-result-list--warn" id="eng-bar-warnings-list"></ul>
+      </div>
+      <p class="eng-result-note">Nominal input power only. It is not light output. Current = total power ÷ supply voltage; inrush, driver behaviour, wiring voltage drop and temperature derating are not modelled.</p>
+    </div>
+  </div>
+  <p class="eng-example-note">Worked example: a 5 m bar rated 20 W/m draws 100 W, or 8.333 A at 12 V. Two identical bars draw 200 W and 16.667 A. A single bar rated 100 W on 24 V draws 4.167 A; three of them draw 300 W and 12.5 A. Rated power is a nominal input figure, not a measured value and not luminous flux.</p>
+</section>
+
+<section class="eng-card" id="eng-exc" aria-labelledby="eng-exc-title">
+  <div class="eng-card-head">
+    <span class="eng-num" aria-hidden="true">06</span>
+    <div>
+      <h2 id="eng-exc-title">Excavator Lighting calculator: machine work lights</h2>
+      <p class="eng-card-intro">Estimate how many identical work lamps a rectangular area needs from a target illuminance and a user-supplied utilisation factor. Optional beam angle and mounting height add coverage diagnostics only; they never change the lamp count.</p>
+    </div>
+  </div>
+  <div class="eng-calc-grid">
+    <form class="eng-form" id="eng-exc-form" novalidate>
+      <div class="eng-row">
+        <div class="eng-field">
+          <label for="eng-exc-target">Target illuminance (lx)</label>
+          <input id="eng-exc-target" name="eng-exc-target" type="number" inputmode="decimal" min="0" step="any" value="100" autocomplete="off">
+          <small>The average illuminance wanted on the working plane.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-length">Area length (m)</label>
+          <input id="eng-exc-length" name="eng-exc-length" type="number" inputmode="decimal" min="0" step="any" value="20" autocomplete="off">
+          <small>Length of the rectangular working area.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-width">Area width (m)</label>
+          <input id="eng-exc-width" name="eng-exc-width" type="number" inputmode="decimal" min="0" step="any" value="10" autocomplete="off">
+          <small>Width of the rectangular working area.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-lumens">Luminous flux per lamp (lm)</label>
+          <input id="eng-exc-lumens" name="eng-exc-lumens" type="number" inputmode="decimal" min="0" step="any" value="10000" autocomplete="off">
+          <small>Rated or measured lamp flux, for example from a sphere report.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-draw">Input power per lamp (W)</label>
+          <input id="eng-exc-draw" name="eng-exc-draw" type="number" inputmode="decimal" min="0" step="any" value="50" autocomplete="off">
+          <small>Nominal DC input power of one lamp at the supply voltage.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-voltage">Supply voltage (V)</label>
+          <input id="eng-exc-voltage" name="eng-exc-voltage" type="number" inputmode="decimal" min="0" step="any" value="24" autocomplete="off">
+          <small>Nominal DC supply voltage.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-uf">Utilisation factor (UF)</label>
+          <input id="eng-exc-uf" name="eng-exc-uf" type="number" inputmode="decimal" min="0" max="1" step="any" value="0.7" autocomplete="off" aria-describedby="eng-exc-uf-help">
+          <small id="eng-exc-uf-help">Your allowance for light that does not reach or is not usable on the working plane. Greater than 0 and at most 1. The default 0.7 is illustrative, not a measured coefficient.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-beam">Full beam angle (°, optional)</label>
+          <input id="eng-exc-beam" name="eng-exc-beam" type="number" inputmode="decimal" min="0" max="179.9" step="any" value="60" autocomplete="off" aria-describedby="eng-exc-beam-help">
+          <small id="eng-exc-beam-help">Diagnostic only. Enter together with a mounting height, or leave both empty. Less than 180°.</small>
+        </div>
+        <div class="eng-field">
+          <label for="eng-exc-height">Mounting height (m, optional)</label>
+          <input id="eng-exc-height" name="eng-exc-height" type="number" inputmode="decimal" min="0" step="any" value="6" autocomplete="off" aria-describedby="eng-exc-height-help">
+          <small id="eng-exc-height-help">Diagnostic only. Height of the lamp above the working plane. Enter together with a beam angle, or leave both empty.</small>
+        </div>
+      </div>
+      <p class="eng-error" id="eng-exc-error" role="alert" hidden></p>
+      <div class="eng-actions">
+        <button class="eng-btn eng-btn--primary" type="submit">Estimate lamps required</button>
+        <button class="eng-btn eng-btn--quiet" type="button" id="eng-exc-reset">Reset example</button>
+      </div>
+    </form>
+    <div class="eng-result" aria-labelledby="eng-exc-label">
+      <p class="eng-result-kicker" id="eng-exc-label">Lamps required for a 20 × 10 m working area</p>
+      <output class="eng-result-value" id="eng-exc-value" for="eng-exc-target eng-exc-length eng-exc-width eng-exc-lumens eng-exc-draw eng-exc-voltage eng-exc-uf" aria-live="polite" aria-atomic="true">3 lamps</output>
+      <p class="eng-result-detail" id="eng-exc-detail">Required flux = 200 m² × 100 lx ÷ 0.7 = 28,571 lm → 3 × 10,000 lm = 30,000 lm installed.</p>
+      <dl class="eng-metrics">
+        <div><dt>Installed luminous flux</dt><dd id="eng-exc-installed">30,000 lm</dd></div>
+        <div><dt>Total input power</dt><dd id="eng-exc-power">150 W</dd></div>
+        <div><dt>Total current</dt><dd id="eng-exc-current">6.25 A</dd></div>
+        <div><dt>Utilisation factor</dt><dd id="eng-exc-uf-out">0.70</dd></div>
+      </dl>
+      <div id="eng-exc-diagnostics" hidden>
+        <h3>Coverage diagnostics (not used for the lamp count)</h3>
+        <dl class="eng-metrics">
+          <div><dt>Coverage diameter at mounting height</dt><dd id="eng-exc-diameter">6.93 m</dd></div>
+          <div><dt>Circular coverage area</dt><dd id="eng-exc-coverage">37.70 m²</dd></div>
+          <div><dt>Average candela (uniform cone)</dt><dd id="eng-exc-cd">11,879.49 cd</dd></div>
+          <div><dt>Axis illuminance at mounting height</dt><dd id="eng-exc-axis">329.99 lx</dd></div>
+        </dl>
+        <p class="eng-result-sub">These four values describe one lamp’s symmetric cone directly above a point. They are <strong>not</strong> a layout, a uniformity check or a real beam map, and they do not change the number of lamps.</p>
+      </div>
+      <div id="eng-exc-assumptions" hidden>
+        <h3>Model assumptions</h3>
+        <ul class="eng-result-list" id="eng-exc-assumptions-list"></ul>
+      </div>
+      <div id="eng-exc-warnings" hidden>
+        <h3>Limits to check</h3>
+        <ul class="eng-result-list eng-result-list--warn" id="eng-exc-warnings-list"></ul>
+      </div>
+      <p class="eng-result-note">Scoping estimate only: a lumen-method calculation with a user-supplied utilisation factor. It is not a lighting design, a uniform-illuminance guarantee or a compliance assessment.</p>
+    </div>
+  </div>
+  <p class="eng-example-note">Worked example: 100 lx over 20 m × 10 m with 10,000 lm, 50 W lamps on 24 V and UF 0.7 gives 28,571 lm required, 3 lamps, 30,000 lm installed, 150 W and 6.25 A. With UF 1.0 the same area needs 2 lamps (100 W, 4.17 A). Changing UF from 0.7 to 0.5 gives 4 lamps. The optional 60° / 6 m inputs only add the coverage diagnostics: a 6.93 m diameter circle and 329.99 lx on axis for an ideal uniform cone.</p>
 </section>
 
 <div id="eng-method">
@@ -326,6 +648,85 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
   <p>In the worked example, 46 W on 12 V draws 3.833 A. With 5 m one-way, 2.5 mm² copper at 20 °C, the loop is 10 m, R is 0.06896 Ω and the drop is 0.264 V, or 2.20% of 12 V. The receiving voltage is 11.736 V and the wire loss is 1.013 W. At 24 V, the same power draws half the current and the drop is about one quarter. There is no universal acceptable drop percentage: check the lamp’s specified input range and the vehicle or equipment requirements.</p>
 </section>
 
+<section class="eng-explainer" aria-labelledby="eng-amp-method">
+  <p class="eng-eyebrow">Formulas &amp; limits / 03</p>
+  <h2 id="eng-amp-method">How is LED amp draw calculated?</h2>
+  <p>The power mode uses the constant-power DC relationship. The resistance mode is Ohm’s law for a purely resistive load. Both return the power dissipated or drawn at the stated voltage.</p>
+  <div class="eng-formula" aria-label="Amp-draw formulas">
+    <span>I = P ÷ V　　P = I × V</span>
+    <span>I = V ÷ R　　P = V² ÷ R</span>
+  </div>
+  <p><strong>I</strong> is current in amperes, <strong>P</strong> is input power in watts, <strong>V</strong> is the voltage across the load in volts and <strong>R</strong> is resistance in ohms.</p>
+  <ul>
+    <li><strong>Use input power, not LED-chip power.</strong> A 46 W lamp means 46 W of DC input at its operating voltage. Driver losses are already included in an input-power figure; a chip power rating would understate the current drawn from the supply.</li>
+    <li><strong>Current changes with voltage.</strong> An LED driver is not a resistor. The I = P ÷ V result assumes the stated power is drawn at the stated voltage; many drivers draw more current at lower supply voltage. Use the lamp’s rated input range and, for a final circuit, its measured current at the lowest relevant voltage.</li>
+    <li><strong>The resistance mode is not an LED-driver model.</strong> It is included for resistive loads only. Do not fit a resistance to an LED lamp and expect the result to describe its driver.</li>
+    <li><strong>This does not size a fuse, relay or cable.</strong> Inrush current, steady-state tolerance, ambient temperature, bundling, connector rating, voltage drop and the applicable requirements all matter. Use the result as one input to the circuit check.</li>
+  </ul>
+  <p>In the worked example, 46 W on 12 V gives 3.833 A. The same power on 24 V gives 1.917 A, and on 48 V 0.958 A. A 6 Ω resistive load on 12 V gives 2 A and 24 W.</p>
+</section>
+
+<section class="eng-explainer" aria-labelledby="eng-beam-method">
+  <p class="eng-eyebrow">Formulas &amp; limits / 04</p>
+  <h2 id="eng-beam-method">How is LED beam spread calculated?</h2>
+  <p>The spread model is a symmetric circular cone whose apex is the lamp. The full included angle θ is the angle between the two edges of the cone.</p>
+  <div class="eng-formula" aria-label="Beam-spread formulas">
+    <span>W = 2 × d × tan(θ ÷ 2)　　r = W ÷ 2</span>
+    <span>θ = 2 × atan(W ÷ (2 × d))</span>
+    <span>A = π × r²　　Ω = 2π × (1 − cos(θ ÷ 2))</span>
+    <span>I_avg = Φ ÷ Ω　　(Φ = total luminous flux, lm)</span>
+  </div>
+  <p><strong>d</strong> is distance along the beam axis in metres, <strong>W</strong> is the full beam width at that distance, <strong>r</strong> is the radius at that distance in metres, <strong>A</strong> is the area of the circular footprint, <strong>Ω</strong> is the solid angle in steradians, <strong>θ</strong> is the full beam angle in degrees and <strong>Φ</strong> is total luminous flux in lumens. The angle must be greater than 0° and less than 180°; the distance must be greater than 0.</p>
+  <ul>
+    <li><strong>Beam angle is a convention, not a full intensity distribution.</strong> Manufacturers may quote the full width at 50 % of peak, at 10 % of peak or between declared cut-offs. Two lamps with the same quoted angle can have different spill, hot spots and rectangular or asymmetric patterns. Compare the definition and the beam map before treating angles as interchangeable.</li>
+    <li><strong>The cone assumes a circular, symmetric beam.</strong> It gives a planning width and area, not the shape of a real beam. A rectangular light bar pattern is not a circle; use goniophotometer data or measured contours for coverage.</li>
+    <li><strong>Average candela is not peak intensity.</strong> Φ ÷ Ω spreads the flux evenly over the cone. A real lamp concentrates more intensity on axis and less at the edge, so peak candela is usually higher than this average. Feed the beam-reach tool a measured peak intensity instead.</li>
+    <li><strong>No losses or aiming.</strong> The estimate ignores atmospheric loss, lens or dirt attenuation, mounting tilt and obstruction. It does not describe legal beam patterns or compliance.</li>
+  </ul>
+  <p>In the worked example, a 60° full angle at 10 m gives a width of 11.55 m, radius 5.77 m, area 104.72 m² and solid angle 0.842 sr. From 10,000 lm the uniform-cone average is 11,879 cd. A measured 10 m width at 10 m corresponds to 53.13° full angle.</p>
+</section>
+
+<section class="eng-explainer" aria-labelledby="eng-bar-method">
+  <p class="eng-eyebrow">Formulas &amp; limits / 05</p>
+  <h2 id="eng-bar-method">How is LED light bar power calculated?</h2>
+  <p>A bar can be described by rated power per metre or by rated power for the complete bar. Enter exactly one of these; the calculator derives the other per-bar figure and the set totals.</p>
+  <div class="eng-formula" aria-label="Light-bar power formulas">
+    <span>P_bar = (W/m) × L　　or　　P_bar = rated W per bar</span>
+    <span>Power density = P_bar ÷ L</span>
+    <span>P_total = P_bar × n　　I = P_total ÷ V</span>
+  </div>
+  <p><strong>L</strong> is the length of one bar in metres, <strong>P_bar</strong> is the nominal input power of one bar in watts, <strong>n</strong> is the number of identical bars (a whole number, 1 or more), <strong>P_total</strong> is the aggregate input power in watts, <strong>V</strong> is the supply voltage in volts and <strong>I</strong> is the aggregate current in amperes.</p>
+  <ul>
+    <li><strong>Per-bar figures do not scale with quantity.</strong> Power per bar and power density describe one bar. Total power and current scale with the number of identical bars. Entering a rated power per bar means the power of one bar, not the sum of the set.</li>
+    <li><strong>Rated power is nominal, not measured.</strong> Manufacturers often state a nominal input power at 12 V or 13.2 V. Real draw depends on the driver, supply voltage and temperature and may differ. The tool does not model luminous flux, efficacy or light output.</li>
+    <li><strong>I = P ÷ V is a nominal relationship.</strong> LED drivers may behave differently across their input range. Use measured input current at the lowest relevant voltage for fuse and cable selection, and allow for inrush.</li>
+    <li><strong>Nothing here sizes wiring or protection.</strong> Inrush current, driver behaviour, supply voltage drop, connector losses, fusing, conductor sizing and temperature derating are not modelled. See the voltage-drop tool for the conductor check, then confirm the whole circuit.</li>
+  </ul>
+  <p>In the worked example, a 5 m bar rated 20 W/m draws 100 W (8.333 A at 12 V). Two bars draw 200 W (16.667 A). A 100 W single bar on 24 V draws 4.167 A; three draw 300 W (12.5 A).</p>
+</section>
+
+<section class="eng-explainer" aria-labelledby="eng-exc-method">
+  <p class="eng-eyebrow">Formulas &amp; limits / 06</p>
+  <h2 id="eng-exc-method">How many lamps does an excavator working area need?</h2>
+  <p>This is a lumen-method scoping estimate. It compares the flux needed on a rectangular working plane, after an allowance you supply, with the flux each lamp provides.</p>
+  <div class="eng-formula" aria-label="Excavator lighting formulas">
+    <span>A = L × W　　Φ_req = A × E_target ÷ UF</span>
+    <span>N = max(1, ceil(Φ_req ÷ Φ_lamp))　　Φ_inst = N × Φ_lamp</span>
+    <span>P_total = N × P_lamp　　I = P_total ÷ V</span>
+    <span>Diagnostics only: r = H × tan(θ ÷ 2)　　A_cov = π × r²</span>
+    <span>I_avg = Φ_lamp ÷ [2π × (1 − cos(θ ÷ 2))]　　E_axis = I_avg ÷ H²</span>
+  </div>
+  <p><strong>L</strong> and <strong>W</strong> are the working area length and width in metres, <strong>A</strong> is the area in m², <strong>E_target</strong> is the target illuminance in lux, <strong>UF</strong> is the utilisation factor you supply (greater than 0 and at most 1), <strong>Φ_lamp</strong> is the luminous flux of one lamp in lumens, <strong>N</strong> is the number of lamps (at least 1, rounded up), <strong>P_lamp</strong> is the input power of one lamp in watts, <strong>V</strong> is the supply voltage and <strong>I</strong> is the total current. <strong>H</strong> is the mounting height in metres and <strong>θ</strong> the full beam angle in degrees. The coverage diagnostics are optional: enter both θ and H, or leave both empty.</p>
+  <ul>
+    <li><strong>This is an estimate, not a lighting design.</strong> It assumes identical lamps, uniformly distributed and aimed perpendicular to the working plane, their flux overlapping to cover the area. It is not a layout, a uniformity study or a compliance assessment.</li>
+    <li><strong>The utilisation factor is yours to choose.</strong> It represents the share of lamp flux that reaches and is usable on the working plane, including spill, overlap, mounting and maintenance losses. The default 0.7 is an illustrative starting value, not a measured coefficient. Raising UF lowers the lamp count.</li>
+    <li><strong>The beam and mounting-height inputs are diagnostics only.</strong> Coverage diameter, circular coverage area, average candela and axis illuminance describe one lamp’s ideal symmetric cone directly above a point. They do not tile the rectangle, do not describe a real beam pattern and never change the number of lamps. Ignore them when planning an actual layout.</li>
+    <li><strong>Electrical load is nominal.</strong> Total power = lamps × nominal input power per lamp and current = total power ÷ supply voltage (constant-power assumption). Driver efficiency, constant-current regulation, inrush, cable voltage drop, fusing and temperature effects are not modelled.</li>
+    <li><strong>What is ignored.</strong> Glare, obstructions such as the boom and bucket, shadows, dust, lens and reflector losses, lamp ageing, mounting loss and thermal derating. Confirm the selection with photometric data, a lighting designer or on-site measurement before ordering or installing.</li>
+  </ul>
+  <p>In the worked example, 100 lx over 20 m × 10 m needs 28,571 lm after UF 0.7. Lamps of 10,000 lm give N = ceil(2.857) = 3, so 30,000 lm installed, 150 W and 6.25 A at 24 V. With UF 1.0 the same area needs 2 lamps (100 W, 4.17 A). The optional 60° beam at 6 m gives a 6.93 m diameter, 37.70 m² circular coverage, 11,879 cd average and 329.99 lx on axis — diagnostics that do not change N.</p>
+</section>
+
 <section class="eng-explainer eng-faq" aria-labelledby="eng-faq-title">
   <p class="eng-eyebrow">Quick answers</p>
   <h2 id="eng-faq-title">Calculator questions</h2>
@@ -337,34 +738,964 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
   <p>For the same power, current is inversely proportional to voltage. Doubling the supply from 12 V to 24 V halves the current; because conductor loss is I²R, the loss falls to about one quarter for the same cable and temperature. The worked examples show 2.20% at 12 V and 0.55% at 24 V. Check the lamp’s input range before changing supply voltage.</p>
   <h3>Does this choose a wire size, fuse or connector?</h3>
   <p>No. It estimates voltage drop for the conductor area, length, material and temperature you enter. It does not establish ampacity, insulation suitability, fusing, short-circuit protection or compliance. Select and verify those items against the full circuit and the requirements applicable to your installation.</p>
+  <h3>How do I calculate LED amp draw from watts?</h3>
+  <p>Divide the lamp’s DC input power by the supply voltage: I = P ÷ V. A 46 W lamp on 12 V draws about 3.833 A; the same power on 24 V draws about 1.917 A. Use input power at the operating voltage, not LED-chip power. The result is a steady-state estimate and does not cover inrush, driver behaviour, fusing or cable sizing.</p>
+  <h3>How do I convert a beam angle to beam width?</h3>
+  <p>For a symmetric circular cone, width = 2 × distance × tan(full angle ÷ 2). A 60° full angle at 10 m gives a width of about 11.55 m. Manufacturer angle definitions differ, and a real beam is not a perfect cone, so use goniophotometer data for coverage. The optional average candela from luminous flux is a uniform-cone estimate, never a measured peak intensity.</p>
+  <h3>Should I enter LED light bar power per metre or per bar?</h3>
+  <p>Enter exactly one. Rated power per metre × bar length gives the power of one bar; alternatively enter the rated power of one complete bar. Per-bar power and power density do not change with quantity; total power and current multiply by the number of identical bars. Rated input power is nominal, not measured, and is not luminous flux.</p>
+  <h3>How many work lamps does an excavator area need?</h3>
+  <p>The excavator lighting tool uses a lumen method: required lumens = area × target lux ÷ utilisation factor, then lamps = max(1, ceiling(required lumens ÷ lamp lumens)). The utilisation factor is a user-supplied allowance (0.7 is illustrative, not measured). Optional beam angle and mounting height inputs only add coverage diagnostics and never change the lamp count. This is a scoping estimate, not a layout or a lighting design.</p>
+  <h3>Are these calculators product specifications?</h3>
+  <p>No. The default values are worked examples. Every tool is a first-order engineering estimate with the limits listed beside its result. Use dated test reports, the lamp’s own rated input range and a qualified check of the final installation before choosing a light, cable or fuse.</p>
   <h3>Are my inputs sent to DXZ?</h3>
-  <p>No. Both calculations run locally in your browser. The tool does not submit or store the values you enter. DXZ receives information only if you choose a contact link and send it through the normal website form or email.</p>
+  <p>No. All six calculations run locally in your browser. The tool does not submit or store the values you enter. DXZ receives information only if you choose a contact link and send it through the normal website form or email.</p>
 </section>
 </div>
 
 <section class="eng-cta" aria-labelledby="eng-cta-title">
   <p class="eng-eyebrow">From estimate to specification</p>
-  <h2 id="eng-cta-title">Have a real beam or wiring case?</h2>
-  <p>Tell DXZ your equipment, supply voltage, mounting point and target distance. For a beam check, include the measured candela value and the report configuration if you have them. For a wiring check, include cable length, conductor area and the lamp’s required input range.</p>
+  <h2 id="eng-cta-title">Have a real beam, wiring or lighting layout case?</h2>
+  <p>Tell DXZ your equipment, supply voltage, mounting point and target distance. For a beam check, include the measured candela value and the report configuration if you have them. For a wiring check, include cable length, conductor area and the lamp’s required input range. For a machine lighting layout, include the working area, mounting positions and target illuminance.</p>
   <div class="eng-cta-actions">
     <a class="eng-btn eng-btn--primary" href="https://dxzchina.com/request-quote/">Request a quote</a>
     <a class="eng-btn" href="https://dxzchina.com/resources/led-work-light-selector/">Open the LED Work Light Selector</a>
   </div>
-  <p class="eng-cta-foot">Need beam angle, beam spread or 12/24/48 V amp draw? The official selector covers those estimates. For a technical question, <a href="https://dxzchina.com/contact/">contact DXZ Lighting</a>.</p>
+  <p class="eng-cta-foot">All six calculators run in the browser on this page. For a technical question, <a href="https://dxzchina.com/contact/">contact DXZ Lighting</a>. For methods, worked examples and source code, see the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators">open engineering repository</a>.</p>
 </section>
 
 <section class="eng-sources" aria-labelledby="eng-sources-title">
   <h2 id="eng-sources-title" style="font-size:1.05rem;margin:0 0 10px;color:#f0f5fa">Sources and open calculation logic</h2>
-  <p>These tools implement formulas documented in the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators">DXZ Automotive Lighting Calculators</a> repository. Read the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/README.md">methods and worked examples</a>, or inspect the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/src/photometry.js">photometry source</a> and <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/src/voltage_drop.js">voltage-drop source</a>. The code is MIT-licensed; documentation and example data are CC BY 4.0.</p>
+  <p>These six tools implement the methods documented in the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators">DXZ Automotive Lighting Calculators</a> repository: the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/README.md">methods and worked examples</a>, <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/src/engine.js">the browser engine</a> used by this page, and the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/src/calculators.py">Python reference implementation</a>. The code is MIT-licensed; documentation and example data are CC BY 4.0. You can also <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/examples/embed.html">embed individual calculators</a> on another site with voluntary DXZ attribution.</p>
   <p>For published measurements rather than formula examples, read <a href="https://dxzchina.com/dxz-laboratory/research-library/off-road-light-test-data/">Off-Road Light Test Records</a> and <a href="https://dxzchina.com/dxz-laboratory/research-library/batch-consistency-test-data/">Repeat Measurements in Selected Models</a>. Each page states its models, test conditions and limits.</p>
+  <p>For the methods and data boundaries behind those records, read the open <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/docs/02-photometry-and-performance-metrics.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">photometry and performance metrics guide</a> and <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/docs/03-electrical-systems-and-wiring.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">electrical systems and wiring guide</a>. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-light-measurements-2026-12-19/README.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">public light measurement database notes</a> and <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-light-measurements-2026-12-19/dxz-public-light-measurements.json" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">structured dataset</a> collect selected values already published by DXZ, with their sources, test conditions and limits; they are not raw measurement files or complete reports. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-report-excerpts-2026-12-18/README.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">public report excerpts</a> from the earlier release remain available. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/data/README.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">calculator data notes</a> distinguish formula test cases from measured records.</p>
 </section>
+<script>
+/**
+ * DXZCalc - DXZ Lighting embedded calculator engine, version 1.1.0.
+ *
+ * Dependency-free UMD build for third-party embedding:
+ *   Browser  : <script src="engine.js"><\/script> then window.DXZCalc (also globalThis.DXZCalc)
+ *   Node CJS : const DXZCalc = require('./engine.js')
+ *   AMD      : define([], function () { return DXZCalc; })
+ * No network requests, no DOM access, no dynamic code execution, no dependencies.
+ * Every exported function is pure: its result depends only on its arguments.
+ * src/calculators.py mirrors these calculations for Python users.
+ *
+ * WHAT THIS ENGINE IS
+ *   First-order DC / low-frequency estimates built only from the nominal values
+ *   supplied by the caller. Inputs and outputs are SI units unless a name says
+ *   otherwise (W, V, A, ohm, m, mm2, cd, lx, lm, degrees). Angles are in degrees.
+ *
+ * WHAT IT DOES NOT MODEL
+ *   - Wiring: voltageDrop/resistivityAtTemperature cover only the resistive drop
+ *     of the described two-wire DC loop using a linear temperature coefficient
+ *     (alpha) for copper or aluminium. Conductor ampacity, fusing, insulation
+ *     temperature rating, connector and crimp resistance, AC impedance and any
+ *     regulatory voltage-drop compliance are NOT assessed or decided here.
+ *   - Power: ampDraw and the other current helpers apply the constant-power
+ *     assumption I = P / V to a stated nominal input power. They do not model
+ *     inrush current, constant-current driver behaviour, driver efficiency,
+ *     power factor, cable loss, or temperature derating of the lamp. The only
+ *     temperature term anywhere in this engine is the copper/aluminium
+ *     resistivity alpha inside voltageDrop/resistivityAtTemperature.
+ *   - Photometry: luxAtDistance, distanceForLux and luxToIntensity assume
+ *     free-space inverse-square propagation from a point source onto a flat
+ *     perpendicular or angled plane, with no atmospheric, reflection, glare or
+ *     optical loss. They are formula estimates, not product specifications.
+ *   - Beam: beamAngleFromWidth, widthFromBeamAngle and beamSpread treat the
+ *     beam as a symmetric point-source cone. Beam spread is the FULL included
+ *     angle recovered from a centred width at a given range; the illuminated
+ *     area is circular-cone geometry, not a measured beam pattern. A real
+ *     luminaire needs goniophotometric data. averageCandelaFromLumens is a
+ *     uniform-cone ESTIMATE only and must never be presented as a measured
+ *     intensity or used to turn lumens into a beam angle.
+ *   - Excavator lighting: excavatorLighting is a first-order scoping estimate
+ *     of how many identical work lights and how much nominal DC load a machine
+ *     might carry. It is NOT a lighting design, layout, uniformity study or
+ *     compliance assessment; read its assumptions and warnings arrays.
+ *
+ * None of these results is a product claim, a statement of suitability for an
+ * installation, or a substitute for measured data and a qualified review.
+ */
 
+(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module && typeof module.exports === 'object') {
+    module.exports = factory();
+  } else if (typeof define === 'function' && define.amd) {
+    define([], factory);
+  } else {
+    var api = factory();
+    root.DXZCalc = api;
+    if (typeof window !== 'undefined' && window && window !== root) {
+      window.DXZCalc = api;
+    }
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var VERSION = '1.1.0';
+  var DEG_TO_RAD = Math.PI / 180;
+
+  function toRadians(degrees) {
+    return degrees * DEG_TO_RAD;
+  }
+
+  function finite(value, name) {
+    if (typeof value !== 'number' || !Number.isFinite(value)) {
+      throw new RangeError(name + ' must be a finite number');
+    }
+    return value;
+  }
+
+  function positive(value, name) {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) {
+      throw new RangeError(name + ' must be a finite positive number');
+    }
+    return value;
+  }
+
+  function nonNegative(value, name) {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+      throw new RangeError(name + ' must be a finite non-negative number');
+    }
+    return value;
+  }
+
+  // An input counts as supplied only when it is neither undefined nor null;
+  // for the metre/per-unit aliases the British spelling is honoured when the
+  // American one is absent.
+  function isGiven(value) {
+    return value !== undefined && value !== null;
+  }
+
+  function powerPerMetreInput(options) {
+    if (options.powerPerMeterW !== undefined && options.powerPerMetreW !== undefined) {
+      throw new TypeError('Provide only one of powerPerMeterW or powerPerMetreW');
+    }
+    var value = options.powerPerMeterW !== undefined ? options.powerPerMeterW : options.powerPerMetreW;
+    if (value === null) {
+      throw new TypeError('powerPerMeterW must be a number (W/m), not null');
+    }
+    return value;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Photometry: inverse-square illuminance, candela, lux and distance. *
+   * ------------------------------------------------------------------ */
+
+  /**
+   * Illuminance on a flat plane from a point source: E = I * cos(incidence) / d^2.
+   *
+   * @param {number} intensityCd  Luminous intensity at the target, in candela (> 0).
+   * @param {number} distanceM    Straight-line distance from source to point, in metres (> 0).
+   * @param {number} [incidenceDeg=0]  Angle between the beam axis and the plane normal,
+   *   in degrees, in [0, 90). 0 = perpendicular plane, 60 = 60 degrees off normal.
+   * @returns {number} Illuminance in lux.
+   * @throws {RangeError} For non-finite or non-positive intensity/distance, or incidence outside [0, 90).
+   *
+   * Assumptions: free-space inverse-square law, point source, flat receiving plane,
+   * no atmospheric or optical loss. Stricter than the legacy src/photometry.js helper:
+   * incidence >= 90 is rejected here, matching the Python reference.
+   *
+   * @example DXZCalc.photometry.luxAtDistance(632275.44, 10) // 6322.7544 lx
+   * @example DXZCalc.photometry.luxAtDistance(1000, 10, 60)  // 5 lx
+   */
+  function luxAtDistance(intensityCd, distanceM, incidenceDeg) {
+    var angle = incidenceDeg === undefined ? 0 : incidenceDeg;
+    var intensity = positive(intensityCd, 'intensityCd');
+    var distance = positive(distanceM, 'distanceM');
+    angle = nonNegative(angle, 'incidenceDeg');
+    if (angle >= 90) throw new RangeError('incidenceDeg must be in [0, 90)');
+    return (intensity * Math.cos(toRadians(angle))) / (distance * distance);
+  }
+
+  /**
+   * Throw distance that reaches a target illuminance: d = sqrt(I * cos(incidence) / E).
+   *
+   * @param {number} intensityCd  Luminous intensity at the target, in candela (> 0).
+   * @param {number} targetLux    Target illuminance on the plane, in lux (> 0).
+   * @param {number} [incidenceDeg=0]  Incidence angle in degrees, in [0, 90).
+   * @returns {number} Distance in metres.
+   * @throws {RangeError} For invalid inputs or incidence outside [0, 90).
+   *
+   * Assumptions: free-space inverse-square law, point source, flat plane, no
+   * atmospheric or optical loss. At incidence >= 90 the cosine is zero and no
+   * finite distance can reach a positive target, so such angles are rejected.
+   *
+   * @example DXZCalc.photometry.distanceForLux(12000, 5) // 48.9898 m
+   */
+  function distanceForLux(intensityCd, targetLux, incidenceDeg) {
+    var angle = incidenceDeg === undefined ? 0 : incidenceDeg;
+    var intensity = positive(intensityCd, 'intensityCd');
+    var target = positive(targetLux, 'targetLux');
+    angle = nonNegative(angle, 'incidenceDeg');
+    if (angle >= 90) throw new RangeError('incidenceDeg must be in [0, 90)');
+    return Math.sqrt((intensity * Math.cos(toRadians(angle))) / target);
+  }
+
+  /**
+   * Inverse of luxAtDistance: luminous intensity needed for a lux level at a distance.
+   * I = E * d^2 / cos(incidence).
+   *
+   * @param {number} lux          Illuminance on the plane, in lux (> 0).
+   * @param {number} distanceM    Distance from the source to the point, in metres (> 0).
+   * @param {number} [incidenceDeg=0]  Incidence angle in degrees, in [0, 90).
+   * @returns {number} Required luminous intensity in candela.
+   * @throws {RangeError} For invalid inputs or incidence outside [0, 90).
+   *
+   * Assumptions: the same free-space point-source inverse-square model as
+   * luxAtDistance. The result is the intensity that must be directed at the
+   * point; it is not a lamp's rated peak or average intensity.
+   *
+   * @example DXZCalc.photometry.luxToIntensity(50, 4) // 800 cd
+   * @example DXZCalc.photometry.luxToIntensity(5, 10, 60) // 1000 cd
+   */
+  function luxToIntensity(lux, distanceM, incidenceDeg) {
+    var angle = incidenceDeg === undefined ? 0 : incidenceDeg;
+    var illuminance = positive(lux, 'lux');
+    var distance = positive(distanceM, 'distanceM');
+    angle = nonNegative(angle, 'incidenceDeg');
+    if (angle >= 90) throw new RangeError('incidenceDeg must be in [0, 90)');
+    return (illuminance * distance * distance) / Math.cos(toRadians(angle));
+  }
+
+  /**
+   * Uniform-cone ESTIMATE of mean luminous intensity from total lamp flux.
+   * I_avg = lumens / solidAngle, solidAngle = 2*pi*(1 - cos(beamAngle/2)).
+   *
+   * @param {number} lumens        Total luminous flux in the beam, in lumens (> 0).
+   * @param {number} beamAngleDeg  FULL included beam angle in degrees, in (0, 180).
+   * @returns {number} Estimated average intensity in candela.
+   * @throws {RangeError} For non-positive/NaN inputs or beam angle >= 180.
+   *
+   * This is an estimate only. It assumes the flux is spread uniformly over a
+   * symmetric cone of the stated full angle. Real fixtures are not uniform and
+   * lumens alone cannot determine a beam angle or an intensity distribution.
+   * Never present this value as a measured intensity or as a product claim.
+   *
+   * @example DXZCalc.photometry.averageCandelaFromLumens(10000, 60) // ~11879.49 cd (estimate)
+   */
+  function averageCandelaFromLumens(lumens, beamAngleDeg) {
+    var flux = positive(lumens, 'lumens');
+    var angle = positive(beamAngleDeg, 'beamAngleDeg');
+    if (angle >= 180) throw new RangeError('beamAngleDeg must be below 180');
+    var solidAngle = 2 * Math.PI * (1 - Math.cos(toRadians(angle / 2)));
+    return flux / solidAngle;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Beam geometry: full included angle, width, circular-cone spread.   *
+   * ------------------------------------------------------------------ */
+
+  /**
+   * Full included beam angle from a centred beam width at a range:
+   * theta = 2 * atan(width / (2 * distance)).
+   *
+   * @param {number} distanceM  Distance from the lamp to the measured width, in metres (> 0).
+   * @param {number} widthM     Full width of the beam at that distance, in metres (> 0).
+   * @returns {number} Full included beam angle in degrees.
+   * @throws {RangeError} For non-positive or non-finite inputs.
+   *
+   * Assumption: a symmetric cone whose axis is centred on the width. The result
+   * is a full included angle (not a half angle). A real beam profile may not be
+   * symmetric and its edge is a convention, not a sharp boundary.
+   *
+   * @example DXZCalc.beam.beamAngleFromWidth(10, 2) // 11.4212 degrees
+   * @example DXZCalc.beam.beamAngleFromWidth(10, 10) // 53.1301 degrees
+   */
+  function beamAngleFromWidth(distanceM, widthM) {
+    var distance = positive(distanceM, 'distanceM');
+    var width = positive(widthM, 'widthM');
+    return 2 * Math.atan(width / (2 * distance)) * (180 / Math.PI);
+  }
+
+  /**
+   * Full beam width at a distance for a symmetric cone of a full included angle:
+   * width = 2 * distance * tan(beamAngle / 2).
+   *
+   * @param {number} distanceM     Distance from the lamp, in metres (> 0).
+   * @param {number} beamAngleDeg  FULL included beam angle in degrees, in (0, 180).
+   * @returns {number} Full beam width (diameter) at that distance, in metres.
+   * @throws {RangeError} For non-positive/NaN inputs or beam angle >= 180.
+   *
+   * Assumption: symmetric point-source cone measured perpendicular to the beam
+   * axis at the stated distance. It is a geometric width, not a measured
+   * photometric boundary.
+   *
+   * @example DXZCalc.beam.widthFromBeamAngle(10, 60) // 11.547 m
+   */
+  function widthFromBeamAngle(distanceM, beamAngleDeg) {
+    var distance = positive(distanceM, 'distanceM');
+    var angle = positive(beamAngleDeg, 'beamAngleDeg');
+    if (angle >= 180) throw new RangeError('beamAngleDeg must be below 180');
+    return 2 * distance * Math.tan(toRadians(angle / 2));
+  }
+
+  /**
+   * Beam spread geometry for a symmetric round cone at a given distance: full
+   * included angle, beam width (diameter), radius (half width), the area of the
+   * circular cross-section, and the cone's solid angle.
+   *
+   * @param {number} distanceM     Distance from the lamp, in metres (> 0).
+   * @param {number} beamAngleDeg  FULL included beam angle in degrees, in (0, 180).
+   * @returns {{distanceM: number, beamAngleDeg: number, widthM: number, radiusM: number,
+   *   areaM2: number, solidAngleSr: number}} All lengths in metres, area in m2,
+   *   solid angle in steradians.
+   * @throws {RangeError} For non-positive/NaN inputs or beam angle >= 180.
+   *
+   * Geometry estimate only: a symmetric, sharp-edged cone from a point source.
+   * widthM is the diameter at `distanceM` perpendicular to the beam axis; radiusM
+   * is half of it; areaM2 = pi * radiusM^2 is the area of that flat circular
+   * cross-section; solidAngleSr = 2*pi*(1 - cos(beamAngle/2)). This is not an
+   * ellipse on a tilted ground plane, not a photometric beam profile, and not a
+   * lighting-design coverage result. (beamGeometry is an alias.)
+   *
+   * @example DXZCalc.beam.beamSpread(10, 60)
+   * // { distanceM: 10, beamAngleDeg: 60, widthM: 11.547005383792515,
+   * //   radiusM: 5.773502691896258, areaM2: 104.71975511965975, solidAngleSr: 0.8417872144769325 }
+   */
+  function beamSpread(distanceM, beamAngleDeg) {
+    var distance = positive(distanceM, 'distanceM');
+    var angle = positive(beamAngleDeg, 'beamAngleDeg');
+    if (angle >= 180) throw new RangeError('beamAngleDeg must be below 180');
+    var half = toRadians(angle / 2);
+    var radiusM = distance * Math.tan(half);
+    var widthM = 2 * radiusM;
+    var areaM2 = Math.PI * radiusM * radiusM;
+    var solidAngleSr = 2 * Math.PI * (1 - Math.cos(half));
+    return {
+      distanceM: distance,
+      beamAngleDeg: angle,
+      widthM: widthM,
+      radiusM: radiusM,
+      areaM2: areaM2,
+      solidAngleSr: solidAngleSr,
+    };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Electrical: DC voltage drop and nominal DC power/current helpers.  *
+   * ------------------------------------------------------------------ */
+
+  var MATERIAL_RESISTIVITY_20C = Object.freeze({
+    copper: 0.01724,
+    aluminium: 0.02826,
+  });
+
+  var TEMPERATURE_COEFFICIENT = Object.freeze({
+    copper: 0.00393,
+    aluminium: 0.00403,
+  });
+
+  /**
+   * Linear temperature correction of conductor resistivity:
+   * rho(T) = rho(20 C) * (1 + alpha * (T - 20)).
+   *
+   * @param {string} [material='copper']  'copper' or 'aluminium' (case-insensitive).
+   * @param {number} [temperatureC=20]    Conductor temperature in degrees Celsius (finite).
+   * @returns {number} Resistivity in ohm*mm2/m.
+   * @throws {RangeError} For an unsupported material or a non-finite temperature.
+   *
+   * Constants: copper rho20 = 0.01724 ohm*mm2/m, alpha = 0.00393 /C;
+   * aluminium rho20 = 0.02826 ohm*mm2/m, alpha = 0.00403 /C. This linear
+   * approximation is no substitution for conductor data at extreme temperatures.
+   *
+   * @example DXZCalc.electrical.resistivityAtTemperature('copper', 60) // 0.019950128
+   */
+  function resistivityAtTemperature(material, temperatureC) {
+    if (material === undefined) material = 'copper';
+    if (temperatureC === undefined) temperatureC = 20;
+    var key = String(material).toLowerCase();
+    if (!Object.prototype.hasOwnProperty.call(MATERIAL_RESISTIVITY_20C, key)) {
+      throw new RangeError('Unsupported material: ' + material);
+    }
+    var base = MATERIAL_RESISTIVITY_20C[key];
+    var alpha = TEMPERATURE_COEFFICIENT[key];
+    return base * (1 + alpha * (finite(temperatureC, 'temperatureC') - 20));
+  }
+
+  /**
+   * Resistive voltage drop for one two-wire DC loop (same behaviour and return
+   * keys as the existing src/voltage_drop.js voltageDrop).
+   *
+   * @param {object} options
+   * @param {number} options.voltage        Supply voltage in V (> 0).
+   * @param {number} [options.powerW]       Load power in W (> 0). Used when currentA is absent.
+   * @param {number} [options.currentA]     Load current in A (> 0). Takes precedence over powerW.
+   * @param {number} options.oneWayLengthM  One-way run length in m (> 0).
+   * @param {number} options.areaMm2        Conductor cross-section in mm2 (> 0).
+   * @param {string} [options.material='copper']   'copper' or 'aluminium'.
+   * @param {number} [options.temperatureC=20]     Conductor temperature in C.
+   * @param {number} [options.conductorPairs=1]    Number of parallel conductor pairs (> 0).
+   * @returns {{currentA: number, resistivityOhmMm2PerM: number, totalConductorLengthM: number,
+   *   resistanceOhm: number, voltageDropV: number, voltageDropPercent: number,
+   *   wirePowerLossW: number, receivingVoltageV: number}}
+   * @throws {RangeError} For non-finite or non-positive numeric inputs or an unsupported material.
+   * @throws {TypeError} When neither powerW nor currentA is provided.
+   *
+   * Model: I = powerW / voltage (constant-power nominal input current) or the
+   * supplied currentA; R = rho(T) * (2 * oneWayLengthM * conductorPairs) / areaMm2;
+   * Vdrop = I * R; Vdrop% = 100 * Vdrop / voltage; wire loss = I^2 * R;
+   * receiving voltage = voltage - Vdrop. The loop is assumed to be two wires of
+   * equal length and cross-section. Conductor ampacity, fusing, insulation
+   * rating, connectors, AC effects and any voltage-drop compliance limit are
+   * NOT checked. A negative receivingVoltageV means the model has been pushed
+   * beyond a sensible operating point.
+   *
+   * @example DXZCalc.electrical.voltageDrop({ voltage: 12, powerW: 46, oneWayLengthM: 5, areaMm2: 2.5 })
+   * // voltageDropV 0.2643467, voltageDropPercent 2.202889, receivingVoltageV 11.735653
+   */
+  function voltageDrop(options) {
+    if (options === null || typeof options !== 'object' || Array.isArray(options)) {
+      throw new TypeError('voltageDrop expects an options object');
+    }
+    var supply = positive(options.voltage, 'voltage');
+    var powerW = options.powerW;
+    var currentA = options.currentA;
+    var oneWayLengthM = options.oneWayLengthM;
+    var areaMm2 = options.areaMm2;
+    var material = options.material === undefined ? 'copper' : options.material;
+    var temperatureC = options.temperatureC === undefined ? 20 : options.temperatureC;
+    var conductorPairs = options.conductorPairs === undefined ? 1 : options.conductorPairs;
+
+    var length = positive(oneWayLengthM, 'oneWayLengthM');
+    var area = positive(areaMm2, 'areaMm2');
+    var pairs = positive(conductorPairs, 'conductorPairs');
+    var current;
+    // undefined means "not supplied" and falls through to the alternative;
+    // any other value, including null, is validated as a number and therefore
+    // rejected with RangeError when it is not a finite positive number.
+    var suppliedCurrentA = currentA !== undefined;
+    var suppliedPowerW = powerW !== undefined;
+
+    if (suppliedCurrentA) {
+      current = positive(currentA, 'currentA');
+    } else if (suppliedPowerW) {
+      current = positive(powerW, 'powerW') / supply;
+    } else {
+      throw new TypeError('Provide either powerW or currentA');
+    }
+
+    var resistivity = resistivityAtTemperature(material, temperatureC);
+    var totalLength = 2 * length * pairs;
+    var resistance = (resistivity * totalLength) / area;
+    var drop = current * resistance;
+    var percent = (100 * drop) / supply;
+    var wirePowerLoss = current * current * resistance;
+
+    return {
+      currentA: current,
+      resistivityOhmMm2PerM: resistivity,
+      totalConductorLengthM: totalLength,
+      resistanceOhm: resistance,
+      voltageDropV: drop,
+      voltageDropPercent: percent,
+      wirePowerLossW: wirePowerLoss,
+      receivingVoltageV: supply - drop,
+    };
+  }
+
+  /**
+   * Minimum conductor cross-section that keeps the modelled drop at or below a
+   * percentage limit (same behaviour as src/voltage_drop.js minimumAreaForDrop).
+   *
+   * @param {object} options
+   * @param {number} options.voltage        Supply voltage in V (> 0).
+   * @param {number} [options.powerW]       Load power in W (> 0).
+   * @param {number} [options.currentA]     Load current in A (> 0); takes precedence over powerW.
+   * @param {number} options.oneWayLengthM  One-way run length in m (> 0).
+   * @param {number} options.maxDropPercent Allowed drop as a percentage of supply (> 0).
+   * @param {string} [options.material='copper']   'copper' or 'aluminium'.
+   * @param {number} [options.temperatureC=20]     Conductor temperature in C.
+   * @param {number} [options.conductorPairs=1]    Parallel conductor pairs (> 0).
+   * @returns {number} Minimum area in mm2 (A = I * rho * L_total / (maxDrop% / 100 * V)).
+   * @throws {RangeError} For invalid numeric inputs or an unsupported material.
+   * @throws {TypeError} When neither powerW nor currentA is provided.
+   *
+   * This only inverts the resistive-drop formula; it is not a cable selection
+   * tool and does not check ampacity, fusing, insulation or standard sizes.
+   * Always round a practical conductor up and verify it against the relevant
+   * installation rules.
+   *
+   * @example DXZCalc.electrical.minimumAreaForDrop({ voltage: 12, powerW: 46, oneWayLengthM: 5, maxDropPercent: 2.5 }) // ~2.2029 mm2
+   */
+  function minimumAreaForDrop(options) {
+    if (options === null || typeof options !== 'object' || Array.isArray(options)) {
+      throw new TypeError('minimumAreaForDrop expects an options object');
+    }
+    var supply = positive(options.voltage, 'voltage');
+    var powerW = options.powerW;
+    var currentA = options.currentA;
+    var oneWayLengthM = options.oneWayLengthM;
+    var maxDropPercent = options.maxDropPercent;
+    var material = options.material === undefined ? 'copper' : options.material;
+    var temperatureC = options.temperatureC === undefined ? 20 : options.temperatureC;
+    var conductorPairs = options.conductorPairs === undefined ? 1 : options.conductorPairs;
+
+    var maxPercent = positive(maxDropPercent, 'maxDropPercent');
+    var length = positive(oneWayLengthM, 'oneWayLengthM');
+    var pairs = positive(conductorPairs, 'conductorPairs');
+    var current;
+    // Same convention as voltageDrop: undefined is "not supplied", null is a
+    // supplied value that fails numeric validation with RangeError.
+    var suppliedCurrentA = currentA !== undefined;
+    var suppliedPowerW = powerW !== undefined;
+
+    if (suppliedCurrentA) {
+      current = positive(currentA, 'currentA');
+    } else if (suppliedPowerW) {
+      current = positive(powerW, 'powerW') / supply;
+    } else {
+      throw new TypeError('Provide either powerW or currentA');
+    }
+
+    var resistivity = resistivityAtTemperature(material, temperatureC);
+    var totalLength = 2 * length * pairs;
+    var maxDropV = (maxPercent / 100) * supply;
+    return (current * resistivity * totalLength) / maxDropV;
+  }
+
+  /**
+   * Nominal DC current draw and input power for a load: I = P / V.
+   *
+   * Call as ampDraw({ voltage, powerW }) or ampDraw(powerW, voltage).
+   * Alternatively pass a linear resistance instead of power: ampDraw({ voltage, resistanceOhm }),
+   * which computes I = V / R and P = V * I = V^2 / R. Exactly one of powerW and
+   * resistanceOhm must be supplied in options form.
+   *
+   * @param {number|object} input  Power in W (> 0) when called positionally, or an options object.
+   * @param {number} [maybeVoltage]  Supply voltage in V (> 0); required for the positional form.
+   * @param {object} [options.voltage]        Supply voltage in V (> 0). Required in options form.
+   * @param {number} [options.powerW]         Nominal load power in W (> 0).
+   * @param {number} [options.resistanceOhm]  Linear resistance in ohm (> 0).
+   * @returns {{voltage: number, powerW: number, currentA: number}}
+   * @throws {RangeError} For non-finite or non-positive inputs, or when both or neither of
+   *   powerW and resistanceOhm is provided in options form.
+   *
+   * Simple nominal relationship only: constant-power assumption for the power
+   * path; no inrush, constant-current driver behaviour, driver efficiency,
+   * power factor or temperature effect is modelled. The resistance path assumes
+   * a linear, constant, purely resistive load and does not describe a regulated LED.
+   * At 46 W: 3.8333 A at 12 V, 1.9167 A at 24 V, 0.9583 A at 48 V.
+   *
+   * @example DXZCalc.electrical.ampDraw(46, 12)                 // { voltage: 12, powerW: 46, currentA: 3.8333333333333335 }
+   * @example DXZCalc.electrical.ampDraw({ voltage: 12, powerW: 46 })
+   * @example DXZCalc.electrical.ampDraw({ voltage: 12, resistanceOhm: 6 }) // { voltage: 12, powerW: 24, currentA: 2 }
+   */
+  function ampDraw(input, maybeVoltage) {
+    var voltage;
+    var powerW;
+    var resistanceOhm;
+    var currentA;
+
+    if (input !== null && typeof input === 'object') {
+      voltage = positive(input.voltage, 'voltage');
+      powerW = input.powerW;
+      resistanceOhm = input.resistanceOhm;
+      var hasPower = isGiven(powerW);
+      var hasResistance = isGiven(resistanceOhm);
+      if (hasPower && hasResistance) {
+        throw new RangeError('Provide only one of powerW or resistanceOhm');
+      }
+      if (!hasPower && !hasResistance) {
+        throw new RangeError('Provide one of powerW or resistanceOhm');
+      }
+      if (hasPower) {
+        powerW = positive(powerW, 'powerW');
+        currentA = powerW / voltage;
+      } else {
+        resistanceOhm = positive(resistanceOhm, 'resistanceOhm');
+        currentA = voltage / resistanceOhm;
+        powerW = voltage * currentA;
+      }
+    } else {
+      powerW = positive(input, 'powerW');
+      voltage = positive(maybeVoltage, 'voltage');
+      currentA = powerW / voltage;
+    }
+
+    return { voltage: voltage, powerW: powerW, currentA: currentA };
+  }
+
+  /**
+   * Current through a purely resistive DC load: I = V / R.
+   *
+   * @param {number} voltage       DC voltage across the resistance in V (> 0).
+   * @param {number} resistanceOhm Resistance in ohm (> 0).
+   * @returns {number} Current in amperes.
+   * @throws {RangeError} For non-finite or non-positive inputs.
+   *
+   * Applies only to a linear resistance. It is not a model of an LED driver or
+   * of a lamp whose current is regulated; the lamp's own V-I curve is required
+   * for that. No temperature change of the resistance is modelled here.
+   * resistanceCurrent is an alias.
+   *
+   * @example DXZCalc.electrical.currentFromResistance(12, 4) // 3 A
+   */
+  function currentFromResistance(voltage, resistanceOhm) {
+    var v = positive(voltage, 'voltage');
+    var r = positive(resistanceOhm, 'resistanceOhm');
+    return v / r;
+  }
+
+  /**
+   * Nominal DC power from current and voltage: P = I * V (watts from amps).
+   *
+   * @param {number} currentA  Nominal DC current in A (> 0).
+   * @param {number} voltage   Nominal DC supply voltage in V (> 0).
+   * @returns {number} Power in watts.
+   * @throws {RangeError} For non-finite or non-positive inputs.
+   *
+   * Simple nominal relationship only; no efficiency, inrush or driver model.
+   *
+   * @example DXZCalc.electrical.wattsFromAmps(10, 24) // 240 W
+   */
+  function wattsFromAmps(currentA, voltage) {
+    var current = positive(currentA, 'currentA');
+    var v = positive(voltage, 'voltage');
+    return current * v;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Light bar power: nominal input power and current for bar loads.    *
+   * ------------------------------------------------------------------ */
+
+  function positiveInteger(value, name) {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 1 || Math.floor(value) !== value) {
+      throw new RangeError(name + ' must be a positive integer');
+    }
+    return value;
+  }
+
+  var LIGHT_BAR_ASSUMPTIONS = Object.freeze([
+    'Input power is the stated nominal DC input power of ONE bar: either powerPerMeterW multiplied by that bar\'s lengthM, or totalPowerW entered as the rated power of one bar. It is not a measured value.',
+    'Identical bars are assumed, each drawing the same nominal power at the stated supply voltage. quantity multiplies the per-bar power: aggregate totalPowerW = powerPerBarW * quantity.',
+    'powerPerMetreW = powerPerBarW / lengthM is the per-bar power density; it does not change with quantity. currentA = totalPowerW / voltage applies the constant-power nominal relationship I = P / V.',
+  ]);
+
+  var LIGHT_BAR_WARNINGS = Object.freeze([
+    'Electrical input-power estimate only: nominal input power is not light output and no luminous efficacy, optical or power-conversion efficiency is modelled.',
+    'Actual draw depends on the driver, supply voltage and temperature and may differ from the nominal figure; confirm it on the actual bar, driver and supply.',
+    'Inrush current, constant-current driver behaviour, cable voltage drop, connector losses, fusing, conductor sizing and temperature derating are not modelled.',
+  ]);
+
+  /**
+   * Estimate nominal DC input power and current for one or more identical light
+   * bars from their rated electrical input power. This is a load estimate, not
+   * light output and not a wiring or fuse selection tool.
+   *
+   * Exactly one power input must be given:
+   *   - powerPerMeterW (W/m) : per-bar power = powerPerMeterW * lengthM
+   *   - totalPowerW (W)      : the nominal rated power of ONE bar
+   * In both cases the per-bar power is multiplied by quantity for the aggregate
+   * totalPowerW, and powerPerMetreW = powerPerBarW / lengthM.
+   *
+   * @param {object} options
+   * @param {number} options.lengthM       Length of ONE bar in m (> 0).
+   * @param {number} options.voltage       Nominal DC supply voltage in V (> 0).
+   * @param {number} [options.powerPerMeterW]  Rated input power per metre of one bar in W/m (> 0).
+   * @param {number} [options.totalPowerW]     Rated input power of ONE bar in W (> 0).
+   * @param {number} [options.quantity=1]      Number of identical bars, a positive integer.
+   * @returns {{lengthM: number, quantity: number, voltage: number, powerPerBarW: number,
+   *   powerPerMetreW: number, totalPowerW: number, currentA: number,
+   *   assumptions: string[], warnings: string[]}}
+   *   totalPowerW is the aggregate of all `quantity` bars; powerPerBarW is for one bar.
+   * @throws {TypeError} When options is not an object, or zero or both of powerPerMeterW and totalPowerW are given.
+   * @throws {RangeError} For non-finite, non-positive, or non-integer (quantity) values.
+   *
+   * Model: powerPerBarW = powerPerMeterW * lengthM (or the stated totalPowerW);
+   * totalPowerW = powerPerBarW * quantity; currentA = totalPowerW / voltage.
+   * The figures are stated nominal input power: light output, efficiency, driver
+   * losses, inrush, constant-current behaviour, cable voltage drop, fusing and
+   * temperature derating are NOT modelled. Measured draw will differ; confirm it
+   * on the actual bar, driver and supply voltage.
+   *
+   * @example DXZCalc.lightBar.lightBarPower({ lengthM: 5, voltage: 12, powerPerMeterW: 20 })
+   * // powerPerBarW 100, powerPerMetreW 20, totalPowerW 100, currentA 8.333333333333334
+   * @example DXZCalc.lightBar.lightBarPower({ lengthM: 5, voltage: 12, powerPerMeterW: 20, quantity: 2 })
+   * // powerPerBarW 100, powerPerMetreW 20, totalPowerW 200, currentA 16.666666666666668
+   * @example DXZCalc.lightBar.lightBarPower({ lengthM: 5, voltage: 24, totalPowerW: 100, quantity: 3 })
+   * // powerPerBarW 100, powerPerMetreW 20, totalPowerW 300, currentA 12.5
+   */
+  function lightBarPower(options) {
+    if (options === null || typeof options !== 'object' || Array.isArray(options)) {
+      throw new TypeError('lightBarPower expects an options object');
+    }
+
+    var lengthM = positive(options.lengthM, 'lengthM');
+    var voltage = positive(options.voltage, 'voltage');
+    var quantity = options.quantity === undefined ? 1 : positiveInteger(options.quantity, 'quantity');
+    var hasPerMeter = isGiven(options.powerPerMeterW) || isGiven(options.powerPerMetreW);
+    var hasPerBar = isGiven(options.totalPowerW);
+    if (hasPerMeter && hasPerBar) {
+      throw new TypeError('Provide only one of powerPerMeterW or totalPowerW');
+    }
+    if (!hasPerMeter && !hasPerBar) {
+      throw new TypeError('Provide one of powerPerMeterW or totalPowerW');
+    }
+
+    var powerPerBarW;
+    if (hasPerMeter) {
+      powerPerBarW = positive(powerPerMetreInput(options), 'powerPerMeterW') * lengthM;
+    } else {
+      powerPerBarW = positive(options.totalPowerW, 'totalPowerW (rated power of ONE bar)');
+    }
+    var powerPerMetreW = powerPerBarW / lengthM;
+    var aggregateTotalPowerW = powerPerBarW * quantity;
+
+    return {
+      lengthM: lengthM,
+      quantity: quantity,
+      voltage: voltage,
+      powerPerBarW: powerPerBarW,
+      powerPerMetreW: powerPerMetreW,
+      totalPowerW: aggregateTotalPowerW,
+      currentA: aggregateTotalPowerW / voltage,
+      assumptions: LIGHT_BAR_ASSUMPTIONS.slice(),
+      warnings: LIGHT_BAR_WARNINGS.slice(),
+    };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Excavator work lighting: first-order utilisation-factor lamp count. *
+   * ------------------------------------------------------------------ */
+
+  function ceilCount(value) {
+    // Snap a near-integer quotient to that integer so an exact-arithmetic
+    // boundary (e.g. 200 m2 * 210 lx / 0.7 = 60,000 lm) does not spill to the
+    // next lamp through binary floating-point rounding.
+    var nearest = Math.round(value);
+    if (nearest >= 1 && Math.abs(value - nearest) <= 1e-9 * nearest) return nearest;
+    return Math.max(1, Math.ceil(value));
+  }
+
+  var EXCAVATOR_ASSUMPTIONS = Object.freeze([
+    'Lumen method: requiredLumens = areaM2 * targetLux / utilizationFactor; lampsRequired = max(1, ceil(requiredLumens / lampLumens)); installedLumens = lampsRequired * lampLumens; totalPowerW = lampsRequired * lampDrawW; currentA = totalPowerW / voltage.',
+    'The utilization factor is a user-supplied allowance for light that does not reach or is not usable on the working plane (spill, overlap, mounting and maintenance losses). The default 0.7 is an illustrative starting value, not a measured coefficient.',
+    'Identical lamps are assumed to be uniformly distributed over the area and aimed perpendicular to the working plane so that their flux overlaps to cover the whole area.',
+    'Electrical load uses each lamp\'s nominal DC input power at the stated supply voltage and the constant-power relationship I = P / V.',
+    'The circular coverage footprint is the geometric cross-section of a symmetric point-source cone: coverageRadiusM = mountingHeightM * tan(beamAngleDeg / 2), coverageDiameterM = 2 * coverageRadiusM, coverageAreaM2 = pi * coverageRadiusM^2.',
+    'averageCandelaCd is the uniform-cone estimate lampLumens / (2*pi*(1 - cos(beamAngleDeg / 2))); estimatedAxisLuxLx = averageCandelaCd / mountingHeightM^2 assumes the beam axis is vertical. These coverage and axis-illuminance values are optional diagnostics only and are NOT used to compute lampsRequired.',
+  ]);
+
+  var EXCAVATOR_WARNINGS = Object.freeze([
+    'Scoping estimate only: this is not a lighting design, a layout, a uniformity study or a compliance assessment.',
+    'Ignores glare, obstructions (boom, bucket, machine structure), shadows, dust, lens and reflector losses, lamp ageing, mounting loss and thermal derating.',
+    'The utilization factor is a user-editable allowance that drives the lamp count directly: raising it reduces the number of lamps. It is not derived from photometric data or on-site measurements.',
+    'The coverage diameter, coverage area, average candela and axis illuminance are model diagnostics that assume a symmetric point-source cone with uniform flux and the lamp directly above the point. They are not a real beam pattern or an arrangement that tiles the rectangular area, and they do not change the lamp count.',
+    'Electrical load uses nominal lamp input power and I = P / V (constant-power assumption): driver efficiency, constant-current regulation, inrush, cable voltage drop, fusing and temperature effects on the lamp are not modelled.',
+    'Confirm the lamp selection with photometric data, a lighting designer or on-site measurement before ordering or installing.',
+  ]);
+
+  /**
+   * Excavator / machine work-light scoping estimate: how many identical lamps
+   * and how much nominal DC load a rectangular working area might need, using
+   * an allowed simpler first-order utilisation-factor lumen method.
+   *
+   * This is a deterministic, first-order estimate. It is NOT a lighting design,
+   * a layout, a uniformity calculation or a compliance assessment; read the
+   * returned `assumptions` and `warnings` arrays before using a number.
+   *
+   * MODEL (lamp count is driven only by the lumen method):
+   *   areaM2         = areaLengthM * areaWidthM
+   *   requiredLumens = areaM2 * targetLux / utilizationFactor
+   *   lampsRequired  = max(1, ceil(requiredLumens / lampLumens))
+   *   installedLumens = lampsRequired * lampLumens
+   *   totalPowerW    = lampsRequired * lampDrawW
+   *   currentA       = totalPowerW / voltage
+   *
+   * OPTIONAL DIAGNOSTICS (supply both beamAngleDeg and mountingHeightM, or neither;
+   * none of these values is used in lampsRequired):
+   *   coverageRadiusM     = mountingHeightM * tan(beamAngleDeg / 2)
+   *   coverageDiameterM   = 2 * coverageRadiusM
+   *   coverageAreaM2      = pi * coverageRadiusM^2
+   *   averageCandelaCd    = lampLumens / (2*pi*(1 - cos(beamAngleDeg / 2)))   [uniform-cone estimate]
+   *   estimatedAxisLuxLx  = averageCandelaCd / mountingHeightM^2
+   *
+   * The diagnostics describe a symmetric point-source cone directly below the
+   * lamp. They do not describe a real beam profile, a layout or the uniformity
+   * of the installed light, and the coverage area is not compared with the
+   * working area.
+   *
+   * @param {object} options
+   * @param {number} options.targetLux       Target average illuminance on the working plane in lx (> 0).
+   * @param {number} options.areaLengthM     Working area length in m (> 0).
+   * @param {number} options.areaWidthM      Working area width in m (> 0).
+   * @param {number} options.lampLumens      Nominal luminous flux of ONE lamp in lm (> 0).
+   * @param {number} options.lampDrawW       Nominal DC input power of ONE lamp in W (> 0).
+   * @param {number} options.voltage         Nominal DC supply voltage in V (> 0).
+   * @param {number} [options.utilizationFactor=0.7]  Usable-flux allowance in (0, 1].
+   * @param {number} [options.beamAngleDeg]  Nominal FULL included beam angle in degrees, in (0, 180).
+   *   Optional diagnostic; mountingHeightM must be supplied with it.
+   * @param {number} [options.mountingHeightM]  Vertical height of the lamp above the working plane
+   *   in m (> 0). Optional diagnostic; beamAngleDeg must be supplied with it.
+   * @returns {object} {
+   *   targetLux, areaM2, utilizationFactor, lampLumens, requiredLumens, lampsRequired,
+   *   installedLumens, lampDrawW, totalPowerW, voltage, currentA,
+   *   beamAngleDeg, mountingHeightM, coverageDiameterM, coverageRadiusM, coverageAreaM2,
+   *   averageCandelaCd, estimatedAxisLuxLx, assumptions (string[]), warnings (string[])
+   * }. The seven optional diagnostic fields are null when beamAngleDeg and mountingHeightM
+   * are omitted; no numeric field is NaN.
+   * @throws {TypeError} When options is not an object.
+   * @throws {RangeError} For non-finite, non-positive or out-of-range numeric inputs,
+   *   or when only one of beamAngleDeg and mountingHeightM is supplied.
+   *
+   * @example DXZCalc.excavator.excavatorLighting({
+   *   targetLux: 100, areaLengthM: 20, areaWidthM: 10,
+   *   lampLumens: 10000, lampDrawW: 50, voltage: 24,
+   *   utilizationFactor: 0.7, beamAngleDeg: 60, mountingHeightM: 6,
+   * })
+   * // requiredLumens 28571.4286, lampsRequired 3, installedLumens 30000,
+   * // totalPowerW 150, currentA 6.25, coverageDiameterM 6.928203,
+   * // coverageRadiusM 3.464102, coverageAreaM2 37.699112,
+   * // averageCandelaCd 11879.4867, estimatedAxisLuxLx 329.9857
+   */
+  function excavatorLighting(options) {
+    if (options === null || typeof options !== 'object' || Array.isArray(options)) {
+      throw new TypeError('excavatorLighting expects an options object');
+    }
+
+    var targetLux = positive(options.targetLux, 'targetLux');
+    var areaLengthM = positive(options.areaLengthM, 'areaLengthM');
+    var areaWidthM = positive(options.areaWidthM, 'areaWidthM');
+    var lampLumens = positive(options.lampLumens, 'lampLumens');
+    var lampDrawW = positive(options.lampDrawW, 'lampDrawW');
+    var voltage = positive(options.voltage, 'voltage');
+    var utilizationFactor = options.utilizationFactor === undefined ? 0.7 : positive(options.utilizationFactor, 'utilizationFactor');
+    if (utilizationFactor > 1) throw new RangeError('utilizationFactor must be in (0, 1]');
+
+    var hasBeam = isGiven(options.beamAngleDeg);
+    var hasHeight = isGiven(options.mountingHeightM);
+    if (hasBeam !== hasHeight) {
+      throw new RangeError('Provide both beamAngleDeg and mountingHeightM, or neither');
+    }
+
+    var beamAngleDeg = null;
+    var mountingHeightM = null;
+    var coverageDiameterM = null;
+    var coverageRadiusM = null;
+    var coverageAreaM2 = null;
+    var averageCandelaCd = null;
+    var estimatedAxisLuxLx = null;
+
+    if (hasBeam) {
+      beamAngleDeg = positive(options.beamAngleDeg, 'beamAngleDeg');
+      if (beamAngleDeg >= 180) throw new RangeError('beamAngleDeg must be below 180');
+      mountingHeightM = positive(options.mountingHeightM, 'mountingHeightM');
+      coverageRadiusM = mountingHeightM * Math.tan(toRadians(beamAngleDeg / 2));
+      coverageDiameterM = 2 * coverageRadiusM;
+      coverageAreaM2 = Math.PI * coverageRadiusM * coverageRadiusM;
+      averageCandelaCd = averageCandelaFromLumens(lampLumens, beamAngleDeg);
+      estimatedAxisLuxLx = averageCandelaCd / (mountingHeightM * mountingHeightM);
+    }
+
+    var areaM2 = areaLengthM * areaWidthM;
+    var requiredLumens = (areaM2 * targetLux) / utilizationFactor;
+    var lampsRequired = ceilCount(requiredLumens / lampLumens);
+    var installedLumens = lampsRequired * lampLumens;
+    var totalPowerW = lampsRequired * lampDrawW;
+    var currentA = totalPowerW / voltage;
+
+    return {
+      targetLux: targetLux,
+      areaM2: areaM2,
+      utilizationFactor: utilizationFactor,
+      lampLumens: lampLumens,
+      requiredLumens: requiredLumens,
+      lampsRequired: lampsRequired,
+      installedLumens: installedLumens,
+      lampDrawW: lampDrawW,
+      totalPowerW: totalPowerW,
+      voltage: voltage,
+      currentA: currentA,
+      beamAngleDeg: beamAngleDeg,
+      mountingHeightM: mountingHeightM,
+      coverageDiameterM: coverageDiameterM,
+      coverageRadiusM: coverageRadiusM,
+      coverageAreaM2: coverageAreaM2,
+      averageCandelaCd: averageCandelaCd,
+      estimatedAxisLuxLx: estimatedAxisLuxLx,
+      assumptions: EXCAVATOR_ASSUMPTIONS.slice(),
+      warnings: EXCAVATOR_WARNINGS.slice(),
+    };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Public API: namespaces plus the same functions as flat aliases.    *
+   * ------------------------------------------------------------------ */
+
+  var photometry = Object.freeze({
+    luxAtDistance: luxAtDistance,
+    distanceForLux: distanceForLux,
+    luxToIntensity: luxToIntensity,
+    averageCandelaFromLumens: averageCandelaFromLumens,
+  });
+
+  var beam = Object.freeze({
+    beamAngleFromWidth: beamAngleFromWidth,
+    widthFromBeamAngle: widthFromBeamAngle,
+    beamSpread: beamSpread,
+    beamGeometry: beamSpread,
+    averageCandelaFromLumens: averageCandelaFromLumens,
+  });
+
+  var electrical = Object.freeze({
+    ampDraw: ampDraw,
+    currentFromResistance: currentFromResistance,
+    resistanceCurrent: currentFromResistance,
+    wattsFromAmps: wattsFromAmps,
+    voltageDrop: voltageDrop,
+    minimumAreaForDrop: minimumAreaForDrop,
+    resistivityAtTemperature: resistivityAtTemperature,
+  });
+
+  var lightBar = Object.freeze({
+    lightBarPower: lightBarPower,
+  });
+
+  var excavator = Object.freeze({
+    excavatorLighting: excavatorLighting,
+  });
+
+  return Object.freeze({
+    version: VERSION,
+    photometry: photometry,
+    beam: beam,
+    electrical: electrical,
+    lightBar: lightBar,
+    excavator: excavator,
+
+    // Flat aliases (identical function references to the namespace members).
+    luxAtDistance: photometry.luxAtDistance,
+    distanceForLux: photometry.distanceForLux,
+    luxToIntensity: photometry.luxToIntensity,
+    averageCandelaFromLumens: photometry.averageCandelaFromLumens,
+    beamAngleFromWidth: beam.beamAngleFromWidth,
+    widthFromBeamAngle: beam.widthFromBeamAngle,
+    beamSpread: beam.beamSpread,
+    beamGeometry: beam.beamSpread,
+    voltageDrop: electrical.voltageDrop,
+    minimumAreaForDrop: electrical.minimumAreaForDrop,
+    resistivityAtTemperature: electrical.resistivityAtTemperature,
+    ampDraw: electrical.ampDraw,
+    currentFromResistance: electrical.currentFromResistance,
+    resistanceCurrent: electrical.resistanceCurrent,
+    wattsFromAmps: electrical.wattsFromAmps,
+    lightBarPower: lightBar.lightBarPower,
+    excavatorLighting: excavator.excavatorLighting,
+  });
+});
+</script>
 <script>
 (function () {
   'use strict';
   var root = document.getElementById('eng-tools');
-  if (!root) return;
+  if (!root || !window.DXZCalc) return;
+  var Calc = window.DXZCalc;
   var byId = function (id) { return document.getElementById(id); };
+  var setText = function (id, text) { var el = byId(id); if (el) el.textContent = text; };
   var showError = function (element, message) { element.textContent = message; element.hidden = false; };
   var clearError = function (element) { element.textContent = ''; element.hidden = true; };
   var fmt = function (value, digits) {
@@ -379,170 +1710,507 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
     if (abs >= 1e8) return value.toExponential(3);
     return value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
   };
-  var readPositive = function (id, message) {
+  var amp = function (value) { return fmtFixed(value, 3) + ' A'; };
+  var fillList = function (id, items) {
+    var list = byId(id);
+    if (!list) return;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    if (!items || !items.length) { list.hidden = true; return; }
+    items.forEach(function (text) { var li = document.createElement('li'); li.textContent = text; list.appendChild(li); });
+    list.hidden = false;
+  };
+  var toggle = function (id, show) { var el = byId(id); if (el) el.hidden = !show; };
+  var readPositive = function (id, label) {
     var raw = byId(id).value.trim();
-    if (raw === '') throw new Error(message);
+    if (raw === '') throw new Error('Enter ' + label + ' greater than 0.');
     var value = Number(raw);
-    if (!Number.isFinite(value) || value <= 0) throw new Error(message);
+    if (!Number.isFinite(value) || value <= 0) throw new Error('Enter ' + label + ' greater than 0.');
     return value;
   };
+  var readOptionalPositive = function (id, label) {
+    var raw = byId(id).value.trim();
+    if (raw === '') return null;
+    var value = Number(raw);
+    if (!Number.isFinite(value) || value <= 0) throw new Error(label + ' must be greater than 0, or left empty.');
+    return value;
+  };
+  var readWhole = function (id, label) {
+    var raw = byId(id).value.trim();
+    if (raw === '') throw new Error('Enter ' + label + ' as a whole number of 1 or more.');
+    var value = Number(raw);
+    if (!Number.isFinite(value) || value < 1 || Math.floor(value) !== value) throw new Error('Enter ' + label + ' as a whole number of 1 or more.');
+    return value;
+  };
+  var setValue = function () {
+    var ids = Array.prototype.slice.call(arguments, 0, 1)[0];
+    var value = arguments[1];
+    ids.forEach(function (id) { setText(id, value); });
+  };
+  var wireReset = function (buttonId, formId, reset) {
+    var button = byId(buttonId);
+    if (!button) return;
+    button.addEventListener('click', function () {
+      var el = byId(formId);
+      if (el && el.reset) el.reset();
+      reset();
+    });
+  };
 
-  var photoForm = byId('eng-photo-form');
-  var photoError = byId('eng-photo-error');
-  var photoModes = root.querySelectorAll('input[name="eng-photo-mode"]');
-  var photoMode = function () { return root.querySelector('input[name="eng-photo-mode"]:checked').value; };
-  var syncPhotoMode = function () {
-    var distanceMode = photoMode() === 'distance';
-    byId('eng-lux-wrap').hidden = !distanceMode;
-    byId('eng-lux').disabled = !distanceMode;
-    byId('eng-dist-wrap').hidden = distanceMode;
-    byId('eng-dist').disabled = distanceMode;
-  };
-  var calculatePhoto = function () {
-    clearError(photoError);
-    try {
-      var cd = readPositive('eng-cd', 'Enter a peak luminous intensity greater than 0 cd.');
-      var angleRaw = byId('eng-angle').value.trim();
-      if (angleRaw === '') throw new Error('Enter an incidence angle from 0° to less than 90°.');
-      var angle = Number(angleRaw);
-      if (!Number.isFinite(angle) || angle < 0 || angle >= 90) throw new Error('Enter an incidence angle from 0° to less than 90°.');
-      var cosine = Math.cos(angle * Math.PI / 180);
-      var mode = photoMode();
-      var value;
-      var output;
-      var label;
-      var detail;
-      if (mode === 'distance') {
-        var targetLux = readPositive('eng-lux', 'Enter a target illuminance greater than 0 lx.');
-        value = Math.sqrt((cd * cosine) / targetLux);
-        output = fmt(value, value < 1 ? 4 : 2) + ' m';
-        label = 'Estimated distance to ' + fmt(targetLux, 3) + ' lx';
-        detail = 'd = √(' + fmt(cd, 2) + ' × cos ' + fmt(angle, 2) + '° ÷ ' + fmt(targetLux, 3) + ') = ' + output;
-      } else {
-        var distance = readPositive('eng-dist', 'Enter a distance to the surface greater than 0 m.');
-        value = (cd * cosine) / (distance * distance);
-        output = fmt(value, 3) + ' lx';
-        label = 'Estimated illuminance at ' + fmt(distance, 3) + ' m';
-        detail = 'E = ' + fmt(cd, 2) + ' × cos ' + fmt(angle, 2) + '° ÷ ' + fmt(distance, 3) + '² = ' + output;
+  /* ------------------------------------------------------------------ *
+   * 01 Beam reach and illuminance (candela <-> lux)                   *
+   * ------------------------------------------------------------------ */
+  (function () {
+    var form = byId('eng-photo-form');
+    if (!form) return;
+    var errorEl = byId('eng-photo-error');
+    var getMode = function () { return root.querySelector('input[name="eng-photo-mode"]:checked').value; };
+    var sync = function () {
+      var distanceMode = getMode() === 'distance';
+      toggle('eng-lux-wrap', distanceMode);
+      byId('eng-lux').disabled = !distanceMode;
+      toggle('eng-dist-wrap', !distanceMode);
+      byId('eng-dist').disabled = distanceMode;
+    };
+    var reset = function () {
+      byId('eng-cd').value = '12000';
+      byId('eng-angle').value = '0';
+      byId('eng-lux').value = '5';
+      byId('eng-dist').value = '10';
+      var radio = root.querySelector('input[name="eng-photo-mode"][value="distance"]');
+      if (radio) radio.checked = true;
+      sync();
+      calculate();
+    };
+    var calculate = function () {
+      clearError(errorEl);
+      try {
+        var cd = readPositive('eng-cd', 'a peak intensity in cd');
+        var angleRaw = byId('eng-angle').value.trim();
+        if (angleRaw === '') throw new Error('Enter an incidence angle from 0° to less than 90°.');
+        var angle = Number(angleRaw);
+        if (!Number.isFinite(angle) || angle < 0 || angle >= 90) throw new Error('Enter an incidence angle from 0° to less than 90°.');
+        var mode = getMode();
+        var value;
+        var output;
+        var label;
+        var detail;
+        if (mode === 'distance') {
+          var targetLux = readPositive('eng-lux', 'a target illuminance in lx');
+          value = Calc.photometry.distanceForLux(cd, targetLux, angle);
+          output = fmt(value, value < 1 ? 4 : 2) + ' m';
+          label = 'Estimated distance to ' + fmt(targetLux, 3) + ' lx';
+          detail = 'd = √(' + fmt(cd, 2) + ' × cos ' + fmt(angle, 2) + '° ÷ ' + fmt(targetLux, 3) + ') = ' + output;
+        } else {
+          var distance = readPositive('eng-dist', 'a distance in m');
+          value = Calc.photometry.luxAtDistance(cd, distance, angle);
+          output = fmt(value, 3) + ' lx';
+          label = 'Estimated illuminance at ' + fmt(distance, 3) + ' m';
+          detail = 'E = ' + fmt(cd, 2) + ' × cos ' + fmt(angle, 2) + '° ÷ ' + fmt(distance, 3) + '² = ' + output;
+        }
+        setText('eng-photo-label', label);
+        setText('eng-photo-value', output);
+        setText('eng-photo-detail', detail);
+      } catch (error) {
+        setText('eng-photo-label', 'Check the inputs');
+        setText('eng-photo-value', '—');
+        setText('eng-photo-detail', 'Correct the highlighted calculation input to update this estimate.');
+        showError(errorEl, error.message);
       }
-      byId('eng-photo-label').textContent = label;
-      byId('eng-photo-value').textContent = output;
-      byId('eng-photo-detail').textContent = detail;
-    } catch (error) {
-      byId('eng-photo-label').textContent = 'Check the inputs';
-      byId('eng-photo-value').textContent = '—';
-      byId('eng-photo-detail').textContent = 'Correct the highlighted calculation input to update this estimate.';
-      showError(photoError, error.message);
-    }
-  };
-  photoForm.addEventListener('submit', function (event) { event.preventDefault(); calculatePhoto(); });
-  photoForm.addEventListener('input', function (event) {
-    if (event.target.name === 'eng-photo-mode') syncPhotoMode();
-    calculatePhoto();
-  });
-  byId('eng-photo-reset').addEventListener('click', function () {
-    photoForm.reset();
-    byId('eng-cd').value = '12000';
-    byId('eng-lux').value = '5';
-    byId('eng-dist').value = '10';
-    byId('eng-angle').value = '0';
-    syncPhotoMode();
-    calculatePhoto();
-  });
+    };
+    form.addEventListener('submit', function (event) { event.preventDefault(); calculate(); });
+    form.addEventListener('input', function (event) { if (event.target.name === 'eng-photo-mode') sync(); calculate(); });
+    wireReset('eng-photo-reset', 'eng-photo-form', reset);
+    sync();
+    calculate();
+  })();
 
-  var vdForm = byId('eng-vd-form');
-  var vdError = byId('eng-vd-error');
-  var vdWarning = byId('eng-vd-warning');
-  var vdModes = root.querySelectorAll('input[name="eng-vd-mode"]');
-  var vdMode = function () { return root.querySelector('input[name="eng-vd-mode"]:checked').value; };
-  var syncVdMode = function () {
-    var powerMode = vdMode() === 'power';
-    byId('eng-power-wrap').hidden = !powerMode;
-    byId('eng-power').disabled = !powerMode;
-    byId('eng-current-wrap').hidden = powerMode;
-    byId('eng-current').disabled = powerMode;
-  };
-  var calculateVd = function () {
-    clearError(vdError);
-    vdWarning.hidden = true;
-    vdWarning.textContent = '';
-    try {
-      var voltage = readPositive('eng-supply', 'Enter a supply voltage greater than 0 V.');
-      var current;
-      var power = null;
-      if (vdMode() === 'power') {
-        power = readPositive('eng-power', 'Enter an input power greater than 0 W.');
-        current = power / voltage;
-      } else {
-        current = readPositive('eng-current', 'Enter a current greater than 0 A.');
+  /* ------------------------------------------------------------------ *
+   * 02 DC harness voltage drop                                        *
+   * ------------------------------------------------------------------ */
+  (function () {
+    var form = byId('eng-vd-form');
+    if (!form) return;
+    var errorEl = byId('eng-vd-error');
+    var warningEl = byId('eng-vd-warning');
+    var getMode = function () { return root.querySelector('input[name="eng-vd-mode"]:checked').value; };
+    var sync = function () {
+      var powerMode = getMode() === 'power';
+      toggle('eng-power-wrap', powerMode);
+      byId('eng-power').disabled = !powerMode;
+      toggle('eng-current-wrap', !powerMode);
+      byId('eng-current').disabled = powerMode;
+    };
+    var clearOutput = function () {
+      setText('eng-vd-result-label', 'Check the inputs');
+      ['eng-vd-value', 'eng-vd-percent', 'eng-vd-current', 'eng-vd-receiving', 'eng-vd-resistance', 'eng-vd-loss'].forEach(function (id) { setText(id, '—'); });
+      setText('eng-vd-context', 'Correct the calculation input to update this estimate.');
+    };
+    var calculate = function () {
+      clearError(errorEl);
+      if (warningEl) { warningEl.hidden = true; warningEl.textContent = ''; }
+      try {
+        var voltage = readPositive('eng-supply', 'a supply voltage in V');
+        var powerW = null;
+        var currentA = null;
+        if (getMode() === 'current') {
+          currentA = readPositive('eng-current', 'a load current in A');
+        } else {
+          powerW = readPositive('eng-power', 'an input power in W');
+        }
+        var length = readPositive('eng-length', 'a one-way length in m');
+        var area = readPositive('eng-area', 'a conductor area in mm²');
+        var material = byId('eng-material').value;
+        if (material !== 'copper' && material !== 'aluminium') throw new Error('Choose copper or aluminium as the conductor material.');
+        var tempRaw = byId('eng-temp').value.trim();
+        if (tempRaw === '') throw new Error('Enter a conductor temperature between −40 and 125 °C.');
+        var temp = Number(tempRaw);
+        if (!Number.isFinite(temp) || temp < -40 || temp > 125) throw new Error('Enter a conductor temperature between −40 and 125 °C.');
+        var options = {
+          voltage: voltage,
+          oneWayLengthM: length,
+          areaMm2: area,
+          material: material,
+          temperatureC: temp,
+          conductorPairs: 1
+        };
+        if (currentA !== null) { options.currentA = currentA; } else { options.powerW = powerW; }
+        var r = Calc.electrical.voltageDrop(options);
+        setText('eng-vd-result-label', 'Estimated voltage drop');
+        setText('eng-vd-value', fmtFixed(r.voltageDropV, 3) + ' V');
+        setText('eng-vd-percent', fmtFixed(r.voltageDropPercent, 2) + '%');
+        setText('eng-vd-current', amp(r.currentA));
+        setText('eng-vd-receiving', fmtFixed(r.receivingVoltageV, 3) + ' V');
+        setText('eng-vd-resistance', fmtFixed(r.resistanceOhm, 5) + ' Ω');
+        setText('eng-vd-loss', fmtFixed(r.wirePowerLossW, 3) + ' W');
+        setText('eng-vd-context', fmt(voltage, 3) + ' V · ' + (currentA !== null ? amp(currentA) + ' entered' : fmt(powerW, 3) + ' W') + ' · ' + fmt(length, 3) + ' m one-way · ' + fmt(area, 3) + ' mm² ' + (material === 'copper' ? 'Cu' : 'Al') + ' · ' + fmt(temp, 2) + ' °C · ' + fmt(r.totalConductorLengthM, 3) + ' m total conductor length');
+        if (r.receivingVoltageV < 0) {
+          showError(errorEl, 'The model predicts a negative receiving voltage: the requested drop exceeds the supply voltage. This is outside the useful range of the model.');
+        }
+      } catch (error) {
+        clearOutput();
+        showError(errorEl, error.message);
       }
-      var length = readPositive('eng-length', 'Enter a one-way cable length greater than 0 m.');
-      var area = readPositive('eng-area', 'Enter a conductor cross-section greater than 0 mm².');
-      var tempRaw = byId('eng-temp').value.trim();
-      if (tempRaw === '') throw new Error('Enter a conductor temperature from −40 to 125 °C.');
-      var temp = Number(tempRaw);
-      if (!Number.isFinite(temp) || temp < -40 || temp > 125) throw new Error('Enter a conductor temperature from −40 to 125 °C.');
-      var material = byId('eng-material').value;
-      var materials = {
-        copper: { name: 'Cu', rho20: 0.01724, alpha: 0.00393 },
-        aluminium: { name: 'Al', rho20: 0.02826, alpha: 0.00403 }
-      };
-      if (!Object.prototype.hasOwnProperty.call(materials, material)) throw new Error('Choose copper or aluminium.');
-      var props = materials[material];
-      var rho = props.rho20 * (1 + props.alpha * (temp - 20));
-      var loopLength = 2 * length;
-      var resistance = (rho * loopLength) / area;
-      var drop = current * resistance;
-      var percent = (100 * drop) / voltage;
-      var receiving = voltage - drop;
-      var wireLoss = current * current * resistance;
-      byId('eng-vd-value').textContent = fmt(drop, drop < 1 ? 3 : 2) + ' V';
-      byId('eng-vd-percent').textContent = fmtFixed(percent, 2) + '%';
-      byId('eng-vd-current').textContent = fmt(current, 3) + ' A';
-      byId('eng-vd-receiving').textContent = fmt(receiving, 3) + ' V';
-      byId('eng-vd-resistance').textContent = fmt(resistance, 5) + ' Ω';
-      byId('eng-vd-loss').textContent = fmt(wireLoss, 3) + ' W';
-      byId('eng-vd-context').textContent = fmt(voltage, 2) + ' V · ' + (power === null ? fmt(current, 3) + ' A' : fmt(power, 2) + ' W') + ' · ' + fmt(length, 3) + ' m one-way · ' + fmt(area, 3) + ' mm² ' + props.name + ' · ' + fmt(temp, 1) + ' °C · ' + fmt(loopLength, 3) + ' m total conductor length';
-      byId('eng-vd-value').setAttribute('for', 'eng-supply ' + (power === null ? 'eng-current' : 'eng-power') + ' eng-length eng-area eng-material eng-temp');
-      if (receiving <= 0) {
-        vdWarning.textContent = 'The estimated drop is at least the supply voltage, so the receiving voltage is zero or negative. Check the current, length and conductor area; this resistive estimate is not meaningful for selecting that circuit.';
-        vdWarning.hidden = false;
+    };
+    var reset = function () {
+      byId('eng-supply').value = '12';
+      byId('eng-power').value = '46';
+      byId('eng-current').value = '3.833';
+      byId('eng-length').value = '5';
+      byId('eng-area').value = '2.5';
+      byId('eng-material').value = 'copper';
+      byId('eng-temp').value = '20';
+      var radio = root.querySelector('input[name="eng-vd-mode"][value="power"]');
+      if (radio) radio.checked = true;
+      sync();
+      calculate();
+    };
+    form.addEventListener('submit', function (event) { event.preventDefault(); calculate(); });
+    form.addEventListener('input', function (event) { if (event.target.name === 'eng-vd-mode') sync(); calculate(); });
+    form.addEventListener('change', function (event) { if (event.target.id === 'eng-material') calculate(); });
+    wireReset('eng-vd-reset', 'eng-vd-form', reset);
+    sync();
+    calculate();
+  })();
+
+  /* ------------------------------------------------------------------ *
+   * 03 LED amp draw                                                    *
+   * ------------------------------------------------------------------ */
+  (function () {
+    var form = byId('eng-amp-form');
+    if (!form) return;
+    var errorEl = byId('eng-amp-error');
+    var getMode = function () { return root.querySelector('input[name="eng-amp-mode"]:checked').value; };
+    var sync = function () {
+      var powerMode = getMode() === 'power';
+      toggle('eng-amp-power-wrap', powerMode);
+      byId('eng-amp-power').disabled = !powerMode;
+      toggle('eng-amp-resistance-wrap', !powerMode);
+      byId('eng-amp-resistance').disabled = powerMode;
+    };
+    var calculate = function () {
+      clearError(errorEl);
+      try {
+        var voltage = readPositive('eng-amp-voltage', 'a supply voltage in V');
+        var mode = getMode();
+        var r;
+        if (mode === 'resistance') {
+          var resistanceOhm = readPositive('eng-amp-resistance', 'a resistance in Ω');
+          r = Calc.electrical.ampDraw({ voltage: voltage, resistanceOhm: resistanceOhm });
+          setText('eng-amp-label', 'Estimated current for a resistive load');
+          setText('eng-amp-detail', 'I = V ÷ R = ' + fmt(voltage, 3) + ' V ÷ ' + fmt(resistanceOhm, 4) + ' Ω = ' + amp(r.currentA));
+        } else {
+          var powerW = readPositive('eng-amp-power', 'an input power in W');
+          r = Calc.electrical.ampDraw({ voltage: voltage, powerW: powerW });
+          setText('eng-amp-label', 'Estimated DC current draw');
+          setText('eng-amp-detail', 'I = P ÷ V = ' + fmt(powerW, 3) + ' W ÷ ' + fmt(voltage, 3) + ' V = ' + amp(r.currentA));
+        }
+        setText('eng-amp-value', amp(r.currentA));
+        setText('eng-amp-voltage-out', fmt(voltage, 3) + ' V');
+        setText('eng-amp-power-out', fmt(r.powerW, 3) + ' W');
+      } catch (error) {
+        setText('eng-amp-label', 'Check the inputs');
+        setText('eng-amp-value', '—');
+        setText('eng-amp-detail', 'Correct the highlighted input to update this estimate.');
+        setText('eng-amp-voltage-out', '—');
+        setText('eng-amp-power-out', '—');
+        showError(errorEl, error.message);
       }
-    } catch (error) {
-      byId('eng-vd-value').textContent = '—';
-      byId('eng-vd-percent').textContent = '—';
-      byId('eng-vd-current').textContent = '—';
-      byId('eng-vd-receiving').textContent = '—';
-      byId('eng-vd-resistance').textContent = '—';
-      byId('eng-vd-loss').textContent = '—';
-      byId('eng-vd-context').textContent = 'Correct the calculation input to update this estimate.';
-      showError(vdError, error.message);
-    }
-  };
-  vdForm.addEventListener('submit', function (event) { event.preventDefault(); calculateVd(); });
-  vdForm.addEventListener('input', function (event) {
-    if (event.target.name === 'eng-vd-mode') syncVdMode();
-    calculateVd();
-  });
-  byId('eng-vd-reset').addEventListener('click', function () {
-    vdForm.reset();
-    byId('eng-supply').value = '12';
-    byId('eng-power').value = '46';
-    byId('eng-current').value = '3.833';
-    byId('eng-length').value = '5';
-    byId('eng-area').value = '2.5';
-    byId('eng-material').value = 'copper';
-    byId('eng-temp').value = '20';
-    syncVdMode();
-    calculateVd();
-  });
-  syncPhotoMode();
-  syncVdMode();
-  calculatePhoto();
-  calculateVd();
+    };
+    var reset = function () {
+      byId('eng-amp-voltage').value = '12';
+      byId('eng-amp-power').value = '46';
+      byId('eng-amp-resistance').value = '6';
+      var radio = root.querySelector('input[name="eng-amp-mode"][value="power"]');
+      if (radio) radio.checked = true;
+      sync();
+      calculate();
+    };
+    form.addEventListener('submit', function (event) { event.preventDefault(); calculate(); });
+    form.addEventListener('input', function (event) { if (event.target.name === 'eng-amp-mode') sync(); calculate(); });
+    wireReset('eng-amp-reset', 'eng-amp-form', reset);
+    sync();
+    calculate();
+  })();
+
+  /* ------------------------------------------------------------------ *
+   * 04 LED beam spread                                                 *
+   * ------------------------------------------------------------------ */
+  (function () {
+    var form = byId('eng-beam-form');
+    if (!form) return;
+    var errorEl = byId('eng-beam-error');
+    var getMode = function () { return root.querySelector('input[name="eng-beam-mode"]:checked').value; };
+    var sync = function () {
+      var widthMode = getMode() === 'width';
+      toggle('eng-beam-angle-wrap', widthMode);
+      byId('eng-beam-angle').disabled = !widthMode;
+      toggle('eng-beam-width-wrap', !widthMode);
+      byId('eng-beam-width').disabled = widthMode;
+    };
+    var calculate = function () {
+      clearError(errorEl);
+      try {
+        var distance = readPositive('eng-beam-distance', 'a distance in m');
+        var mode = getMode();
+        var angleDeg;
+        if (mode === 'width') {
+          angleDeg = readPositive('eng-beam-angle', 'a beam angle in degrees');
+          if (angleDeg >= 180) throw new Error('Enter a beam angle greater than 0° and less than 180°.');
+          setText('eng-beam-label', 'Estimated beam width at ' + fmt(distance, 3) + ' m');
+          setText('eng-beam-detail', 'W = 2 × d × tan(θ ÷ 2) = 2 × ' + fmt(distance, 3) + ' m × tan(' + fmt(angleDeg, 2) + '° ÷ 2) = ' + fmt(Calc.beam.widthFromBeamAngle(distance, angleDeg), 2) + ' m');
+        } else {
+          var width = readPositive('eng-beam-width', 'a beam width in m');
+          angleDeg = Calc.beam.beamAngleFromWidth(distance, width);
+          setText('eng-beam-label', 'Estimated full included beam angle');
+          setText('eng-beam-detail', 'θ = 2 × atan(W ÷ (2 × d)) = 2 × atan(' + fmt(width, 3) + ' m ÷ (2 × ' + fmt(distance, 3) + ' m)) = ' + fmt(angleDeg, 2) + '°');
+        }
+        var geometry = Calc.beam.beamSpread(distance, angleDeg);
+        setText('eng-beam-value', (mode === 'width' ? fmt(geometry.widthM, 2) + ' m' : fmt(angleDeg, 2) + '°'));
+        setText('eng-beam-radius', fmt(geometry.radiusM, 2) + ' m');
+        setText('eng-beam-area', fmt(geometry.areaM2, 2) + ' m²');
+        setText('eng-beam-solid', fmt(geometry.solidAngleSr, 3) + ' sr');
+        var lumens = readOptionalPositive('eng-beam-flux', 'Luminous flux');
+        if (lumens !== null) {
+          if (lumens < 0.001 || lumens > 1e9) throw new Error('Luminous flux must be between 0.001 and 1,000,000,000 lm, or left empty.');
+          var cd = Calc.photometry.averageCandelaFromLumens(lumens, angleDeg);
+          toggle('eng-beam-flux-wrap', true);
+          setText('eng-beam-cd', fmt(cd, 2) + ' cd');
+        } else {
+          toggle('eng-beam-flux-wrap', false);
+          setText('eng-beam-cd', '—');
+        }
+      } catch (error) {
+        setText('eng-beam-label', 'Check the inputs');
+        setText('eng-beam-value', '—');
+        setText('eng-beam-detail', 'Correct the highlighted input to update this estimate.');
+        ['eng-beam-radius', 'eng-beam-area', 'eng-beam-solid', 'eng-beam-cd'].forEach(function (id) { setText(id, '—'); });
+        showError(errorEl, error.message);
+      }
+    };
+    var reset = function () {
+      byId('eng-beam-distance').value = '10';
+      byId('eng-beam-angle').value = '60';
+      byId('eng-beam-width').value = '10';
+      byId('eng-beam-flux').value = '10000';
+      var radio = root.querySelector('input[name="eng-beam-mode"][value="width"]');
+      if (radio) radio.checked = true;
+      sync();
+      calculate();
+    };
+    form.addEventListener('submit', function (event) { event.preventDefault(); calculate(); });
+    form.addEventListener('input', function (event) { if (event.target.name === 'eng-beam-mode') sync(); calculate(); });
+    wireReset('eng-beam-reset', 'eng-beam-form', reset);
+    sync();
+    calculate();
+  })();
+
+  /* ------------------------------------------------------------------ *
+   * 05 LED light bar power                                             *
+   * ------------------------------------------------------------------ */
+  (function () {
+    var form = byId('eng-bar-form');
+    if (!form) return;
+    var errorEl = byId('eng-bar-error');
+    var getMode = function () { return root.querySelector('input[name="eng-bar-mode"]:checked').value; };
+    var sync = function () {
+      var perMetre = getMode() === 'perMetre';
+      toggle('eng-bar-per-metre-wrap', perMetre);
+      byId('eng-bar-per-metre').disabled = !perMetre;
+      toggle('eng-bar-rated-wrap', !perMetre);
+      byId('eng-bar-rated').disabled = perMetre;
+    };
+    var clearOutput = function () {
+      setText('eng-bar-label', 'Check the inputs');
+      ['eng-bar-value', 'eng-bar-detail', 'eng-bar-per-bar', 'eng-bar-per-metre-out', 'eng-bar-total', 'eng-bar-current'].forEach(function (id) { setText(id, '—'); });
+      fillList('eng-bar-warnings-list', []);
+      fillList('eng-bar-assumptions-list', []);
+      toggle('eng-bar-warnings', false);
+      toggle('eng-bar-assumptions', false);
+    };
+    var calculate = function () {
+      clearError(errorEl);
+      try {
+        var length = readPositive('eng-bar-length', 'a bar length in m');
+        var voltage = readPositive('eng-bar-voltage', 'a supply voltage in V');
+        var quantity = readWhole('eng-bar-quantity', 'the number of bars');
+        var options = { lengthM: length, voltage: voltage, quantity: quantity };
+        var mode = getMode();
+        var detail;
+        if (mode === 'rated') {
+          var rated = readPositive('eng-bar-rated', 'rated input power of one bar in W');
+          options.totalPowerW = rated;
+          detail = 'P(total) = ' + fmt(rated, 3) + ' W per bar × ' + quantity + ' ' + (quantity === 1 ? 'bar' : 'bars') + ' = ' + fmt(rated * quantity, 3) + ' W';
+        } else {
+          var perMetre = readPositive('eng-bar-per-metre', 'rated input power per metre in W/m');
+          options.powerPerMeterW = perMetre;
+          detail = 'P = ' + fmt(perMetre, 3) + ' W/m × ' + fmt(length, 3) + ' m × ' + quantity + ' ' + (quantity === 1 ? 'bar' : 'bars') + ' = ' + fmt(perMetre * length * quantity, 3) + ' W';
+        }
+        var r = Calc.lightBar.lightBarPower(options);
+        setText('eng-bar-label', 'Estimated total input power of ' + quantity + ' ' + (quantity === 1 ? 'bar' : 'bars'));
+        setText('eng-bar-value', fmt(r.totalPowerW, 2) + ' W');
+        setText('eng-bar-detail', detail);
+        setText('eng-bar-per-bar', fmt(r.powerPerBarW, 2) + ' W');
+        setText('eng-bar-per-metre-out', fmt(r.powerPerMetreW, 2) + ' W/m');
+        setText('eng-bar-total', fmt(r.totalPowerW, 2) + ' W');
+        setText('eng-bar-current', amp(r.currentA));
+        fillList('eng-bar-warnings-list', r.warnings);
+        fillList('eng-bar-assumptions-list', r.assumptions);
+        toggle('eng-bar-warnings', true);
+        toggle('eng-bar-assumptions', true);
+      } catch (error) {
+        clearOutput();
+        showError(errorEl, error.message);
+      }
+    };
+    var reset = function () {
+      byId('eng-bar-length').value = '5';
+      byId('eng-bar-voltage').value = '12';
+      byId('eng-bar-per-metre').value = '20';
+      byId('eng-bar-rated').value = '100';
+      byId('eng-bar-quantity').value = '1';
+      var radio = root.querySelector('input[name="eng-bar-mode"][value="perMetre"]');
+      if (radio) radio.checked = true;
+      sync();
+      calculate();
+    };
+    form.addEventListener('submit', function (event) { event.preventDefault(); calculate(); });
+    form.addEventListener('input', function (event) { if (event.target.name === 'eng-bar-mode') sync(); calculate(); });
+    wireReset('eng-bar-reset', 'eng-bar-form', reset);
+    sync();
+    calculate();
+  })();
+
+  /* ------------------------------------------------------------------ *
+   * 06 Excavator / machine work lighting                               *
+   * ------------------------------------------------------------------ */
+  (function () {
+    var form = byId('eng-exc-form');
+    if (!form) return;
+    var errorEl = byId('eng-exc-error');
+    var clearOutput = function () {
+      setText('eng-exc-label', 'Check the inputs');
+      ['eng-exc-value', 'eng-exc-detail', 'eng-exc-installed', 'eng-exc-power', 'eng-exc-current', 'eng-exc-uf-out', 'eng-exc-diameter', 'eng-exc-coverage', 'eng-exc-cd', 'eng-exc-axis'].forEach(function (id) { setText(id, '—'); });
+      toggle('eng-exc-diagnostics', false);
+      fillList('eng-exc-warnings-list', []);
+      fillList('eng-exc-assumptions-list', []);
+      toggle('eng-exc-warnings', false);
+      toggle('eng-exc-assumptions', false);
+    };
+    var calculate = function () {
+      clearError(errorEl);
+      try {
+        var targetLux = readPositive('eng-exc-target', 'a target illuminance in lx');
+        var length = readPositive('eng-exc-length', 'a working area length in m');
+        var width = readPositive('eng-exc-width', 'a working area width in m');
+        var lumens = readPositive('eng-exc-lumens', 'a lamp luminous flux in lm');
+        var draw = readPositive('eng-exc-draw', 'a lamp input power in W');
+        var voltage = readPositive('eng-exc-voltage', 'a supply voltage in V');
+        var ufRaw = byId('eng-exc-uf').value.trim();
+        if (ufRaw === '') throw new Error('Enter a utilisation factor greater than 0 and at most 1.');
+        var uf = Number(ufRaw);
+        if (!Number.isFinite(uf) || uf <= 0 || uf > 1) throw new Error('Utilisation factor must be greater than 0 and at most 1 (for example 0.7).');
+        var beamRaw = byId('eng-exc-beam').value.trim();
+        var heightRaw = byId('eng-exc-height').value.trim();
+        var options = {
+          targetLux: targetLux, areaLengthM: length, areaWidthM: width,
+          lampLumens: lumens, lampDrawW: draw, voltage: voltage, utilizationFactor: uf
+        };
+        var hasBeam = beamRaw !== '';
+        var hasHeight = heightRaw !== '';
+        if (hasBeam !== hasHeight) throw new Error('Enter both a beam angle and a mounting height, or leave both empty.');
+        if (hasBeam) {
+          var beam = Number(beamRaw);
+          if (!Number.isFinite(beam) || beam <= 0 || beam >= 180) throw new Error('Beam angle must be greater than 0° and less than 180°.');
+          var height = Number(heightRaw);
+          if (!Number.isFinite(height) || height <= 0) throw new Error('Mounting height must be greater than 0 m.');
+          options.beamAngleDeg = beam;
+          options.mountingHeightM = height;
+        }
+        var r = Calc.excavator.excavatorLighting(options);
+        setText('eng-exc-label', 'Lamps required for a ' + fmt(length, 3) + ' × ' + fmt(width, 3) + ' m working area');
+        setText('eng-exc-value', fmt(r.lampsRequired, 0) + (r.lampsRequired === 1 ? ' lamp' : ' lamps'));
+        setText('eng-exc-detail', 'Required flux = ' + fmt(r.areaM2, 3) + ' m² × ' + fmt(targetLux, 3) + ' lx ÷ ' + fmt(uf, 2) + ' = ' + fmt(r.requiredLumens, 0) + ' lm → ' + fmt(r.lampsRequired, 0) + ' × ' + fmt(lumens, 3) + ' lm = ' + fmt(r.installedLumens, 0) + ' lm installed.');
+        setText('eng-exc-installed', fmt(r.installedLumens, 0) + ' lm');
+        setText('eng-exc-power', fmt(r.totalPowerW, 2) + ' W');
+        setText('eng-exc-current', fmt(r.currentA, 2) + ' A');
+        setText('eng-exc-uf-out', fmtFixed(uf, 2));
+        if (r.beamAngleDeg !== null) {
+          toggle('eng-exc-diagnostics', true);
+          setText('eng-exc-diameter', fmt(r.coverageDiameterM, 2) + ' m');
+          setText('eng-exc-coverage', fmt(r.coverageAreaM2, 2) + ' m²');
+          setText('eng-exc-cd', fmt(r.averageCandelaCd, 2) + ' cd');
+          setText('eng-exc-axis', fmt(r.estimatedAxisLuxLx, 2) + ' lx');
+        } else {
+          toggle('eng-exc-diagnostics', false);
+        }
+        fillList('eng-exc-warnings-list', r.warnings);
+        fillList('eng-exc-assumptions-list', r.assumptions);
+        toggle('eng-exc-warnings', true);
+        toggle('eng-exc-assumptions', true);
+      } catch (error) {
+        clearOutput();
+        showError(errorEl, error.message);
+      }
+    };
+    var reset = function () {
+      byId('eng-exc-target').value = '100';
+      byId('eng-exc-length').value = '20';
+      byId('eng-exc-width').value = '10';
+      byId('eng-exc-lumens').value = '10000';
+      byId('eng-exc-draw').value = '50';
+      byId('eng-exc-voltage').value = '24';
+      byId('eng-exc-uf').value = '0.7';
+      byId('eng-exc-beam').value = '60';
+      byId('eng-exc-height').value = '6';
+      calculate();
+    };
+    form.addEventListener('submit', function (event) { event.preventDefault(); calculate(); });
+    form.addEventListener('input', calculate);
+    wireReset('eng-exc-reset', 'eng-exc-form', reset);
+    calculate();
+  })();
 })();
 </script>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -550,14 +2218,22 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
     {
       "@type": "WebApplication",
       "@id": "https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/#webapp",
-      "name": "Throw Distance & DC Voltage Drop Calculator",
+      "name": "LED Lighting & DC Power Calculators",
       "url": "https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/",
-      "description": "Free DXZ Lighting engineering tools to estimate LED beam reach and illuminance from peak intensity, and DC voltage drop in a two-wire harness.",
+      "description": "Six free DXZ Lighting engineering calculators: LED beam reach and illuminance (candela to lux), DC voltage drop, LED amp draw, LED beam spread, light bar power and excavator work lighting. Each tool shows its formula, assumptions and limits.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
       "isAccessibleForFree": true,
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-      "featureList": ["Throw distance from peak intensity and target illuminance", "Illuminance at a known distance", "DC voltage drop and receiving voltage"],
+      "featureList": [
+        "LED Voltage Drop: resistive drop, receiving voltage and wire loss in a two-wire DC branch",
+        "LED Amp Draw: DC current from input power and voltage, or from resistance and voltage",
+        "Candela to Lux: illuminance at a distance and distance for a target lux from peak intensity",
+        "LED Beam Spread: beam width at a distance from a full beam angle, or angle from a measured width",
+        "LED Light Bar Power: per-bar and total input power and current from W/m or rated watts per bar",
+        "Excavator Lighting: lumen-method estimate of lamps, flux, power and current for a working area"
+      ],
       "publisher": {"@id": "https://dxzchina.com/#organization"}
     },
     {
@@ -566,7 +2242,7 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
       "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dxzchina.com/"},
         {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://dxzchina.com/resources/"},
-        {"@type": "ListItem", "position": 3, "name": "Throw Distance & DC Voltage Drop Calculator", "item": "https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/"}
+        {"@type": "ListItem", "position": 3, "name": "LED Lighting & DC Power Calculators", "item": "https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/"}
       ]
     },
     {
@@ -595,8 +2271,33 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
         },
         {
           "@type": "Question",
+          "name": "How do I calculate LED amp draw from watts?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Divide the lamp’s DC input power by the supply voltage: I = P ÷ V. A 46 W lamp on 12 V draws about 3.833 A; the same power on 24 V draws about 1.917 A. Use input power at the operating voltage, not LED-chip power. The result is a steady-state estimate and does not cover inrush, driver behaviour, fusing or cable sizing."}
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert a beam angle to beam width?",
+          "acceptedAnswer": {"@type": "Answer", "text": "For a symmetric circular cone, width = 2 × distance × tan(full angle ÷ 2). A 60° full angle at 10 m gives a width of about 11.55 m. Manufacturer angle definitions differ, and a real beam is not a perfect cone, so use goniophotometer data for coverage. The optional average candela from luminous flux is a uniform-cone estimate, never a measured peak intensity."}
+        },
+        {
+          "@type": "Question",
+          "name": "Should I enter LED light bar power per metre or per bar?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Enter exactly one. Rated power per metre × bar length gives the power of one bar; alternatively enter the rated power of one complete bar. Per-bar power and power density do not change with quantity; total power and current multiply by the number of identical bars. Rated input power is nominal, not measured, and is not luminous flux."}
+        },
+        {
+          "@type": "Question",
+          "name": "How many work lamps does an excavator area need?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The excavator lighting tool uses a lumen method: required lumens = area × target lux ÷ utilisation factor, then lamps = max(1, ceiling(required lumens ÷ lamp lumens)). The utilisation factor is a user-supplied allowance (0.7 is illustrative, not measured). Optional beam angle and mounting height inputs only add coverage diagnostics and never change the lamp count. This is a scoping estimate, not a layout or a lighting design."}
+        },
+        {
+          "@type": "Question",
+          "name": "Are these calculators product specifications?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The default values are worked examples. Every tool is a first-order engineering estimate with the limits listed beside its result. Use dated test reports, the lamp’s own rated input range and a qualified check of the final installation before choosing a light, cable or fuse."}
+        },
+        {
+          "@type": "Question",
           "name": "Are my inputs sent to DXZ?",
-          "acceptedAnswer": {"@type": "Answer", "text": "No. Both calculations run locally in your browser. The tool does not submit or store the values you enter. DXZ receives information only if you choose a contact link and send it through the normal website form or email."}
+          "acceptedAnswer": {"@type": "Answer", "text": "No. All six calculations run locally in your browser. The tool does not submit or store the values you enter. DXZ receives information only if you choose a contact link and send it through the normal website form or email."}
         }
       ]
     }
@@ -604,4 +2305,5 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
 }
 </script>
 </div>
-<!-- /wp:html -->
+</body>
+</html>

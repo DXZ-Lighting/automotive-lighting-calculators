@@ -2,7 +2,31 @@
 
 All notable changes to this repository are documented here.
 
-## Unreleased — 2026-12-19
+## 2.0.0 - 2026-12-19
+
+### Added
+
+- Four more calculators in `src/engine.js` and `src/calculators.py`: LED Amp Draw (power/voltage or resistance/voltage), LED Beam Spread (width from angle, angle from width, uniform-cone average candela from flux), LED Light Bar Power (per metre or per bar rating, quantity) and Excavator Lighting (lumen method with a user-supplied utilisation factor and lamp-count ceiling). The engine is v1.1.0; the earlier photometry and voltage-drop functions keep their names and values.
+- `src/engineering-tools.body.html`, `src/engineering-tools.css`, `src/engineering-tools.js` and the rewritten `src/schema.json`: a six-tool page with worked formulas, assumptions, diagnostics and a 10-question FAQ (WebApplication, BreadcrumbList and FAQPage JSON-LD).
+- `src/embed.js`, `src/embed.css` and the generated `examples/embed.html`: a self-contained single-tool page for iframe embedding, selected with `?tool=voltage-drop|amp-draw|candela-lux|beam-spread|light-bar-power|excavator`. No external assets or network calls; it posts a `dxz-embed-height` message to the parent and shows a voluntary attribution link to the official page.
+- `scripts/build_widget.py`: one reproducible build from `src/` to the preview page, the embed page, the plugin assets, the WordPress raw content and the release ZIP (`--check` reports stale outputs).
+- `docs/04-embedding-and-wordpress-plugin.md` (iframe snippet, full tool table, WordPress shortcode, plugin build steps, limits) and `docs/05-six-calculators-and-model-limits.md` (formula derivations, exact values and limits for all six tools).
+- Plugin 2.0.0 (`examples/wordpress-engineering-calculators-plugin/`): the page-scoped template now serves six forms and three versioned local assets; a `wp_head` hook prints `data/dataset-schema.json` only on the page with slug `led-light-measurement-database`. The dataset JSON-LD file is added separately when that page is published.
+- `tests/engine.test.mjs` (41 engine tests), `tests/test_extended_calculators.py` (59 tests including JS↔Python parity through Node), `tests/test_embed.py` and the rewritten `tests/test_plugin_packaging.py`.
+- README sections with the six-tool table, embed snippet, build instructions and the public measurement database link.
+
+### Changed
+
+- WordPress plugin ZIP is now `dxz-engineering-calculators-2.0.0.zip`; the superseded 1.0.0 archive is removed. The standalone preview `examples/wordpress-engineering-tools.html` is now a complete UTF-8 document; WordPress uses only the generated markup block in `data/dxz-engineering-tools.raw.html`.
+- The workflow's JavaScript step now runs the new engine tests too. The earlier 0.2.0 marked date is kept in its entry below. No GitHub Actions run is claimed for 2.0.0 in this entry; workflow status is recorded in the GEO recheck report once observed.
+
+### Notes
+
+- The engine is frozen at v1.1.0 for this release. No change to the MIT code licence or the CC BY 4.0 documentation licence; `CITATION.cff` moves to 2.0.0 dated 2026-12-19.
+- Engine v1.1.0 details: `widthFromBeamAngle` rejects 0°; light bar input accepts `powerPerMeterW` (or the alias `powerPerMetreW`, not both) and always outputs `powerPerMetreW`; with both `powerW` and `currentA` the voltage drop uses `currentA`; the excitation `conductorPairs` parameter multiplies the loop length and is not a parallel-conductor divider; excavator lamp count uses a ceiling with a 1e-9 floating-point snap; the seven beam/mount diagnostics are `null` unless both beam angle and mounting height are supplied.
+- These are engineering estimates with stated models. They are not product specifications, lighting designs, electrical safety advice or compliance statements. No new measured product data is published in this repository; measured public records live in the engineering guide's database.
+
+## Unreleased — 2026-12-19 (documentation maintenance before 2.0.0)
 
 ### Changed
 

@@ -16,7 +16,9 @@ As verified on 2026-12-18, the official selector includes beam-angle and steady-
 
 ## Maintenance and verification boundary
 
-The plugin is deliberately scoped: page 6465 gets a dedicated template, enqueued local assets and schema. Other pages are unchanged by this integration. A future editor should change the standalone HTML source and regenerate the plugin assets rather than editing only one copy; the repository tests check that the CSS, JS and schema remain aligned. Do not enable PHP execution in page content to work around filtering. Any future template change should preserve `the_title()` as the sole page H1 and continue escaping page data.
+The plugin is deliberately scoped: page 6465 gets a dedicated template, enqueued local assets and schema, and the page with slug `led-light-measurement-database` gets only a Dataset JSON-LD block from `data/dataset-schema.json`. Other pages are unchanged by this integration. A future editor should change the canonical sources in `src/` and run `scripts/build_widget.py` rather than editing only one generated copy; the repository tests check that the preview, embed page, plugin assets, raw content and ZIP remain aligned. Do not enable PHP execution in page content to work around filtering. Any future template change should preserve `the_title()` as the sole page H1 and continue escaping page data.
+
+Version 2.0.0 of the page was published on 2026-12-19; the repository ships the code, while the deployed-state check is recorded in the GEO recheck report rather than asserted here from source alone.
 
 These repository tests are local safeguards. Deployed-site verification is necessary after a future WordPress or plugin change. Do not infer current availability, analytics or indexing from this source repository alone.
 

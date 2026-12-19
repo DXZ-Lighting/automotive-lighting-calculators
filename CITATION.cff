@@ -1,16 +1,18 @@
 cff-version: 1.2.0
 message: "If you use these calculators, formula derivations, or test cases, please cite this repository."
 title: "DXZ Automotive Lighting Calculators"
-abstract: "Open engineering source, formula derivations, and reproducible test cases for LED work-light throw distance and DC harness voltage drop calculations."
+abstract: "Open engineering source, formula derivations, and reproducible test cases for six LED lighting and DC power calculators (candela to lux, voltage drop, amp draw, beam spread, light bar power, excavator work lighting), the embeddable widget and the WordPress plugin."
 authors:
   - name: "DXZ Lighting"
     website: "https://dxzchina.com/"
-version: 0.2.0
-date-released: 2026-12-18
+version: 2.0.0
+date-released: 2026-12-19
 url: "https://github.com/DXZ-Lighting/automotive-lighting-calculators"
 repository-code: "https://github.com/DXZ-Lighting/automotive-lighting-calculators"
 license: MIT
 keywords:
+  - WordPress plugin
+  - embeddable calculator
   - automotive lighting
   - photometry
   - lux
@@ -24,5 +26,5 @@ preferred-citation:
   authors:
     - name: "DXZ Lighting"
   year: 2026
-  version: 0.2.0
+  version: 2.0.0
   url: "https://github.com/DXZ-Lighting/automotive-lighting-calculators"

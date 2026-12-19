@@ -1,0 +1,79 @@
+/* DXZ embeddable calculator. Scoped under .dxze; safe inside a third-party iframe. */
+.dxze {
+  --e-bg: #101821;
+  --e-panel: #16212c;
+  --e-line: #33495d;
+  --e-line-strong: #5a7691;
+  --e-text: #f2f6fa;
+  --e-muted: #b5c4d3;
+  --e-accent: #8dbfff;
+  --e-blue: #1c5ed0;
+  --e-blue-hover: #2b70e6;
+  --e-ok: #60e0b1;
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px 18px 16px;
+  color: var(--e-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.dxze *, .dxze *::before, .dxze *::after { box-sizing: border-box; }
+.dxze [hidden] { display: none !important; }
+.dxze a { color: var(--e-accent); text-decoration: underline; text-underline-offset: 2px; }
+.dxze a:hover { color: #fff; }
+.dxze :focus-visible { outline: 3px solid #a8ceff; outline-offset: 2px; }
+.dxze-top { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin: 0 0 12px; }
+.dxze-brand { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--e-muted); font-size: .76rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.dxze-brand::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--e-ok); }
+.dxze-switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.dxze-switch a { display: inline-flex; align-items: center; min-height: 32px; padding: 3px 10px; border: 1px solid var(--e-line); border-radius: 999px; color: #d5e2ef; font-size: .78rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.dxze-switch a:hover { border-color: var(--e-accent); }
+.dxze-switch a[aria-current="true"] { border-color: var(--e-accent); background: #173351; color: #fff; }
+.dxze-card { padding: 18px; border: 1px solid var(--e-line); border-radius: 14px; background: linear-gradient(160deg, #1a2632, #121b24 78%); }
+.dxze-head { margin: 0 0 14px; }
+.dxze-kicker { margin: 0 0 4px; color: var(--e-accent); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.dxze h2 { margin: 0 0 6px; color: #fff; font-size: 1.28rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+.dxze-intro { margin: 0; color: var(--e-muted); font-size: .9rem; }
+.dxze-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 14px; margin: 0 0 4px; }
+.dxze-field { min-width: 0; margin: 0 0 10px; }
+.dxze-field--wide { grid-column: 1 / -1; }
+.dxze-field label, .dxze-legend { display: block; margin: 0 0 5px; color: #e8f0f8; font-size: .82rem; font-weight: 700; line-height: 1.4; }
+.dxze-field input, .dxze-field select { display: block; width: 100%; min-height: 42px; margin: 0; padding: 8px 10px; border: 1px solid #536c85; border-radius: 8px; background: #0b131b; color: #fff; font: inherit; font-variant-numeric: tabular-nums; }
+.dxze-field input:hover, .dxze-field select:hover { border-color: #8aa7c3; }
+.dxze-hint { display: block; margin: 4px 0 0; color: #a8bacb; font-size: .76rem; line-height: 1.45; }
+.dxze-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.dxze-seg label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin: 0; padding: 5px 11px; border: 1px solid var(--e-line); border-radius: 999px; background: #101a24; color: #dce8f4; font-size: .8rem; font-weight: 600; cursor: pointer; }
+.dxze-seg input { width: auto; min-height: 0; margin: 0; accent-color: #4d8eea; }
+.dxze-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.dxze button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 16px; border: 1px solid transparent; border-radius: 9px; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
+.dxze-btn-primary { background: var(--e-blue); color: #fff; }
+.dxze-btn-primary:hover { background: var(--e-blue-hover); }
+.dxze-btn-quiet { border-color: var(--e-line-strong); background: transparent; color: #dce8f4; }
+.dxze-btn-quiet:hover { background: #1b2c3c; }
+.dxze-error { margin: 10px 0 0; padding: 9px 11px; border: 1px solid #a85665; border-radius: 8px; background: #402028; color: #ffd9dd; font-size: .84rem; }
+.dxze-result { margin: 14px 0 0; padding: 14px 15px; border: 1px solid #3d6183; border-radius: 12px; background: radial-gradient(circle at 100% 0%, rgba(58, 127, 216, .2), transparent 52%), #0c1620; }
+.dxze-result-kicker { margin: 0 0 3px; color: #c5d7e9; font-size: .8rem; font-weight: 600; }
+.dxze-result-value { display: block; color: #fff; font-size: clamp(1.55rem, 6vw, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.dxze-result-detail { margin: 5px 0 0; color: #c9d8e7; font-size: .8rem; }
+.dxze-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 11px 0 0; }
+.dxze-metrics > div { padding: 8px 10px; border: 1px solid #2b4157; border-radius: 8px; background: rgba(8, 16, 24, .55); }
+.dxze-metrics dt { margin: 0 0 1px; color: #a9bccd; font-size: .7rem; font-weight: 600; letter-spacing: .02em; }
+.dxze-metrics dd { margin: 0; color: #fff; font-size: .95rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dxze-note { margin: 10px 0 0; color: #b8c7d6; font-size: .76rem; line-height: 1.5; }
+.dxze-foot { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; margin: 12px 0 0; color: var(--e-muted); font-size: .75rem; }
+.dxze-foot a { font-weight: 700; }
+.dxze-foot-brand { color: #dce8f4; font-weight: 700; }
+.dxze-noscript { margin: 0; padding: 12px; border: 1px solid var(--e-line); border-radius: 10px; color: #dce8f4; font-size: .85rem; }
+@media (max-width: 520px) {
+  .dxze { padding: 12px 10px 10px; font-size: 14px; }
+  .dxze-card { padding: 14px 12px; border-radius: 12px; }
+  .dxze-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .dxze-result { padding: 12px 12px; }
+  .dxze-actions button { flex: 1 1 auto; }
+}
+@media (max-width: 330px) {
+  .dxze-metrics { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .dxze * { transition: none !important; animation: none !important; } }
