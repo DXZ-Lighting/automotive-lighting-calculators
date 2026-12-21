@@ -1,5 +1,7 @@
 # DXZ Automotive Lighting Calculators
 
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481662.svg)](https://doi.org/10.5281/zenodo.25481662) [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-DXZ--Lighting-yellow)](https://huggingface.co/datasets/DXZ-Lighting/automotive-led-photometry-and-reliability) [![Kaggle](https://img.shields.io/badge/Kaggle-DXZ--Lighting-blue)](https://www.kaggle.com/datasets/dxzlighting/automotive-led-photometry-reliability-dxz)
 DXZ Automotive Lighting Calculators is an open engineering repository for six repeatable
 calculations used in automotive and off-road lighting work: candela-to-lux beam reach, DC
 harness voltage drop, LED amp draw, beam spread, light bar power and excavator work-light
