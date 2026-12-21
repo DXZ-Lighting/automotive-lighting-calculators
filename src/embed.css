@@ -77,3 +77,78 @@
   .dxze-metrics { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .dxze * { transition: none !important; animation: none !important; } }
+
+/* Light theme for white-background third-party sites (?theme=light or ?theme=auto) */
+.dxze[data-theme="light"] {
+  --e-bg: #f8fafc;
+  --e-panel: #ffffff;
+  --e-line: #cbd5e1;
+  --e-line-strong: #94a3b8;
+  --e-text: #0f172a;
+  --e-muted: #475569;
+  --e-accent: #1d4ed8;
+  --e-blue: #1d4ed8;
+  --e-blue-hover: #1e40af;
+  --e-ok: #047857;
+}
+.dxze[data-theme="light"] a:hover { color: #1e3a8a; }
+.dxze[data-theme="light"] :focus-visible { outline-color: #2563eb; }
+.dxze[data-theme="light"] .dxze-switch a { color: #334155; background: #ffffff; }
+.dxze[data-theme="light"] .dxze-switch a[aria-current="true"] { border-color: #1d4ed8; background: #dbeafe; color: #1e3a8a; }
+.dxze[data-theme="light"] .dxze-card { background: #ffffff; border-color: #cbd5e1; box-shadow: 0 4px 16px rgba(15, 23, 42, .06); }
+.dxze[data-theme="light"] .dxze h2 { color: #0f172a; }
+.dxze[data-theme="light"] .dxze-field label,
+.dxze[data-theme="light"] .dxze-legend { color: #1e293b; }
+.dxze[data-theme="light"] .dxze-field input,
+.dxze[data-theme="light"] .dxze-field select { border-color: #94a3b8; background: #f8fafc; color: #0f172a; }
+.dxze[data-theme="light"] .dxze-field input:hover,
+.dxze[data-theme="light"] .dxze-field select:hover { border-color: #475569; }
+.dxze[data-theme="light"] .dxze-hint { color: #475569; }
+.dxze[data-theme="light"] .dxze-btn-quiet { color: #1e293b; border-color: #94a3b8; }
+.dxze[data-theme="light"] .dxze-btn-quiet:hover { background: #e2e8f0; }
+.dxze[data-theme="light"] .dxze-error { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+.dxze[data-theme="light"] .dxze-result { border-color: #93c5fd; background: #eff6ff; }
+.dxze[data-theme="light"] .dxze-result-kicker { color: #1e40af; }
+.dxze[data-theme="light"] .dxze-result-value { color: #0f172a; }
+.dxze[data-theme="light"] .dxze-result-detail { color: #334155; }
+.dxze[data-theme="light"] .dxze-metrics > div { border-color: #bfdbfe; background: #ffffff; }
+.dxze[data-theme="light"] .dxze-metrics dt { color: #475569; }
+.dxze[data-theme="light"] .dxze-metrics dd { color: #0f172a; }
+.dxze[data-theme="light"] .dxze-note { color: #475569; }
+.dxze[data-theme="light"] .dxze-foot-brand { color: #1e3a8a; }
+.dxze[data-theme="light"] .dxze-noscript { color: #1e293b; background: #f8fafc; }
+
+@media (prefers-color-scheme: light) {
+  .dxze[data-theme="auto"] {
+    --e-bg: #f8fafc;
+    --e-panel: #ffffff;
+    --e-line: #cbd5e1;
+    --e-line-strong: #94a3b8;
+    --e-text: #0f172a;
+    --e-muted: #475569;
+    --e-accent: #1d4ed8;
+    --e-blue: #1d4ed8;
+    --e-blue-hover: #1e40af;
+    --e-ok: #047857;
+  }
+  .dxze[data-theme="auto"] a:hover { color: #1e3a8a; }
+  .dxze[data-theme="auto"] .dxze-switch a { color: #334155; background: #ffffff; }
+  .dxze[data-theme="auto"] .dxze-switch a[aria-current="true"] { border-color: #1d4ed8; background: #dbeafe; color: #1e3a8a; }
+  .dxze[data-theme="auto"] .dxze-card { background: #ffffff; border-color: #cbd5e1; box-shadow: 0 4px 16px rgba(15, 23, 42, .06); }
+  .dxze[data-theme="auto"] .dxze h2 { color: #0f172a; }
+  .dxze[data-theme="auto"] .dxze-field label,
+  .dxze[data-theme="auto"] .dxze-legend { color: #1e293b; }
+  .dxze[data-theme="auto"] .dxze-field input,
+  .dxze[data-theme="auto"] .dxze-field select { border-color: #94a3b8; background: #f8fafc; color: #0f172a; }
+  .dxze[data-theme="auto"] .dxze-btn-quiet { color: #1e293b; border-color: #94a3b8; }
+  .dxze[data-theme="auto"] .dxze-error { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+  .dxze[data-theme="auto"] .dxze-result { border-color: #93c5fd; background: #eff6ff; }
+  .dxze[data-theme="auto"] .dxze-result-kicker { color: #1e40af; }
+  .dxze[data-theme="auto"] .dxze-result-value { color: #0f172a; }
+  .dxze[data-theme="auto"] .dxze-result-detail { color: #334155; }
+  .dxze[data-theme="auto"] .dxze-metrics > div { border-color: #bfdbfe; background: #ffffff; }
+  .dxze[data-theme="auto"] .dxze-metrics dt { color: #475569; }
+  .dxze[data-theme="auto"] .dxze-metrics dd { color: #0f172a; }
+  .dxze[data-theme="auto"] .dxze-note { color: #475569; }
+  .dxze[data-theme="auto"] .dxze-foot-brand { color: #1e3a8a; }
+}

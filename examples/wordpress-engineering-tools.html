@@ -154,6 +154,15 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
 .dxz-eng .eng-pill { display: inline-block; margin: 0 6px 6px 0; padding: 2px 9px; border: 1px solid #3b5a78; border-radius: 999px; color: #bcd3ec; font-size: .74rem; font-weight: 700; letter-spacing: .02em; }
 @media (max-width: 900px) { .dxz-eng .eng-result .eng-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .dxz-eng .eng-result .eng-metrics { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- v2.1: interactive embed code generator ---- */
+.dxz-eng .eng-embed-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 32px); align-items: start; margin-top: 22px; }
+.dxz-eng .eng-embed-out label { display: block; margin: 14px 0 6px; color: #e9f1fa; font-size: .86rem; font-weight: 700; }
+.dxz-eng .eng-embed-out label:first-child { margin-top: 0; }
+.dxz-eng .eng-code-box { display: block; width: 100%; min-height: 92px; padding: 12px 13px; border: 1px solid #3c5874; border-radius: 10px; background: #0a121a; color: #d8ebff; font-family: Consolas, "Courier New", monospace; font-size: .84rem; line-height: 1.5; resize: vertical; }
+.dxz-eng .eng-code-box--short { min-height: 50px; }
+.dxz-eng .eng-embed-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+@media (max-width: 900px) { .dxz-eng .eng-embed-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body style="margin:0;background:#0f1318;color:#f4f6f8;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased">
@@ -177,6 +186,7 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
     <a href="#eng-beam">LED Beam Spread</a>
     <a href="#eng-bar">LED Light Bar Power</a>
     <a href="#eng-exc">Excavator Lighting</a>
+    <a href="#eng-embed">Embed tools</a>
     <a href="#eng-method">Formulas &amp; limits</a>
   </nav>
   <p class="eng-privacy">Runs in your browser. This tool does not submit or store your inputs.</p>
@@ -753,6 +763,64 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
 </section>
 </div>
 
+<section class="eng-card eng-embed-box" id="eng-embed" aria-labelledby="eng-embed-title">
+  <div class="eng-card-head">
+    <span class="eng-num" aria-hidden="true">↗</span>
+    <div>
+      <h2 id="eng-embed-title">Embed a calculator on your website</h2>
+      <p class="eng-card-intro">Put any single DXZ calculator on a dealer page, technical blog or WordPress site. No API key, account or external tracking is involved; inputs stay in the visitor’s browser. Voluntary attribution is appreciated and never required by the MIT code licence.</p>
+    </div>
+  </div>
+  <div class="eng-embed-grid">
+    <div class="eng-form">
+      <div class="eng-field">
+        <label for="eng-embed-tool">Calculator to embed</label>
+        <select id="eng-embed-tool" name="eng-embed-tool">
+          <option value="voltage-drop" selected>LED Voltage Drop</option>
+          <option value="amp-draw">LED Amp Draw</option>
+          <option value="candela-lux">Candela to Lux</option>
+          <option value="beam-spread">LED Beam Spread</option>
+          <option value="light-bar-power">LED Light Bar Power</option>
+          <option value="excavator">Excavator Lighting</option>
+        </select>
+        <small>Self-contained HTML page served over HTTPS by GitHub Pages.</small>
+      </div>
+      <div class="eng-field">
+        <label for="eng-embed-theme">Colour theme</label>
+        <select id="eng-embed-theme" name="eng-embed-theme">
+          <option value="light" selected>Light (white-background sites)</option>
+          <option value="dark">Dark (dark-mode sites)</option>
+          <option value="auto">Auto (follows visitor preference)</option>
+        </select>
+        <small>Passed via <code>?theme=</code> on the embed URL.</small>
+      </div>
+      <label class="eng-check">
+        <input id="eng-embed-attrib" type="checkbox" checked>
+        <span>Include voluntary “Calculator by DXZ Lighting” link</span>
+      </label>
+      <p class="eng-hint">Uncheck if you prefer to omit the visible credit line. Keep the MIT copyright notice if you fork the source code.</p>
+      <div class="eng-embed-links">
+        <a class="eng-btn" id="eng-embed-preview" href="https://dxz-lighting.github.io/automotive-lighting-calculators/examples/embed.html?tool=voltage-drop&amp;theme=light" target="_blank" rel="noopener">Preview live embed</a>
+        <a class="eng-btn" href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/releases/download/v2.1.0/dxz-engineering-calculators-2.1.0.zip">Download WordPress plugin (ZIP)</a>
+        <a class="eng-btn eng-btn--quiet" href="https://github.com/DXZ-Lighting/automotive-lighting-calculators">Source on GitHub</a>
+      </div>
+    </div>
+    <div class="eng-embed-out">
+      <label for="eng-embed-iframe-code">HTML iframe snippet (works on any site)</label>
+      <textarea class="eng-code-box" id="eng-embed-iframe-code" readonly rows="5" aria-label="HTML iframe embed code">&lt;iframe src=&quot;https://dxz-lighting.github.io/automotive-lighting-calculators/examples/embed.html?tool=voltage-drop&amp;theme=light&quot; title=&quot;LED Voltage Drop calculator by DXZ Lighting&quot; style=&quot;width:100%;max-width:760px;height:1320px;border:0;border-radius:12px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;small&gt;Calculator by &lt;a href=&quot;https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/&quot; rel=&quot;noopener&quot;&gt;DXZ Lighting&lt;/a&gt;&lt;/small&gt;&lt;/p&gt;</textarea>
+      <div class="eng-actions">
+        <button class="eng-btn eng-btn--primary" type="button" id="eng-embed-copy-iframe">Copy iframe HTML</button>
+      </div>
+      <label for="eng-embed-shortcode">WordPress shortcode (with DXZ Engineering Calculators plugin 2.1.0+)</label>
+      <textarea class="eng-code-box eng-code-box--short" id="eng-embed-shortcode" readonly rows="2" aria-label="WordPress shortcode">[dxz_calculator tool=&quot;voltage-drop&quot; theme=&quot;light&quot; height=&quot;1320&quot;]</textarea>
+      <div class="eng-actions">
+        <button class="eng-btn" type="button" id="eng-embed-copy-shortcode">Copy WordPress shortcode</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="eng-cta" aria-labelledby="eng-cta-title">
   <p class="eng-eyebrow">From estimate to specification</p>
   <h2 id="eng-cta-title">Have a real beam, wiring or lighting layout case?</h2>
@@ -768,7 +836,7 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
   <h2 id="eng-sources-title" style="font-size:1.05rem;margin:0 0 10px;color:#f0f5fa">Sources and open calculation logic</h2>
   <p>These six tools implement the methods documented in the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators">DXZ Automotive Lighting Calculators</a> repository: the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/README.md">methods and worked examples</a>, <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/src/engine.js">the browser engine</a> used by this page, and the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/src/calculators.py">Python reference implementation</a>. The code is MIT-licensed; documentation and example data are CC BY 4.0. You can also <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/examples/embed.html">embed individual calculators</a> on another site with voluntary DXZ attribution.</p>
   <p>For published measurements rather than formula examples, read <a href="https://dxzchina.com/dxz-laboratory/research-library/off-road-light-test-data/">Off-Road Light Test Records</a> and <a href="https://dxzchina.com/dxz-laboratory/research-library/batch-consistency-test-data/">Repeat Measurements in Selected Models</a>. Each page states its models, test conditions and limits.</p>
-  <p>For the methods and data boundaries behind those records, read the open <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/docs/02-photometry-and-performance-metrics.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">photometry and performance metrics guide</a> and <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/docs/03-electrical-systems-and-wiring.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">electrical systems and wiring guide</a>. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-light-measurements-2026-12-19/README.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">public light measurement database notes</a> and <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-light-measurements-2026-12-19/dxz-public-light-measurements.json" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">structured dataset</a> collect selected values already published by DXZ, with their sources, test conditions and limits; they are not raw measurement files or complete reports. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-report-excerpts-2026-12-18/README.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">public report excerpts</a> from the earlier release remain available. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/data/README.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">calculator data notes</a> distinguish formula test cases from measured records.</p>
+  <p>For the methods and data boundaries behind those records, read the open <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/docs/02-photometry-and-performance-metrics.md">photometry and performance metrics guide</a> and <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/docs/03-electrical-systems-and-wiring.md">electrical systems and wiring guide</a>. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-light-measurements-2026-12-19/README.md">public light measurement database notes</a> and <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-light-measurements-2026-12-19/dxz-public-light-measurements.json">structured dataset</a> collect selected values already published by DXZ, with their sources, test conditions and limits; they are not raw measurement files or complete reports. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-report-excerpts-2026-12-18/README.md">public report excerpts</a> from the earlier release remain available. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/data/README.md">calculator data notes</a> distinguish formula test cases from measured records.</p>
 </section>
 <script>
 /**
@@ -2208,6 +2276,75 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
     form.addEventListener('input', calculate);
     wireReset('eng-exc-reset', 'eng-exc-form', reset);
     calculate();
+  })();
+
+  /* ------------------------------------------------------------------ *
+   * 07 Interactive embed snippet generator (iframe + WP shortcode)     *
+   * ------------------------------------------------------------------ */
+  (function () {
+    var toolSel = byId('eng-embed-tool');
+    var themeSel = byId('eng-embed-theme');
+    var attribChk = byId('eng-embed-attrib');
+    var iframeBox = byId('eng-embed-iframe-code');
+    var shortBox = byId('eng-embed-shortcode');
+    var previewLink = byId('eng-embed-preview');
+    var copyIframe = byId('eng-embed-copy-iframe');
+    var copyShort = byId('eng-embed-copy-shortcode');
+    if (!toolSel || !themeSel || !iframeBox || !shortBox) return;
+
+    var LABELS = {
+      'voltage-drop': ['LED Voltage Drop', 1320],
+      'amp-draw': ['LED Amp Draw', 1180],
+      'candela-lux': ['Candela to Lux', 1180],
+      'beam-spread': ['LED Beam Spread', 1180],
+      'light-bar-power': ['LED Light Bar Power', 1180],
+      'excavator': ['Excavator Lighting', 1620]
+    };
+    var EMBED_BASE = 'https://dxz-lighting.github.io/automotive-lighting-calculators/examples/embed.html';
+    var OFFICIAL_PAGE = 'https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/';
+
+    var update = function () {
+      var key = LABELS[toolSel.value] ? toolSel.value : 'voltage-drop';
+      var theme = (themeSel.value === 'dark' || themeSel.value === 'auto') ? themeSel.value : 'light';
+      var withAttrib = attribChk ? attribChk.checked : true;
+      var meta = LABELS[key];
+      var src = EMBED_BASE + '?tool=' + encodeURIComponent(key) + '&theme=' + encodeURIComponent(theme);
+      var iframe = '<iframe src="' + src + '" title="' + meta[0] + ' calculator by DXZ Lighting" style="width:100%;max-width:760px;height:' + meta[1] + 'px;border:0;border-radius:12px" loading="lazy"></iframe>';
+      if (withAttrib) {
+        iframe += '\n<p><small>Calculator by <a href="' + OFFICIAL_PAGE + '" rel="noopener">DXZ Lighting</a></small></p>';
+      }
+      iframeBox.value = iframe;
+      var sc = '[dxz_calculator tool="' + key + '" theme="' + theme + '" height="' + meta[1] + '"' + (withAttrib ? '' : ' attribution="no"') + ']';
+      shortBox.value = sc;
+      if (previewLink) previewLink.href = src;
+    };
+
+    var wireCopy = function (btn, target) {
+      if (!btn || !target) return;
+      btn.addEventListener('click', function () {
+        var text = target.value;
+        var flash = function () {
+          var orig = btn.getAttribute('data-label') || btn.textContent;
+          btn.setAttribute('data-label', orig);
+          btn.textContent = 'Copied!';
+          window.setTimeout(function () { btn.textContent = orig; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(flash, function () { /* ignore */ });
+        } else {
+          target.focus();
+          target.select();
+          try { document.execCommand('copy'); flash(); } catch (e) { /* ignore */ }
+        }
+      });
+    };
+
+    toolSel.addEventListener('change', update);
+    themeSel.addEventListener('change', update);
+    if (attribChk) attribChk.addEventListener('change', update);
+    wireCopy(copyIframe, iframeBox);
+    wireCopy(copyShort, shortBox);
+    update();
   })();
 })();
 </script>

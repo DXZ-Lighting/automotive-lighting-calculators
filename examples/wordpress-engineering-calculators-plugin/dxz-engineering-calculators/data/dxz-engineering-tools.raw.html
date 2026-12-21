@@ -18,6 +18,7 @@
     <a href="#eng-beam">LED Beam Spread</a>
     <a href="#eng-bar">LED Light Bar Power</a>
     <a href="#eng-exc">Excavator Lighting</a>
+    <a href="#eng-embed">Embed tools</a>
     <a href="#eng-method">Formulas &amp; limits</a>
   </nav>
   <p class="eng-privacy">Runs in your browser. This tool does not submit or store your inputs.</p>
@@ -594,6 +595,64 @@
 </section>
 </div>
 
+<section class="eng-card eng-embed-box" id="eng-embed" aria-labelledby="eng-embed-title">
+  <div class="eng-card-head">
+    <span class="eng-num" aria-hidden="true">↗</span>
+    <div>
+      <h2 id="eng-embed-title">Embed a calculator on your website</h2>
+      <p class="eng-card-intro">Put any single DXZ calculator on a dealer page, technical blog or WordPress site. No API key, account or external tracking is involved; inputs stay in the visitor’s browser. Voluntary attribution is appreciated and never required by the MIT code licence.</p>
+    </div>
+  </div>
+  <div class="eng-embed-grid">
+    <div class="eng-form">
+      <div class="eng-field">
+        <label for="eng-embed-tool">Calculator to embed</label>
+        <select id="eng-embed-tool" name="eng-embed-tool">
+          <option value="voltage-drop" selected>LED Voltage Drop</option>
+          <option value="amp-draw">LED Amp Draw</option>
+          <option value="candela-lux">Candela to Lux</option>
+          <option value="beam-spread">LED Beam Spread</option>
+          <option value="light-bar-power">LED Light Bar Power</option>
+          <option value="excavator">Excavator Lighting</option>
+        </select>
+        <small>Self-contained HTML page served over HTTPS by GitHub Pages.</small>
+      </div>
+      <div class="eng-field">
+        <label for="eng-embed-theme">Colour theme</label>
+        <select id="eng-embed-theme" name="eng-embed-theme">
+          <option value="light" selected>Light (white-background sites)</option>
+          <option value="dark">Dark (dark-mode sites)</option>
+          <option value="auto">Auto (follows visitor preference)</option>
+        </select>
+        <small>Passed via <code>?theme=</code> on the embed URL.</small>
+      </div>
+      <label class="eng-check">
+        <input id="eng-embed-attrib" type="checkbox" checked>
+        <span>Include voluntary “Calculator by DXZ Lighting” link</span>
+      </label>
+      <p class="eng-hint">Uncheck if you prefer to omit the visible credit line. Keep the MIT copyright notice if you fork the source code.</p>
+      <div class="eng-embed-links">
+        <a class="eng-btn" id="eng-embed-preview" href="https://dxz-lighting.github.io/automotive-lighting-calculators/examples/embed.html?tool=voltage-drop&amp;theme=light" target="_blank" rel="noopener">Preview live embed</a>
+        <a class="eng-btn" href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/releases/download/v2.1.0/dxz-engineering-calculators-2.1.0.zip">Download WordPress plugin (ZIP)</a>
+        <a class="eng-btn eng-btn--quiet" href="https://github.com/DXZ-Lighting/automotive-lighting-calculators">Source on GitHub</a>
+      </div>
+    </div>
+    <div class="eng-embed-out">
+      <label for="eng-embed-iframe-code">HTML iframe snippet (works on any site)</label>
+      <textarea class="eng-code-box" id="eng-embed-iframe-code" readonly rows="5" aria-label="HTML iframe embed code">&lt;iframe src=&quot;https://dxz-lighting.github.io/automotive-lighting-calculators/examples/embed.html?tool=voltage-drop&amp;theme=light&quot; title=&quot;LED Voltage Drop calculator by DXZ Lighting&quot; style=&quot;width:100%;max-width:760px;height:1320px;border:0;border-radius:12px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;small&gt;Calculator by &lt;a href=&quot;https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/&quot; rel=&quot;noopener&quot;&gt;DXZ Lighting&lt;/a&gt;&lt;/small&gt;&lt;/p&gt;</textarea>
+      <div class="eng-actions">
+        <button class="eng-btn eng-btn--primary" type="button" id="eng-embed-copy-iframe">Copy iframe HTML</button>
+      </div>
+      <label for="eng-embed-shortcode">WordPress shortcode (with DXZ Engineering Calculators plugin 2.1.0+)</label>
+      <textarea class="eng-code-box eng-code-box--short" id="eng-embed-shortcode" readonly rows="2" aria-label="WordPress shortcode">[dxz_calculator tool=&quot;voltage-drop&quot; theme=&quot;light&quot; height=&quot;1320&quot;]</textarea>
+      <div class="eng-actions">
+        <button class="eng-btn" type="button" id="eng-embed-copy-shortcode">Copy WordPress shortcode</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="eng-cta" aria-labelledby="eng-cta-title">
   <p class="eng-eyebrow">From estimate to specification</p>
   <h2 id="eng-cta-title">Have a real beam, wiring or lighting layout case?</h2>
@@ -609,7 +668,7 @@
   <h2 id="eng-sources-title" style="font-size:1.05rem;margin:0 0 10px;color:#f0f5fa">Sources and open calculation logic</h2>
   <p>These six tools implement the methods documented in the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators">DXZ Automotive Lighting Calculators</a> repository: the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/README.md">methods and worked examples</a>, <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/src/engine.js">the browser engine</a> used by this page, and the <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/src/calculators.py">Python reference implementation</a>. The code is MIT-licensed; documentation and example data are CC BY 4.0. You can also <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/examples/embed.html">embed individual calculators</a> on another site with voluntary DXZ attribution.</p>
   <p>For published measurements rather than formula examples, read <a href="https://dxzchina.com/dxz-laboratory/research-library/off-road-light-test-data/">Off-Road Light Test Records</a> and <a href="https://dxzchina.com/dxz-laboratory/research-library/batch-consistency-test-data/">Repeat Measurements in Selected Models</a>. Each page states its models, test conditions and limits.</p>
-  <p>For the methods and data boundaries behind those records, read the open <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/docs/02-photometry-and-performance-metrics.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">photometry and performance metrics guide</a> and <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/docs/03-electrical-systems-and-wiring.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">electrical systems and wiring guide</a>. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-light-measurements-2026-12-19/README.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">public light measurement database notes</a> and <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-light-measurements-2026-12-19/dxz-public-light-measurements.json" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">structured dataset</a> collect selected values already published by DXZ, with their sources, test conditions and limits; they are not raw measurement files or complete reports. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-report-excerpts-2026-12-18/README.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">public report excerpts</a> from the earlier release remain available. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/data/README.md" style="color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px;">calculator data notes</a> distinguish formula test cases from measured records.</p>
+  <p>For the methods and data boundaries behind those records, read the open <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/docs/02-photometry-and-performance-metrics.md">photometry and performance metrics guide</a> and <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/docs/03-electrical-systems-and-wiring.md">electrical systems and wiring guide</a>. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-light-measurements-2026-12-19/README.md">public light measurement database notes</a> and <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-light-measurements-2026-12-19/dxz-public-light-measurements.json">structured dataset</a> collect selected values already published by DXZ, with their sources, test conditions and limits; they are not raw measurement files or complete reports. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/public-report-excerpts-2026-12-18/README.md">public report excerpts</a> from the earlier release remain available. The <a href="https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/data/README.md">calculator data notes</a> distinguish formula test cases from measured records.</p>
 </section>
 </div>
 <!-- /wp:html -->

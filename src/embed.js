@@ -210,8 +210,14 @@
   var params = new URLSearchParams(window.location.search);
   var requested = (params.get('tool') || '').toLowerCase();
   var key = Object.prototype.hasOwnProperty.call(TOOLS, requested) ? requested : (ALIASES[requested] || 'voltage-drop');
+  var rawTheme = (params.get('theme') || 'dark').toLowerCase();
+  var theme = (rawTheme === 'light' || rawTheme === 'auto' || rawTheme === 'dark') ? rawTheme : 'dark';
   var tool = TOOLS[key];
   var OFFICIAL = 'https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/';
+
+  if (theme === 'light') { document.body.style.background = '#f8fafc'; }
+  else if (theme === 'auto') { document.body.style.background = 'transparent'; }
+  else { document.body.style.background = '#0f1318'; }
 
   function el(tag, attrs, text) {
     var node = document.createElement(tag);
@@ -222,7 +228,7 @@
 
   document.title = tool.name + ' calculator (embed) | DXZ Lighting';
 
-  var root = el('div', { class: 'dxze', id: 'dxze-root' });
+  var root = el('div', { class: 'dxze', id: 'dxze-root', 'data-theme': theme });
   var top = el('div', { class: 'dxze-top' });
   top.appendChild(el('p', { class: 'dxze-brand' }, 'DXZ Lighting · Free engineering tool'));
   var open = el('a', { href: OFFICIAL + '?utm_source=embed&utm_medium=iframe&utm_campaign=' + encodeURIComponent(key) + '#eng-' + ({ 'voltage-drop': 'vd', 'amp-draw': 'amp', 'candela-lux': 'photo', 'beam-spread': 'beam', 'light-bar-power': 'bar', 'excavator': 'exc' }[key]) }, 'Open in full page ↗');
@@ -232,7 +238,8 @@
 
   var nav = el('nav', { class: 'dxze-switch', 'aria-label': 'Choose a calculator' });
   Object.keys(TOOLS).forEach(function (k) {
-    var a = el('a', { href: '?tool=' + k, text: TOOLS[k].name });
+    var href = '?tool=' + k + (theme !== 'dark' ? '&theme=' + encodeURIComponent(theme) : '');
+    var a = el('a', { href: href, text: TOOLS[k].name });
     if (k === key) a.setAttribute('aria-current', 'true');
     nav.appendChild(a);
   });

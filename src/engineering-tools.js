@@ -518,4 +518,73 @@
     wireReset('eng-exc-reset', 'eng-exc-form', reset);
     calculate();
   })();
+
+  /* ------------------------------------------------------------------ *
+   * 07 Interactive embed snippet generator (iframe + WP shortcode)     *
+   * ------------------------------------------------------------------ */
+  (function () {
+    var toolSel = byId('eng-embed-tool');
+    var themeSel = byId('eng-embed-theme');
+    var attribChk = byId('eng-embed-attrib');
+    var iframeBox = byId('eng-embed-iframe-code');
+    var shortBox = byId('eng-embed-shortcode');
+    var previewLink = byId('eng-embed-preview');
+    var copyIframe = byId('eng-embed-copy-iframe');
+    var copyShort = byId('eng-embed-copy-shortcode');
+    if (!toolSel || !themeSel || !iframeBox || !shortBox) return;
+
+    var LABELS = {
+      'voltage-drop': ['LED Voltage Drop', 1320],
+      'amp-draw': ['LED Amp Draw', 1180],
+      'candela-lux': ['Candela to Lux', 1180],
+      'beam-spread': ['LED Beam Spread', 1180],
+      'light-bar-power': ['LED Light Bar Power', 1180],
+      'excavator': ['Excavator Lighting', 1620]
+    };
+    var EMBED_BASE = 'https://dxz-lighting.github.io/automotive-lighting-calculators/examples/embed.html';
+    var OFFICIAL_PAGE = 'https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/';
+
+    var update = function () {
+      var key = LABELS[toolSel.value] ? toolSel.value : 'voltage-drop';
+      var theme = (themeSel.value === 'dark' || themeSel.value === 'auto') ? themeSel.value : 'light';
+      var withAttrib = attribChk ? attribChk.checked : true;
+      var meta = LABELS[key];
+      var src = EMBED_BASE + '?tool=' + encodeURIComponent(key) + '&theme=' + encodeURIComponent(theme);
+      var iframe = '<iframe src="' + src + '" title="' + meta[0] + ' calculator by DXZ Lighting" style="width:100%;max-width:760px;height:' + meta[1] + 'px;border:0;border-radius:12px" loading="lazy"></iframe>';
+      if (withAttrib) {
+        iframe += '\n<p><small>Calculator by <a href="' + OFFICIAL_PAGE + '" rel="noopener">DXZ Lighting</a></small></p>';
+      }
+      iframeBox.value = iframe;
+      var sc = '[dxz_calculator tool="' + key + '" theme="' + theme + '" height="' + meta[1] + '"' + (withAttrib ? '' : ' attribution="no"') + ']';
+      shortBox.value = sc;
+      if (previewLink) previewLink.href = src;
+    };
+
+    var wireCopy = function (btn, target) {
+      if (!btn || !target) return;
+      btn.addEventListener('click', function () {
+        var text = target.value;
+        var flash = function () {
+          var orig = btn.getAttribute('data-label') || btn.textContent;
+          btn.setAttribute('data-label', orig);
+          btn.textContent = 'Copied!';
+          window.setTimeout(function () { btn.textContent = orig; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(flash, function () { /* ignore */ });
+        } else {
+          target.focus();
+          target.select();
+          try { document.execCommand('copy'); flash(); } catch (e) { /* ignore */ }
+        }
+      });
+    };
+
+    toolSel.addEventListener('change', update);
+    themeSel.addEventListener('change', update);
+    if (attribChk) attribChk.addEventListener('change', update);
+    wireCopy(copyIframe, iframeBox);
+    wireCopy(copyShort, shortBox);
+    update();
+  })();
 })();

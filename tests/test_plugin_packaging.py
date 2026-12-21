@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "examples"
 PLUGIN = EXAMPLES / "wordpress-engineering-calculators-plugin" / "dxz-engineering-calculators"
 SOURCE = EXAMPLES / "wordpress-engineering-tools.html"
-ARCHIVE = EXAMPLES / "wordpress-engineering-calculators-plugin" / "dxz-engineering-calculators-2.0.0.zip"
+ARCHIVE = EXAMPLES / "wordpress-engineering-calculators-plugin" / "dxz-engineering-calculators-2.1.0.zip"
 TOOL_FORMS = (
     "eng-photo-form",
     "eng-vd-form",
@@ -80,6 +80,10 @@ class PluginPackagingTests(unittest.TestCase):
         self.assertIn("array( 'dxz-engineering-engine' )", main)
         self.assertIn("is_page( 'led-light-measurement-database' )", main)
         self.assertIn("data/dataset-schema.json", main)
+        self.assertIn("add_shortcode( 'dxz_calculator'", main)
+        self.assertIn("add_shortcode( 'dxz_lighting_calculator'", main)
+        self.assertIn("assets/measurement-database.css", main)
+        self.assertIn("assets/measurement-database.js", main)
         self.assertEqual(template.count("<h1"), 1)
         self.assertEqual(len(re.findall(r"the_title\s*\(", template)), 1)
         self.assertIn("do_blocks( get_the_content() )", template)
@@ -126,9 +130,12 @@ class PluginPackagingTests(unittest.TestCase):
         self.assertIn("dxz-engineering-calculators/dxz-engineering-calculators.php", names)
         self.assertIn("dxz-engineering-calculators/templates/engineering-tools.php", names)
         self.assertIn("dxz-engineering-calculators/assets/engine.js", names)
+        self.assertIn("dxz-engineering-calculators/assets/measurement-database.css", names)
+        self.assertIn("dxz-engineering-calculators/assets/measurement-database.js", names)
         self.assertFalse(any("__pycache__" in n for n in names))
-        old = EXAMPLES / "wordpress-engineering-calculators-plugin" / "dxz-engineering-calculators-1.0.0.zip"
-        self.assertFalse(old.exists(), "superseded 1.0.0 archive should be removed")
+        for old_name in ("dxz-engineering-calculators-1.0.0.zip", "dxz-engineering-calculators-2.0.0.zip"):
+            old = EXAMPLES / "wordpress-engineering-calculators-plugin" / old_name
+            self.assertFalse(old.exists(), f"superseded {old_name} archive should be removed")
 
 
 if __name__ == "__main__":

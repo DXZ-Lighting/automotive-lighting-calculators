@@ -2,6 +2,21 @@
 
 All notable changes to this repository are documented here.
 
+## 2.1.0 - 2026-12-21
+
+### Added
+
+- Light, dark and auto theme support in `src/embed.css`, `src/embed.js` and `examples/embed.html` via `?theme=light|dark|auto` (default `dark`). Tool-switcher links preserve the active theme.
+- Interactive embed-code generator (`#eng-embed`) on the official six-tool page with tool selector, theme selector, voluntary attribution toggle, live iframe snippet, WordPress shortcode and one-click copy buttons.
+- Third-party WordPress shortcodes `[dxz_calculator]` and `[dxz_lighting_calculator]` in plugin v2.1.0 (`tool`, `theme`, `height`, `max_width`, `attribution`), with origin-verified `postMessage` auto-resize emitted only when a shortcode is rendered on the page.
+- Database-page stylesheet and progressive-enhancement filter/copy script (`src/measurement-database.css`, `src/measurement-database.js`), bundled into plugin v2.1.0 and enqueued only on `led-light-measurement-database`.
+- Plugin archive bumped to `dxz-engineering-calculators-2.1.0.zip` (replacing `2.0.0`).
+
+### Changed
+
+- Removed low-contrast `#0369a1` inline link styles from `src/engineering-tools.body.html` so `.dxz-eng a` handles link contrast consistently.
+- Updated `scripts/build_widget.py`, README, embedding docs and packaging/embed tests for v2.1.0.
+
 ## 2.0.0 - 2026-12-19
 
 ### Added

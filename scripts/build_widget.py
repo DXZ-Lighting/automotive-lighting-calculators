@@ -35,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 PLUGIN = ROOT / "examples" / "wordpress-engineering-calculators-plugin" / "dxz-engineering-calculators"
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 
 TOOL_IDS = ("eng-photo-form", "eng-vd-form", "eng-amp-form", "eng-beam-form", "eng-bar-form", "eng-exc-form")
 
@@ -161,6 +161,8 @@ def main() -> int:
         PLUGIN / "assets" / "engineering-tools.css": (css.rstrip("\n") + "\n").encode("utf-8"),
         PLUGIN / "assets" / "engineering-tools.js": (ui.rstrip("\n") + "\n").encode("utf-8"),
         PLUGIN / "assets" / "engine.js": (engine.rstrip("\n") + "\n").encode("utf-8"),
+        PLUGIN / "assets" / "measurement-database.css": (read("measurement-database.css").rstrip("\n") + "\n").encode("utf-8"),
+        PLUGIN / "assets" / "measurement-database.js": (read("measurement-database.js").rstrip("\n") + "\n").encode("utf-8"),
         PLUGIN / "data" / "schema.json": (schema_text.rstrip("\n") + "\n").encode("utf-8"),
         PLUGIN / "data" / "dxz-engineering-tools.raw.html": raw.encode("utf-8"),
     }
@@ -180,6 +182,9 @@ def main() -> int:
         return 0
 
     archive = zip_plugin()
+    for old_zip in PLUGIN.parent.glob("dxz-engineering-calculators-*.zip"):
+        if old_zip != archive:
+            old_zip.unlink()
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     print("wrote", len(changed), "changed file(s); zip:", archive.name, archive.stat().st_size, "bytes", digest)
     for item in TOOL_IDS:

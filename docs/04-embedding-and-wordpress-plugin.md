@@ -11,8 +11,8 @@ by GitHub Pages at:
 
 `https://dxz-lighting.github.io/automotive-lighting-calculators/examples/embed.html`
 
-Append `?tool=<key>` to show a single tool. Without a parameter (or with an unknown value) the
-page falls back to `voltage-drop`.
+Append `?tool=<key>` to show a single tool, and optionally `&theme=light|dark|auto` (default `dark`). Without a tool parameter (or with an unknown value) the
+page falls back to `voltage-drop`. Use `theme=light` on white-background websites.
 
 | Tool key | Tool | Default example | Default result |
 |---|---|---|---|
@@ -30,7 +30,7 @@ page uses the same engine file inlined into the embed.
 
 ```html
 <iframe
-  src="https://dxz-lighting.github.io/automotive-lighting-calculators/examples/embed.html?tool=voltage-drop"
+  src="https://dxz-lighting.github.io/automotive-lighting-calculators/examples/embed.html?tool=voltage-drop&theme=light"
   title="LED Voltage Drop calculator by DXZ Lighting"
   style="width:100%;max-width:760px;height:1320px;border:0;border-radius:12px"
   loading="lazy"></iframe>
@@ -64,11 +64,12 @@ Practical notes:
 ### 3.1 Six-tool page via the plugin (official site)
 
 `examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators/` is the plugin
-source; `dxz-engineering-calculators-2.0.0.zip` in the same parent folder is the installable
+source; `dxz-engineering-calculators-2.1.0.zip` (also available via the [v2.1.0 GitHub Release](https://github.com/DXZ-Lighting/automotive-lighting-calculators/releases/download/v2.1.0/dxz-engineering-calculators-2.1.0.zip)) is the installable
 archive. Install with *Plugins → Add New → Upload Plugin*, or overwrite the earlier version
 when WordPress offers "Replace current with uploaded".
 
-- Version 2.0.0 loads three local files only on page ID 6465: `assets/engineering-tools.css`,
+- Version 2.1.0 registers `[dxz_calculator]` and `[dxz_lighting_calculator]` shortcodes usable on **any** WordPress site, with `tool`, `theme` (`light`|`dark`|`auto`, default `light`), `height`, `max_width` and `attribution` (`yes`|`no`, default `yes`).
+- On DXZChina.com page ID 6465 it loads three local files only: `assets/engineering-tools.css`,
   `assets/engine.js` and `assets/engineering-tools.js`. No CDN, font or analytics request.
 - `templates/engineering-tools.php` is used only for that page. The theme prints the single
   `<h1>` (`the_title()`), the block content is rendered with `do_blocks( get_the_content() )`,
@@ -80,7 +81,7 @@ when WordPress offers "Replace current with uploaded".
   `_dxz_seo_title` / `_dxz_meta_description`), not from this plugin. If the site renames the
   page away from the six-tool scope, update those fields as well.
 - On the page with slug `led-light-measurement-database` the same plugin prints the Dataset
-  JSON-LD from `data/dataset-schema.json` in `wp_head`. It prints nothing on other pages.
+  JSON-LD from `data/dataset-schema.json` in `wp_head` and enqueues `assets/measurement-database.css` and `assets/measurement-database.js`. It prints nothing on other pages.
 
 To rebuild after editing anything under `src/`:
 

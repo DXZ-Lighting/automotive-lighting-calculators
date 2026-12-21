@@ -91,7 +91,8 @@ class EmbedPageTest(unittest.TestCase):
         self.assertIn("ALIASES[requested] || 'voltage-drop'", self.js)
         self.assertIn("document.title = tool.name + ' calculator (embed) | DXZ Lighting'", self.js)
         self.assertIn("aria-current", self.js)
-        self.assertIn("href: '?tool=' + k", self.js)
+        self.assertIn("href: href,", self.js)
+        self.assertIn("params.get('theme')", self.js)
 
     def test_attribution_is_voluntary_and_links_to_official_page(self):
         self.assertIn(OFFICIAL, self.js)
@@ -114,6 +115,7 @@ class EmbedPageTest(unittest.TestCase):
         self.assertIn("examples/embed.html", readme)
         self.assertIn("examples/embed.html", docs)
         self.assertIn("?tool=voltage-drop", docs)
+        self.assertIn("theme=light", docs)
         for key in SIX_TOOLS:
             self.assertIn(f"`{key}`", docs, key)
         self.assertIn("iframe", docs.lower())

@@ -109,7 +109,7 @@ https://dxz-lighting.github.io/automotive-lighting-calculators/examples/embed.ht
 ```
 
 ```html
-<iframe src="https://dxz-lighting.github.io/automotive-lighting-calculators/examples/embed.html?tool=voltage-drop"
+<iframe src="https://dxz-lighting.github.io/automotive-lighting-calculators/examples/embed.html?tool=voltage-drop&theme=light"
         title="LED Voltage Drop calculator by DXZ Lighting"
         style="width:100%;max-width:760px;height:1320px;border:0;border-radius:12px"
         loading="lazy"></iframe>
@@ -117,6 +117,7 @@ https://dxz-lighting.github.io/automotive-lighting-calculators/examples/embed.ht
 
 Valid keys: `voltage-drop`, `amp-draw`, `candela-lux`, `beam-spread`, `light-bar-power`,
 `excavator` (no parameter defaults to `voltage-drop`; `led-voltage-drop`-style aliases also work).
+Optional `?theme=light|dark|auto` switches between light (for white-background sites), dark (default) and system-auto themes.
 The page posts `{ type: 'dxz-embed-height', tool, height }` to its parent so a host can resize
 it. Attribution — "Calculator by DXZ Lighting" linking to the official page — is a voluntary
 courtesy, not a licence condition beyond keeping the MIT copyright notice. Full instructions,
@@ -125,7 +126,7 @@ a WordPress shortcode and the plugin build steps are in
 
 ## How do I cite this repository?
 
-Use [CITATION.cff](CITATION.cff). The current reference release is 2.0.0, dated 2026-12-19;
+Use [CITATION.cff](CITATION.cff). The current reference release is 2.1.0, dated 2026-12-21;
 the preferred citation is the repository title, version, release date, and URL. The code is
 MIT licensed; documentation and data are CC BY 4.0 licensed. See [LICENSE](LICENSE). The
 browser page implementation is integration code, not a claim that the portable reference tests
@@ -144,9 +145,9 @@ The live six-tool page is hosted at the URL above. The WordPress plugin is distr
 [main plugin file](examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators/dxz-engineering-calculators.php),
 [packaging notes](examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators/readme.txt)
 and the installable archive
-[dxz-engineering-calculators-2.0.0.zip](examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators-2.0.0.zip).
-Version 2.0.0 serves the six-tool page on page ID 6465 with local CSS/JS only, and prints a
-Dataset JSON-LD block on the page with slug `led-light-measurement-database` when
+[dxz-engineering-calculators-2.1.0.zip](examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators-2.1.0.zip).
+Version 2.1.0 adds the `[dxz_calculator]` / `[dxz_lighting_calculator]` shortcodes for any WordPress site, serves the six-tool page on page ID 6465 with local CSS/JS only, and prints a
+Dataset JSON-LD block plus filterable table assets on the page with slug `led-light-measurement-database` when
 `data/dataset-schema.json` is present. It loads no external JavaScript and submits no
 calculator inputs. The portable math libraries remain separate from the browser UI.
 

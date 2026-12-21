@@ -1,21 +1,30 @@
 === DXZ Engineering Calculators ===
-Version: 2.0.0
+Version: 2.1.0
+Requires at least: 6.0
 Requires PHP: 7.4
 License: GPL-2.0-or-later (plugin code); MIT for the bundled calculation engine
 
-Local-only engineering calculators on page 6465 (LED beam reach and illuminance,
-DC voltage drop, LED amp draw, LED beam spread, LED light bar power, excavator
-and machine work lighting). No external scripts, network submission, user
-accounts, or settings. Assets are served by this site.
+Embeddable LED lighting and DC power calculators for WordPress:
+- LED Voltage Drop (voltage-drop)
+- LED Amp Draw (amp-draw)
+- Candela to Lux (candela-lux)
+- LED Beam Spread (beam-spread)
+- LED Light Bar Power (light-bar-power)
+- Excavator Lighting (excavator)
 
-The plugin also prints one Dataset JSON-LD block in the document head of the
-public measurement database page (slug led-light-measurement-database) from
-data/dataset-schema.json. That markup is a description of the published data,
-not a new measurement.
+Third-party WordPress sites can install this plugin and embed any calculator
+with the shortcode:
 
-Page 6465 content is stored in data/dxz-engineering-tools.raw.html as the
-reference copy; the live page is edited in WordPress. Deactivate this plugin to
-remove its page template, asset loading and dataset schema. Page content
-remains in WordPress. No theme or shared plugin files are changed.
+  [dxz_calculator tool="voltage-drop" theme="light" height="1320"]
+
+Supported attributes: tool, theme (light|dark|auto), height, max_width,
+attribution (yes|no; voluntary credit link). The alias
+[dxz_lighting_calculator] is also registered.
+
+On dxzchina.com, the plugin also serves the local-only six-tool page on
+page 6465, prints one Dataset JSON-LD block in the document head of the public
+measurement database page (slug led-light-measurement-database) from
+data/dataset-schema.json, and loads measurement-database.css/js on that page.
+No theme or shared plugin files are changed.
 
 Source: https://github.com/DXZ-Lighting/automotive-lighting-calculators
