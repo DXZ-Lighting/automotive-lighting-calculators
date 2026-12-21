@@ -2,6 +2,13 @@
 
 All notable changes to this repository are documented here.
 
+## 2.1.1 - 2026-12-21
+
+### Changed
+
+- Synced bundled `data/dataset-schema.json` to **v1.1.0** (22 distributions including the genuine in-house laboratory addendum: thermal stabilization, 1 h IR surface temperature, measured 12 V vs 24 V comparison and 175 environmental/aging/ingress qualification records).
+- Rebuilt plugin release archive as `dxz-engineering-calculators-2.1.1.zip` (replacing `2.1.0`).
+
 ## 2.1.0 - 2026-12-21
 
 ### Added

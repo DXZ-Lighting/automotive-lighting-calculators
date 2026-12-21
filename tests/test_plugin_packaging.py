@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "examples"
 PLUGIN = EXAMPLES / "wordpress-engineering-calculators-plugin" / "dxz-engineering-calculators"
 SOURCE = EXAMPLES / "wordpress-engineering-tools.html"
-ARCHIVE = EXAMPLES / "wordpress-engineering-calculators-plugin" / "dxz-engineering-calculators-2.1.0.zip"
+ARCHIVE = EXAMPLES / "wordpress-engineering-calculators-plugin" / "dxz-engineering-calculators-2.1.1.zip"
 TOOL_FORMS = (
     "eng-photo-form",
     "eng-vd-form",
