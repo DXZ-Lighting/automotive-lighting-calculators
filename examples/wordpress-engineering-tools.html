@@ -2225,7 +2225,11 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
       "isAccessibleForFree": true,
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "featureList": [
         "LED Voltage Drop: resistive drop, receiving voltage and wire loss in a two-wire DC branch",
         "LED Amp Draw: DC current from input power and voltage, or from resistance and voltage",
@@ -2234,15 +2238,37 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
         "LED Light Bar Power: per-bar and total input power and current from W/m or rated watts per bar",
         "Excavator Lighting: lumen-method estimate of lamps, flux, power and current for a working area"
       ],
-      "publisher": {"@id": "https://dxzchina.com/#organization"}
+      "publisher": {
+        "@id": "https://dxzchina.com/#organization"
+      },
+      "sameAs": [
+        "https://github.com/DXZ-Lighting/automotive-lighting-calculators"
+      ],
+      "softwareHelp": "https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/docs/05-six-calculators-and-model-limits.md",
+      "isBasedOn": "https://dxzchina.com/resources/led-light-measurement-database/"
     },
     {
       "@type": "BreadcrumbList",
       "@id": "https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/#breadcrumb",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dxzchina.com/"},
-        {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://dxzchina.com/resources/"},
-        {"@type": "ListItem", "position": 3, "name": "LED Lighting & DC Power Calculators", "item": "https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dxzchina.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Resources",
+          "item": "https://dxzchina.com/resources/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "LED Lighting & DC Power Calculators",
+          "item": "https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/"
+        }
       ]
     },
     {
@@ -2252,52 +2278,82 @@ body.page-id-6465 .entry-header .entry-title { max-width: 980px; margin: 0 !impo
         {
           "@type": "Question",
           "name": "What is the difference between candela and lux here?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Candela is the luminous intensity toward the target; lux is the illuminance arriving per unit area of that target. Enter peak intensity from the beam direction you are evaluating. The calculator applies E = I × cos(α) ÷ d²; it does not convert total lumens into a guaranteed beam distance."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Candela is the luminous intensity toward the target; lux is the illuminance arriving per unit area of that target. Enter peak intensity from the beam direction you are evaluating. The calculator applies E = I × cos(α) ÷ d²; it does not convert total lumens into a guaranteed beam distance."
+          }
         },
         {
           "@type": "Question",
           "name": "Is the throw-distance result a guaranteed visibility range?",
-          "acceptedAnswer": {"@type": "Answer", "text": "No. It is an inverse-square estimate for a point source with no losses. Visibility also depends on beam distribution, aim, ambient light, target reflectance and contrast, atmospheric conditions and the observer. Use measured beam maps for coverage and treat this output as a planning estimate only."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is an inverse-square estimate for a point source with no losses. Visibility also depends on beam distribution, aim, ambient light, target reflectance and contrast, atmospheric conditions and the observer. Use measured beam maps for coverage and treat this output as a planning estimate only."
+          }
         },
         {
           "@type": "Question",
           "name": "Why is the drop lower at 24 V than at 12 V?",
-          "acceptedAnswer": {"@type": "Answer", "text": "For the same power, current is inversely proportional to voltage. Doubling the supply from 12 V to 24 V halves the current; because conductor loss is I²R, the loss falls to about one quarter for the same cable and temperature. The worked examples show 2.20% at 12 V and 0.55% at 24 V. Check the lamp’s input range before changing supply voltage."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For the same power, current is inversely proportional to voltage. Doubling the supply from 12 V to 24 V halves the current; because conductor loss is I²R, the loss falls to about one quarter for the same cable and temperature. The worked examples show 2.20% at 12 V and 0.55% at 24 V. Check the lamp’s input range before changing supply voltage."
+          }
         },
         {
           "@type": "Question",
           "name": "Does this choose a wire size, fuse or connector?",
-          "acceptedAnswer": {"@type": "Answer", "text": "No. It estimates voltage drop for the conductor area, length, material and temperature you enter. It does not establish ampacity, insulation suitability, fusing, short-circuit protection or compliance. Select and verify those items against the full circuit and the requirements applicable to your installation."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It estimates voltage drop for the conductor area, length, material and temperature you enter. It does not establish ampacity, insulation suitability, fusing, short-circuit protection or compliance. Select and verify those items against the full circuit and the requirements applicable to your installation."
+          }
         },
         {
           "@type": "Question",
           "name": "How do I calculate LED amp draw from watts?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Divide the lamp’s DC input power by the supply voltage: I = P ÷ V. A 46 W lamp on 12 V draws about 3.833 A; the same power on 24 V draws about 1.917 A. Use input power at the operating voltage, not LED-chip power. The result is a steady-state estimate and does not cover inrush, driver behaviour, fusing or cable sizing."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the lamp’s DC input power by the supply voltage: I = P ÷ V. A 46 W lamp on 12 V draws about 3.833 A; the same power on 24 V draws about 1.917 A. Use input power at the operating voltage, not LED-chip power. The result is a steady-state estimate and does not cover inrush, driver behaviour, fusing or cable sizing."
+          }
         },
         {
           "@type": "Question",
           "name": "How do I convert a beam angle to beam width?",
-          "acceptedAnswer": {"@type": "Answer", "text": "For a symmetric circular cone, width = 2 × distance × tan(full angle ÷ 2). A 60° full angle at 10 m gives a width of about 11.55 m. Manufacturer angle definitions differ, and a real beam is not a perfect cone, so use goniophotometer data for coverage. The optional average candela from luminous flux is a uniform-cone estimate, never a measured peak intensity."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a symmetric circular cone, width = 2 × distance × tan(full angle ÷ 2). A 60° full angle at 10 m gives a width of about 11.55 m. Manufacturer angle definitions differ, and a real beam is not a perfect cone, so use goniophotometer data for coverage. The optional average candela from luminous flux is a uniform-cone estimate, never a measured peak intensity."
+          }
         },
         {
           "@type": "Question",
           "name": "Should I enter LED light bar power per metre or per bar?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Enter exactly one. Rated power per metre × bar length gives the power of one bar; alternatively enter the rated power of one complete bar. Per-bar power and power density do not change with quantity; total power and current multiply by the number of identical bars. Rated input power is nominal, not measured, and is not luminous flux."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter exactly one. Rated power per metre × bar length gives the power of one bar; alternatively enter the rated power of one complete bar. Per-bar power and power density do not change with quantity; total power and current multiply by the number of identical bars. Rated input power is nominal, not measured, and is not luminous flux."
+          }
         },
         {
           "@type": "Question",
           "name": "How many work lamps does an excavator area need?",
-          "acceptedAnswer": {"@type": "Answer", "text": "The excavator lighting tool uses a lumen method: required lumens = area × target lux ÷ utilisation factor, then lamps = max(1, ceiling(required lumens ÷ lamp lumens)). The utilisation factor is a user-supplied allowance (0.7 is illustrative, not measured). Optional beam angle and mounting height inputs only add coverage diagnostics and never change the lamp count. This is a scoping estimate, not a layout or a lighting design."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The excavator lighting tool uses a lumen method: required lumens = area × target lux ÷ utilisation factor, then lamps = max(1, ceiling(required lumens ÷ lamp lumens)). The utilisation factor is a user-supplied allowance (0.7 is illustrative, not measured). Optional beam angle and mounting height inputs only add coverage diagnostics and never change the lamp count. This is a scoping estimate, not a layout or a lighting design."
+          }
         },
         {
           "@type": "Question",
           "name": "Are these calculators product specifications?",
-          "acceptedAnswer": {"@type": "Answer", "text": "No. The default values are worked examples. Every tool is a first-order engineering estimate with the limits listed beside its result. Use dated test reports, the lamp’s own rated input range and a qualified check of the final installation before choosing a light, cable or fuse."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The default values are worked examples. Every tool is a first-order engineering estimate with the limits listed beside its result. Use dated test reports, the lamp’s own rated input range and a qualified check of the final installation before choosing a light, cable or fuse."
+          }
         },
         {
           "@type": "Question",
           "name": "Are my inputs sent to DXZ?",
-          "acceptedAnswer": {"@type": "Answer", "text": "No. All six calculations run locally in your browser. The tool does not submit or store the values you enter. DXZ receives information only if you choose a contact link and send it through the normal website form or email."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All six calculations run locally in your browser. The tool does not submit or store the values you enter. DXZ receives information only if you choose a contact link and send it through the normal website form or email."
+          }
         }
       ]
     }

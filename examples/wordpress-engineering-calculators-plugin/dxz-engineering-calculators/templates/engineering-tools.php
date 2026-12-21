@@ -28,6 +28,6 @@ endwhile;
 $schema_file = DXZ_ENG_DIR . 'data/schema.json';
 $schema = is_readable( $schema_file ) ? json_decode( file_get_contents( $schema_file ), true ) : null;
 if ( is_array( $schema ) ) {
-    echo '\n<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+    echo "\n<script type=\"application/ld+json\">" . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }
 get_footer();
