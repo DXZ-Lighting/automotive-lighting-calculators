@@ -1,5 +1,5 @@
 === DXZ Engineering Calculators ===
-Version: 2.1.1
+Version: 2.1.2
 Requires at least: 6.0
 Requires PHP: 7.4
 License: GPL-2.0-or-later (plugin code); MIT for the bundled calculation engine

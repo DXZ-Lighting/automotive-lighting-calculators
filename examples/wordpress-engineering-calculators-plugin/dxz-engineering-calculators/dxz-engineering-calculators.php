@@ -2,7 +2,7 @@
 /**
  * Plugin Name: DXZ Engineering Calculators
  * Description: Embeddable six-tool LED lighting and DC power calculators ([dxz_calculator] shortcode for any WordPress site), DXZ page integration (page 6465), and Dataset JSON-LD plus interactive table assets for the public light measurement database page.
- * Version: 2.1.1
+ * Version: 2.1.2
  * Author: DXZ Lighting
  * Author URI: https://dxzchina.com/
  * Requires at least: 6.0
@@ -10,7 +10,7 @@
  * License: GPL-2.0-or-later
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-define( 'DXZ_ENG_VERSION', '2.1.1' );
+define( 'DXZ_ENG_VERSION', '2.1.2' );
 define( 'DXZ_ENG_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DXZ_ENG_URI', plugin_dir_url( __FILE__ ) );
 define( 'DXZ_ENG_EMBED_ORIGIN', 'https://dxz-lighting.github.io' );

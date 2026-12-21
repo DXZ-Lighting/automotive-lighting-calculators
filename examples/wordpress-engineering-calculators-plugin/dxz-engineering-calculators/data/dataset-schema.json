@@ -108,7 +108,8 @@
       "unitText": "PASS/FAIL"
     }
   ],
-  "citation": "DXZ Lighting (2026). DXZ Public Light Measurement Database, version 1.1.0. https://dxzchina.com/resources/led-light-measurement-database/",
+  "identifier": "https://doi.org/10.5281/zenodo.25481663",
+  "citation": "DXZ Lighting (2026). DXZ Open Photometric Lab: Automotive LED Light Measurement & Reliability Dataset (Version 1.1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25481663 (concept DOI: https://doi.org/10.5281/zenodo.25481662)",
   "distribution": [
     {
       "@type": "DataDownload",
@@ -291,6 +292,10 @@
   "sameAs": [
     "https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/tree/main/data/public-light-measurements-2026-12-19",
     "https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/tree/main/data/lab-reliability-and-thermal-2026-12-21",
-    "https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide"
+    "https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide",
+    "https://doi.org/10.5281/zenodo.25481662",
+    "https://doi.org/10.5281/zenodo.25481663",
+    "https://huggingface.co/datasets/DXZ-Lighting/automotive-led-photometry-and-reliability",
+    "https://www.kaggle.com/datasets/dxzlighting/automotive-led-photometry-reliability-dxz"
   ]
 }

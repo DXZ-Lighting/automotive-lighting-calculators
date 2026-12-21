@@ -126,7 +126,7 @@ a WordPress shortcode and the plugin build steps are in
 
 ## How do I cite this repository?
 
-Use [CITATION.cff](CITATION.cff). The current reference release is 2.1.0, dated 2026-12-21;
+Use [CITATION.cff](CITATION.cff). The current reference release is 2.1.2, dated 2026-12-21;
 the preferred citation is the repository title, version, release date, and URL. The code is
 MIT licensed; documentation and data are CC BY 4.0 licensed. See [LICENSE](LICENSE). The
 browser page implementation is integration code, not a claim that the portable reference tests
@@ -145,7 +145,8 @@ The live six-tool page is hosted at the URL above. The WordPress plugin is distr
 [main plugin file](examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators/dxz-engineering-calculators.php),
 [packaging notes](examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators/readme.txt)
 and the installable archive
-[dxz-engineering-calculators-2.1.1.zip](examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators-2.1.1.zip).
+[dxz-engineering-calculators-2.1.2.zip](examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators-2.1.2.zip).
+Version 2.1.2 is a metadata refresh: the bundled `data/dataset-schema.json` carries the final Zenodo DOI references for the released measurement dataset and links to its Hugging Face and Kaggle mirrors. It does not change calculator formulas or results.
 Version 2.1.0 adds the `[dxz_calculator]` / `[dxz_lighting_calculator]` shortcodes for any WordPress site, serves the six-tool page on page ID 6465 with local CSS/JS only, and prints a
 Dataset JSON-LD block plus filterable table assets on the page with slug `led-light-measurement-database` when
 `data/dataset-schema.json` is present. It loads no external JavaScript and submits no

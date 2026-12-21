@@ -2,6 +2,13 @@
 
 All notable changes to this repository are documented here.
 
+## 2.1.2 - 2026-12-21
+
+### Changed
+
+- Backfilled the bundled Dataset JSON-LD (`data/dataset-schema.json`) with the final version DOI `10.5281/zenodo.25481663`, concept DOI `10.5281/zenodo.25481662`, the Hugging Face organization mirror and the Kaggle dataset. The 22 distributions, measurement table definitions and calculator behavior are unchanged.
+- Rebuilt the plugin release archive as `dxz-engineering-calculators-2.1.2.zip` (replacing `2.1.1`).
+
 ## 2.1.1 - 2026-12-21
 
 ### Changed
