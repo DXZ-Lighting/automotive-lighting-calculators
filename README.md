@@ -7,12 +7,12 @@ count. It provides JavaScript and Python source, formula derivations, worked tes
 explicit assumptions. The examples use SI units and stated conditions; the reference
 functions accept different DC supply voltages, including 12 V, 24 V and 48 V examples.
 
-Last updated: 2026-12-19.
+Last updated: 2026-12-21.
 
 Official DXZ tools hosted on the [Resources hub](https://dxzchina.com/resources/): the
 [LED Work Light Selector](https://dxzchina.com/resources/led-work-light-selector/) covers
 beam-angle and DC amp-draw estimates, and the
-[Throw Distance & DC Voltage Drop Calculator](https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/)
+[LED Lighting & DC Power Calculators](https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/)
 is the official six-tool page (published 2026-12-18; extended to six tools on 2026-12-19).
 This repository is its open reference implementation, plus an **embeddable single-tool page**
 and a distributable **WordPress plugin**.
@@ -21,12 +21,17 @@ and a distributable **WordPress plugin**.
 
 | # | Question | Tool | Tool key for the embed | Formula or source |
 |---|---|---|---|---|
-| 1 | How far will a beam reach a target lux level, or what lux falls at a distance? | Candela to Lux | `candela-lux` | [Photometric formulas](docs/01-photometric-formulas.md) |
-| 2 | How much voltage is lost in a DC harness? | LED Voltage Drop | `voltage-drop` | [DC wiring formulas](docs/02-dc-voltage-drop-formulas.md) |
-| 3 | How much current does a lamp draw, from power or resistance? | LED Amp Draw | `amp-draw` | [Six-calculator notes](docs/05-six-calculators-and-model-limits.md) |
-| 4 | How wide is a beam at a distance, or what angle gives a width? | LED Beam Spread | `beam-spread` | [Six-calculator notes](docs/05-six-calculators-and-model-limits.md) |
-| 5 | How much input power and DC current does a light bar (or a set) need? | LED Light Bar Power | `light-bar-power` | [Six-calculator notes](docs/05-six-calculators-and-model-limits.md) |
-| 6 | How many identical work lamps does a rectangular area need? | Excavator Lighting | `excavator` | [Six-calculator notes](docs/05-six-calculators-and-model-limits.md) |
+| 1 | How far will a beam reach a target lux level, or what lux falls at a distance? | [Candela to Lux](https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/#eng-photo) | `candela-lux` | [Photometric formulas](docs/01-photometric-formulas.md) |
+| 2 | How much voltage is lost in a DC harness? | [LED Voltage Drop](https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/#eng-vd) | `voltage-drop` | [DC wiring formulas](docs/02-dc-voltage-drop-formulas.md) |
+| 3 | How much current does a lamp draw, from power or resistance? | [LED Amp Draw](https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/#eng-amp) | `amp-draw` | [Six-calculator notes](docs/05-six-calculators-and-model-limits.md) |
+| 4 | How wide is a beam at a distance, or what angle gives a width? | [LED Beam Spread](https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/#eng-beam) | `beam-spread` | [Six-calculator notes](docs/05-six-calculators-and-model-limits.md) |
+| 5 | How much input power and DC current does a light bar (or a set) need? | [LED Light Bar Power](https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/#eng-bar) | `light-bar-power` | [Six-calculator notes](docs/05-six-calculators-and-model-limits.md) |
+| 6 | How many identical work lamps does a rectangular area need? | [Excavator Lighting](https://dxzchina.com/resources/led-throw-distance-and-voltage-drop-calculator/#eng-exc) | `excavator` | [Six-calculator notes](docs/05-six-calculators-and-model-limits.md) |
+
+For measured inputs, check the [measurement database](https://dxzchina.com/resources/led-light-measurement-database/) and
+[reported current table](https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/data/published-current.csv).
+Match the model, mode and voltage. For an example using lamp data, see the
+[excavator zone calculation](https://github.com/DXZ-Lighting/automotive-lighting-engineering-guide/blob/main/examples/field-worksheets.md#excavator-lighting-by-zone).
 
 Every tool shows its formula, worked substitution, assumptions and limits. Inputs stay in the
 browser; nothing is submitted or stored. The calculator is an estimator for scoping, not a
