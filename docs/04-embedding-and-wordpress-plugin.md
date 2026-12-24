@@ -64,7 +64,7 @@ Practical notes:
 ### 3.1 Six-tool page via the plugin (official site)
 
 `examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators/` is the plugin
-source; `dxz-engineering-calculators-2.1.2.zip` (also available via the [v2.1.2 GitHub Release](https://github.com/DXZ-Lighting/automotive-lighting-calculators/releases/download/v2.1.2/dxz-engineering-calculators-2.1.2.zip)) is the installable
+source; `dxz-engineering-calculators-2.1.3.zip` (also available via the [v2.1.3 GitHub Release](https://github.com/DXZ-Lighting/automotive-lighting-calculators/releases/download/v2.1.3/dxz-engineering-calculators-2.1.3.zip)) is the installable
 archive. Install with *Plugins → Add New → Upload Plugin*, or overwrite the earlier version
 when WordPress offers "Replace current with uploaded".
 

@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "examples"
 PLUGIN = EXAMPLES / "wordpress-engineering-calculators-plugin" / "dxz-engineering-calculators"
 SOURCE = EXAMPLES / "wordpress-engineering-tools.html"
-ARCHIVE = EXAMPLES / "wordpress-engineering-calculators-plugin" / "dxz-engineering-calculators-2.1.2.zip"
+ARCHIVE = EXAMPLES / "wordpress-engineering-calculators-plugin" / "dxz-engineering-calculators-2.1.3.zip"
 TOOL_FORMS = (
     "eng-photo-form",
     "eng-vd-form",
@@ -133,7 +133,7 @@ class PluginPackagingTests(unittest.TestCase):
         self.assertIn("dxz-engineering-calculators/assets/measurement-database.css", names)
         self.assertIn("dxz-engineering-calculators/assets/measurement-database.js", names)
         self.assertFalse(any("__pycache__" in n for n in names))
-        for old_name in ("dxz-engineering-calculators-1.0.0.zip", "dxz-engineering-calculators-2.0.0.zip", "dxz-engineering-calculators-2.1.1.zip"):
+        for old_name in ("dxz-engineering-calculators-1.0.0.zip", "dxz-engineering-calculators-2.0.0.zip", "dxz-engineering-calculators-2.1.1.zip", "dxz-engineering-calculators-2.1.2.zip"):
             old = EXAMPLES / "wordpress-engineering-calculators-plugin" / old_name
             self.assertFalse(old.exists(), f"superseded {old_name} archive should be removed")
 

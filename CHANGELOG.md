@@ -2,6 +2,15 @@
 
 All notable changes to this repository are documented here.
 
+## 2.1.3 - 2026-12-24
+
+### Changed
+
+- Updated bundled `data/dataset-schema.json` so `identifier` uses the permanent Zenodo concept DOI (`https://doi.org/10.5281/zenodo.25481662`), added `Organization` `@id` linkage, and expanded v1.1.0 keywords.
+- Added `data/dataset-faq-schema.json` (`FAQPage` JSON-LD) emitted in `wp_head` on `led-light-measurement-database`.
+- Updated `src/schema.json` (`WebApplication.isBasedOn` includes Zenodo concept DOI) and `src/engineering-tools.body.html` (`eng-sources` links Zenodo, Hugging Face and Kaggle mirrors).
+- Rebuilt the plugin release archive as `dxz-engineering-calculators-2.1.3.zip` (replacing `2.1.2`).
+
 ## 2.1.2 - 2026-12-21
 
 ### Changed

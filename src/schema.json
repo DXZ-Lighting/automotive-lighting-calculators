@@ -31,7 +31,10 @@
         "https://github.com/DXZ-Lighting/automotive-lighting-calculators"
       ],
       "softwareHelp": "https://github.com/DXZ-Lighting/automotive-lighting-calculators/blob/main/docs/05-six-calculators-and-model-limits.md",
-      "isBasedOn": "https://dxzchina.com/resources/led-light-measurement-database/"
+      "isBasedOn": [
+        "https://dxzchina.com/resources/led-light-measurement-database/",
+        "https://doi.org/10.5281/zenodo.25481662"
+      ]
     },
     {
       "@type": "BreadcrumbList",

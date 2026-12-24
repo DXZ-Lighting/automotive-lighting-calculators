@@ -35,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 PLUGIN = ROOT / "examples" / "wordpress-engineering-calculators-plugin" / "dxz-engineering-calculators"
-VERSION = "2.1.2"
+VERSION = "2.1.3"
 
 TOOL_IDS = ("eng-photo-form", "eng-vd-form", "eng-amp-form", "eng-beam-form", "eng-bar-form", "eng-exc-form")
 

@@ -9,7 +9,7 @@ count. It provides JavaScript and Python source, formula derivations, worked tes
 explicit assumptions. The examples use SI units and stated conditions; the reference
 functions accept different DC supply voltages, including 12 V, 24 V and 48 V examples.
 
-Last updated: 2026-12-21.
+Last updated: 2026-12-24.
 
 Official DXZ tools hosted on the [Resources hub](https://dxzchina.com/resources/): the
 [LED Work Light Selector](https://dxzchina.com/resources/led-work-light-selector/) covers
@@ -147,7 +147,7 @@ The live six-tool page is hosted at the URL above. The WordPress plugin is distr
 [main plugin file](examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators/dxz-engineering-calculators.php),
 [packaging notes](examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators/readme.txt)
 and the installable archive
-[dxz-engineering-calculators-2.1.2.zip](examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators-2.1.2.zip).
+[dxz-engineering-calculators-2.1.3.zip](examples/wordpress-engineering-calculators-plugin/dxz-engineering-calculators-2.1.3.zip).
 Version 2.1.2 is a metadata refresh: the bundled `data/dataset-schema.json` carries the final Zenodo DOI references for the released measurement dataset and links to its Hugging Face and Kaggle mirrors. It does not change calculator formulas or results.
 Version 2.1.0 adds the `[dxz_calculator]` / `[dxz_lighting_calculator]` shortcodes for any WordPress site, serves the six-tool page on page ID 6465 with local CSS/JS only, and prints a
 Dataset JSON-LD block plus filterable table assets on the page with slug `led-light-measurement-database` when

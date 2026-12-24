@@ -2,7 +2,7 @@
 /**
  * Plugin Name: DXZ Engineering Calculators
  * Description: Embeddable six-tool LED lighting and DC power calculators ([dxz_calculator] shortcode for any WordPress site), DXZ page integration (page 6465), and Dataset JSON-LD plus interactive table assets for the public light measurement database page.
- * Version: 2.1.2
+ * Version: 2.1.3
  * Author: DXZ Lighting
  * Author URI: https://dxzchina.com/
  * Requires at least: 6.0
@@ -10,7 +10,7 @@
  * License: GPL-2.0-or-later
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-define( 'DXZ_ENG_VERSION', '2.1.2' );
+define( 'DXZ_ENG_VERSION', '2.1.3' );
 define( 'DXZ_ENG_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DXZ_ENG_URI', plugin_dir_url( __FILE__ ) );
 define( 'DXZ_ENG_EMBED_ORIGIN', 'https://dxz-lighting.github.io' );
@@ -75,6 +75,16 @@ add_action( 'wp_head', function () {
     $json = wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
     if ( false === $json ) { return; }
     echo "<script type=\"application/ld+json\" id=\"dxz-dataset-schema\">\n" . $json . "\n</script>\n";
+    $faq_file = DXZ_ENG_DIR . 'data/dataset-faq-schema.json';
+    if ( is_readable( $faq_file ) ) {
+        $faq_schema = json_decode( (string) file_get_contents( $faq_file ), true );
+        if ( is_array( $faq_schema ) ) {
+            $faq_json = wp_json_encode( $faq_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+            if ( false !== $faq_json ) {
+                echo "<script type=\"application/ld+json\" id=\"dxz-dataset-faq-schema\">\n" . $faq_json . "\n</script>\n";
+            }
+        }
+    }
 }, 20 );
 
 /**

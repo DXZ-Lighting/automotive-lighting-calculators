@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://dxzchina.com/resources/led-light-measurement-database/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this a new test report?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "v1.0.0 normalises values that were already public on DXZ pages, with source URLs and page-modified timestamps. v1.1.0 adds normalised extracts from 10 genuine signed DXZ in-house laboratory folders: 14 EVERFINE integrating-sphere and GO-HD darkroom models, 14 continuous DC power-analyzer logs paired with 1 h IR housing temperatures, one same-day 12 V vs 24 V comparison (DXZ-B-034-Round), and 175 environmental/aging/ingress records. Staff names are redacted and these are not accredited third-party type approvals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a lumen figure prove throw distance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Throw distance depends on directional intensity. This database keeps peak candela and 1-lux reach separate from total flux and labels derived values."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the 24 V currents measured?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 11 rows in estimated-values.csv (v1.0.0, including seven at 24.0 V) are explicitly labelled source estimates and are not counted as measurements. v1.1.0 adds one measured same-day 12 V vs 24 V DC power-analyzer comparison (DXZ-B-034-Round at 12.993 V and 24.060 V in voltage-12v-vs-24v-measured.csv), which applies only to that model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the archive report pairs a batch-consistency guarantee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They are two reports listed by the source, selected under an analysis rule. They are not same-unit back-to-back tests, a production capability study or a tolerance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are the permanent archive, DOI, and public mirrors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The permanent Zenodo archive uses concept DOI 10.5281/zenodo.25481662 (latest version) and version DOI 10.5281/zenodo.25481663 (v1.1.0 data, GitHub release v1.1.2). Identical CSV releases are mirrored on Hugging Face (DXZ-Lighting/automotive-led-photometry-and-reliability), Kaggle (dxzlighting/automotive-led-photometry-reliability-dxz), and GitHub (DXZ-Lighting/automotive-lighting-engineering-guide) under CC BY 4.0."
+      }
+    }
+  ]
+}
