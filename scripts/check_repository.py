@@ -132,7 +132,7 @@ def _probe_url(url, timeout=25):
                 with urllib.request.urlopen(request, timeout=timeout) as response:
                     return response.status, None
             except urllib.error.HTTPError as exc:
-                if method == "HEAD" and exc.code in (403, 405, 501):
+                if method == "HEAD" and exc.code in (400, 403, 404, 405, 501):
                     continue
                 if exc.code in (404, 410):
                     return exc.code, None
