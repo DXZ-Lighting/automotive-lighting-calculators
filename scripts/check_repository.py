@@ -7,6 +7,7 @@ import argparse
 import csv
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -117,24 +118,55 @@ def external_urls():
     return {url.rstrip(".,;") for url in found}
 
 
-def check_external(errors):
-    checked = 0
-    for url in sorted(external_urls()):
-        try:
-            request = urllib.request.Request(url, headers={"User-Agent": "DXZ-GEO-linkcheck/1.0"})
-            with urllib.request.urlopen(request, timeout=20) as response:
-                checked += 1
-                if response.status >= 400:
-                    fail(errors, f"external link returned {response.status}: {url}")
-        except urllib.error.HTTPError as exc:
-            if exc.code in (404, 410):
-                fail(errors, f"dead external link ({exc.code}): {url}")
-            else:
-                fail(errors, f"external link unverified (HTTP {exc.code}): {url}")
-        except (urllib.error.URLError, TimeoutError) as exc:
-            fail(errors, f"external link unverified ({type(exc).__name__}): {url}")
-    print(f"Probed external links: {checked}")
+def _probe_url(url, timeout=25):
+    headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; DXZ-GEO-linkcheck/1.1; +https://github.com/DXZ-Lighting)",
+        "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+    }
+    backoffs = (2, 5)
+    last_exc = None
+    for attempt in range(3):
+        for method in ("HEAD", "GET"):
+            try:
+                request = urllib.request.Request(url, headers=headers, method=method)
+                with urllib.request.urlopen(request, timeout=timeout) as response:
+                    return response.status, None
+            except urllib.error.HTTPError as exc:
+                if method == "HEAD" and exc.code in (403, 405, 501):
+                    continue
+                if exc.code in (404, 410):
+                    return exc.code, None
+                if exc.code in (429, 500, 502, 503, 504):
+                    last_exc = exc
+                    break
+                return exc.code, None
+            except (urllib.error.URLError, TimeoutError) as exc:
+                last_exc = exc
+                break
+        if attempt < len(backoffs):
+            time.sleep(backoffs[attempt])
+    return None, last_exc
 
+
+def check_external(errors):
+    probed = 0
+    seen_base = sorted({url.split("#", 1)[0] for url in external_urls()})
+    last_host = None
+    for url in seen_base:
+        host = urllib.parse.urlsplit(url).netloc.lower()
+        if last_host == host:
+            time.sleep(0.4)
+        last_host = host
+        status, exc = _probe_url(url, timeout=25)
+        if status is not None:
+            probed += 1
+            if status in (404, 410):
+                fail(errors, f"dead external link ({status}): {url}")
+            elif status >= 400:
+                fail(errors, f"external link unverified (HTTP {status}): {url}")
+        else:
+            fail(errors, f"external link unverified ({type(exc).__name__}): {url}")
+    print(f"Probed external links: {probed}")
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
